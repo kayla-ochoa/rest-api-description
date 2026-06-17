@@ -1,0 +1,275 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/community/profile"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "health_percentage": 100,
+        "description": "My first repository on GitHub!",
+        "documentation": null,
+        "files": {
+          "code_of_conduct": {
+            "name": "Contributor Covenant",
+            "key": "contributor_covenant",
+            "url": "https://api.github.com/codes_of_conduct/contributor_covenant",
+            "html_url": "https://github.com/octocat/Hello-World/blob/master/CODE_OF_CONDUCT.md"
+          },
+          "code_of_conduct_file": {
+            "url": "https://api.github.com/repos/octocat/Hello-World/contents/CODE_OF_CONDUCT.md",
+            "html_url": "https://github.com/octocat/Hello-World/blob/master/CODE_OF_CONDUCT.md"
+          },
+          "contributing": {
+            "url": "https://api.github.com/repos/octocat/Hello-World/contents/CONTRIBUTING",
+            "html_url": "https://github.com/octocat/Hello-World/blob/master/CONTRIBUTING"
+          },
+          "issue_template": {
+            "url": "https://api.github.com/repos/octocat/Hello-World/contents/ISSUE_TEMPLATE",
+            "html_url": "https://github.com/octocat/Hello-World/blob/master/ISSUE_TEMPLATE"
+          },
+          "pull_request_template": {
+            "url": "https://api.github.com/repos/octocat/Hello-World/contents/PULL_REQUEST_TEMPLATE",
+            "html_url": "https://github.com/octocat/Hello-World/blob/master/PULL_REQUEST_TEMPLATE"
+          },
+          "license": {
+            "name": "MIT License",
+            "key": "mit",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "html_url": "https://github.com/octocat/Hello-World/blob/master/LICENSE",
+            "node_id": "MDc6TGljZW5zZW1pdA=="
+          },
+          "readme": {
+            "url": "https://api.github.com/repos/octocat/Hello-World/contents/README.md",
+            "html_url": "https://github.com/octocat/Hello-World/blob/master/README.md"
+          }
+        },
+        "updated_at": "2017-02-28T19:09:29Z",
+        "content_reports_enabled": true
+      }
+    $type: |-
+      {
+        "description": "Community Profile",
+        "title": "Community Profile",
+        "type": "object",
+        "properties": {
+          "health_percentage": {
+            "type": "integer",
+            "example": 100
+          },
+          "description": {
+            "type": "string",
+            "example": "My first repository on GitHub!"
+          },
+          "documentation": {
+            "type": "string",
+            "example": "example.com"
+          },
+          "files": {
+            "type": "object",
+            "properties": {
+              "code_of_conduct": {
+                "type": "object",
+                "title": "Code Of Conduct Simple",
+                "description": "Code of Conduct Simple",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "example": "https://api.github.com/repos/github/docs/community/code_of_conduct",
+                    "format": "uri"
+                  },
+                  "key": {
+                    "type": "string",
+                    "example": "citizen_code_of_conduct"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Citizen Code of Conduct"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "example": "https://github.com/github/docs/blob/main/CODE_OF_CONDUCT.md",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "url",
+                  "key",
+                  "name",
+                  "html_url"
+                ]
+              },
+              "code_of_conduct_file": {
+                "type": "object",
+                "title": "Community Health File",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "url",
+                  "html_url"
+                ]
+              },
+              "license": {
+                "type": "object",
+                "title": "License Simple",
+                "description": "License Simple",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "example": "mit"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "MIT License"
+                  },
+                  "url": {
+                    "type": "string",
+                    "example": "https://api.github.com/licenses/mit",
+                    "format": "uri"
+                  },
+                  "spdx_id": {
+                    "type": "string",
+                    "example": "MIT"
+                  },
+                  "node_id": {
+                    "type": "string",
+                    "example": "MDc6TGljZW5zZW1pdA=="
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "key",
+                  "name",
+                  "url",
+                  "spdx_id",
+                  "node_id"
+                ]
+              },
+              "contributing": {
+                "type": "object",
+                "title": "Community Health File",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "url",
+                  "html_url"
+                ]
+              },
+              "readme": {
+                "type": "object",
+                "title": "Community Health File",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "url",
+                  "html_url"
+                ]
+              },
+              "issue_template": {
+                "type": "object",
+                "title": "Community Health File",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "url",
+                  "html_url"
+                ]
+              },
+              "pull_request_template": {
+                "type": "object",
+                "title": "Community Health File",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "url",
+                  "html_url"
+                ]
+              }
+            },
+            "required": [
+              "code_of_conduct",
+              "code_of_conduct_file",
+              "license",
+              "contributing",
+              "readme",
+              "issue_template",
+              "pull_request_template"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "example": "2017-02-28T19:09:29Z",
+            "format": "date-time"
+          },
+          "content_reports_enabled": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "health_percentage",
+          "description",
+          "documentation",
+          "files",
+          "updated_at"
+        ]
+      }
+order: 1000

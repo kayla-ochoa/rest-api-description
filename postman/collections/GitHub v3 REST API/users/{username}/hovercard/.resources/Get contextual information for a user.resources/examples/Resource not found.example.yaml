@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:username/hovercard?subject_type=organization&subject_id=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: subject_type
+      value: organization
+      description: Identifies which additional information you'd like to receive about the person's hovercard. Can be `organization`, `repository`, `issue`, `pull_request`. **Required** when using `subject_id`.
+    - key: subject_id
+      value: string
+      description: Uses the ID for the `subject_type` you specified. **Required** when using `subject_type`.
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

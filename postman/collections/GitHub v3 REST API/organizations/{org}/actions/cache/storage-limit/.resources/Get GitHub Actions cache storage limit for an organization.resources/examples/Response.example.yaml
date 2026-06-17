@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/organizations/:org/actions/cache/storage-limit"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "max_cache_size_gb": 150
+      }
+    $type: |-
+      {
+        "description": "GitHub Actions cache storage policy for an organization.",
+        "title": "Actions cache storage limit for an organization",
+        "type": "object",
+        "properties": {
+          "max_cache_size_gb": {
+            "type": "integer",
+            "example": 10,
+            "description": "For repositories in the organization, the maximum size limit for the sum of all caches in a repository, in gigabytes."
+          }
+        }
+      }
+order: 1000

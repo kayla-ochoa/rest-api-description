@@ -1,0 +1,72 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Groups?filter=Engineering&excludedAttributes=members&startIndex=1&count=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: filter
+      value: Engineering
+      description: If specified, only results that match the specified filter will be returned. Multiple filters are not supported. Possible filters are `externalId`, `id`, and `displayName`. For example, `?filter=externalId eq "9138790-10932-109120392-12321"`.
+    - key: excludedAttributes
+      value: members
+      description: Excludes the specified attribute from being returned in the results. Using this parameter can speed up response time.
+    - key: startIndex
+      value: "1"
+      description: "Used for pagination: the starting index of the first result to return when paginating through values."
+    - key: count
+      value: "1"
+      description: "Used for pagination: the number of results to return per page."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "detail": "string",
+        "status": 5419,
+        "scimType": "string",
+        "schemas": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Scim Error",
+        "title": "Scim Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "scimType": {
+            "type": "string"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+order: 2000

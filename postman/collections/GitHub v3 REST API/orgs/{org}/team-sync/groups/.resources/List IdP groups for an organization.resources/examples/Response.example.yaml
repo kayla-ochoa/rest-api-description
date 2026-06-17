@@ -1,0 +1,106 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/team-sync/groups?per_page=30&page=string&q=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: string
+      description: Page token
+    - key: q
+      value: string
+      description: Filters the results to return only those that begin with the value specified by this parameter. For example, a value of `ab` will return results that begin with "ab".
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Link
+      value: <https://api.github.com/resource?per_page=2&page=url-encoded-next-page-token>; rel="next"
+      $type: string
+  body:
+    type: json
+    content: |-
+      {
+        "groups": [
+          {
+            "group_id": "123",
+            "group_name": "Octocat admins",
+            "group_description": "The people who configure your octoworld."
+          },
+          {
+            "group_id": "456",
+            "group_name": "Octocat docs members",
+            "group_description": "The people who make your octoworld come to life."
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "External Groups to be mapped to a team for membership",
+        "title": "GroupMapping",
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "example": [
+              {
+                "group_id": "111a1a11-aaa1-1aaa-11a1-a1a1a1a1a1aa",
+                "group_name": "saml-azuread-test",
+                "group_description": "A group of Developers working on AzureAD SAML SSO"
+              },
+              {
+                "group_id": "2bb2bb2b-bb22-22bb-2bb2-bb2bbb2bb2b2",
+                "group_name": "saml-azuread-test2",
+                "group_description": "Another group of Developers working on AzureAD SAML SSO"
+              }
+            ],
+            "description": "Array of groups to be mapped to this team",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group_id": {
+                  "type": "string",
+                  "example": "111a1a11-aaa1-1aaa-11a1-a1a1a1a1a1aa",
+                  "description": "The ID of the group"
+                },
+                "group_name": {
+                  "type": "string",
+                  "example": "saml-azuread-test",
+                  "description": "The name of the group"
+                },
+                "group_description": {
+                  "type": "string",
+                  "example": "A group of Developers working on AzureAD SAML SSO",
+                  "description": "a description of the group"
+                },
+                "status": {
+                  "type": "string",
+                  "example": "unsynced",
+                  "description": "synchronization status for this group mapping"
+                },
+                "synced_at": {
+                  "type": "string",
+                  "example": "2019-06-03 22:27:15:000 -700",
+                  "description": "the time of the last sync for this group-mapping"
+                }
+              },
+              "required": [
+                "group_id",
+                "group_name",
+                "group_description"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

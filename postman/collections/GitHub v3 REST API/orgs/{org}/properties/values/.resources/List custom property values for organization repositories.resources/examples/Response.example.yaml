@@ -1,0 +1,102 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/properties/values?per_page=30&page=1&repository_query=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: repository_query
+      value: string
+      description: Finds repositories in the organization with a query containing one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub Enterprise Cloud. The REST API supports the same qualifiers as the web interface for GitHub Enterprise Cloud. To learn more about the format of the query, see [Constructing a search query](https://docs.github.com/enterprise-cloud@latest/rest/search/search#constructing-a-search-query). See "[Searching for repositories](https://docs.github.com/enterprise-cloud@latest/articles/searching-for-repositories/)" for a detailed list of qualifiers.
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "repository_id": 1296269,
+          "repository_name": "Hello-World",
+          "repository_full_name": "octocat/Hello-World",
+          "properties": [
+            {
+              "property_name": "environment",
+              "value": "production"
+            },
+            {
+              "property_name": "service",
+              "value": "web"
+            },
+            {
+              "property_name": "team",
+              "value": "octocat"
+            }
+          ]
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "List of custom property values for a repository",
+          "title": "Organization Repository Custom Property Values",
+          "type": "object",
+          "properties": {
+            "repository_id": {
+              "type": "integer",
+              "example": 1296269
+            },
+            "repository_name": {
+              "type": "string",
+              "example": "Hello-World"
+            },
+            "repository_full_name": {
+              "type": "string",
+              "example": "octocat/Hello-World"
+            },
+            "properties": {
+              "type": "array",
+              "description": "List of custom property names and associated values",
+              "items": {
+                "description": "Custom property name and associated value",
+                "title": "Custom Property Value",
+                "type": "object",
+                "properties": {
+                  "property_name": {
+                    "type": "string",
+                    "description": "The name of the property"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "property_name",
+                  "value"
+                ]
+              }
+            }
+          },
+          "required": [
+            "repository_id",
+            "repository_name",
+            "repository_full_name",
+            "properties"
+          ]
+        }
+      }
+order: 1000

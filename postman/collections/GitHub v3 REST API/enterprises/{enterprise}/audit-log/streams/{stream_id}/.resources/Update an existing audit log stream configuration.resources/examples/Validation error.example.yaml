@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/audit-log/streams/:stream_id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: stream_id
+      value: "5597"
+      description: The ID of the audit log stream configuration.
+  body:
+    type: json
+    content: |-
+      {
+        "enabled": false,
+        "stream_type": "Azure Event Hubs",
+        "vendor_specific": {
+          "namespace": "newnamespace",
+          "shared_access_key_name": "newaccesskeyname",
+          "shared_access_key": "newaccesskey",
+          "event_hub_name": "neweventhub"
+        }
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "errors": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+order: 2000

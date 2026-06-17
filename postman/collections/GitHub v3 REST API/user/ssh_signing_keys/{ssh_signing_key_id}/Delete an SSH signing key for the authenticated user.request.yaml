@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Deletes an SSH signing key from the authenticated user's GitHub account.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:ssh_signing_key` scope to use this endpoint.
+url: "{{baseUrl}}/user/ssh_signing_keys/:ssh_signing_key_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: ssh_signing_key_id
+    value: "5597"
+    description: The unique identifier of the SSH signing key.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an SSH signing key for the authenticated user.resources/examples
+order: 2000

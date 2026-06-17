@@ -1,0 +1,13 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/licenses/:license"
+  method: GET
+  pathVariables:
+    license: string
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

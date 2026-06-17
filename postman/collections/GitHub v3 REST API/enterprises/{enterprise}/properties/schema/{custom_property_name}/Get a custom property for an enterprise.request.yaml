@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Gets a custom property that is defined for an enterprise.
+  Enterprise members can read these properties.
+url: "{{baseUrl}}/enterprises/:enterprise/properties/schema/:custom_property_name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The custom property name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a custom property for an enterprise.resources/examples
+order: 1000

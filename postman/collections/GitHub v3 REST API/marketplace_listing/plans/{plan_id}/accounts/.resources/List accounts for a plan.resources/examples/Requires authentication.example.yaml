@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/marketplace_listing/plans/:plan_id/accounts?sort=created&direction=desc&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: sort
+      value: created
+      description: The property to sort the results by.
+    - key: direction
+      value: desc
+      description: To return the oldest accounts first, set to `asc`. Ignored without the `sort` parameter.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: plan_id
+      value: "5597"
+      description: The unique identifier of the plan.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

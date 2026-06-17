@@ -1,0 +1,121 @@
+$kind: http-request
+description: |-
+  Lists security advisories in a repository.
+
+  The authenticated user can access unpublished security advisories from a repository if they are a security manager or administrator of that repository, or if they are a collaborator on any security advisory.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` or `repository_advisories:read` scope to to get a published security advisory in a private repository, or any unpublished security advisory that the authenticated user has access to.
+url: "{{baseUrl}}/repos/:owner/:repo/security-advisories?direction=desc&sort=created&before=string&after=string&per_page=30&state=draft"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: direction
+    value: desc
+    description: The direction to sort the results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      }
+  - key: sort
+    value: created
+    description: The property to sort the results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "created",
+            "enum": [
+              "created",
+              "updated",
+              "published"
+            ]
+          }
+        }
+      }
+  - key: before
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: after
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: per_page
+    value: "30"
+    description: The number of advisories to return per page. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+  - key: state
+    value: draft
+    description: Filter by state of the repository advisories. Only advisories of this state will be returned.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "triage",
+              "draft",
+              "published",
+              "closed"
+            ]
+          }
+        }
+      }
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List repository security advisories.resources/examples
+order: 3000

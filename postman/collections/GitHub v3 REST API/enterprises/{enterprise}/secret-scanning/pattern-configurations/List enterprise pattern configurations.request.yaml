@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Lists the secret scanning pattern configurations for an enterprise.
+
+  Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/secret-scanning/pattern-configurations"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List enterprise pattern configurations.resources/examples
+order: 1000

@@ -1,0 +1,305 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/agents/repos/:owner/:repo/tasks?per_page=30&page=1&sort=updated_at&direction=desc&state=string&is_archived=false&since=1983-09-25T03:38:29.269Z&creator_id=3325"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100).
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch.
+    - key: sort
+      value: updated_at
+      description: The field to sort results by. Can be `updated_at` or `created_at`.
+    - key: direction
+      value: desc
+      description: The direction to sort results. Can be `asc` or `desc`.
+    - key: state
+      value: string
+      description: "Comma-separated list of task states to filter by. Can be any combination of: `queued`, `in_progress`, `completed`, `failed`, `idle`, `waiting_for_user`, `timed_out`, `cancelled`."
+    - key: is_archived
+      value: "false"
+      description: Filter by archived status. When `true`, returns only archived tasks. When `false` or omitted, returns only non-archived tasks. Defaults to `false`.
+    - key: since
+      value: 1983-09-25T03:38:29.269Z
+      description: Only show tasks updated at or after this time (ISO 8601 timestamp)
+    - key: creator_id
+      value: "3325"
+      description: Filter tasks by creator user ID. Accepts one or more user IDs.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Link
+      value: <https://api.github.com/agents/repos/{owner}/{repo}/tasks?page=2&per_page=30>; rel="next", <https://api.github.com/agents/repos/{owner}/{repo}/tasks?page=1&per_page=30>; rel="first"
+      description: |
+        Pagination links. Contains rel="first" (always),
+        rel="prev" (when current page > 1),
+        rel="next" (when more pages exist), and rel="last" (when on the final page).
+      $type: string
+  body:
+    type: json
+    content: |-
+      {
+        "tasks": [
+          {
+            "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "url": "https://api.github.com/agents/repos/octocat/hello-world/tasks/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "html_url": "https://github.com/octocat/hello-world/copilot/tasks/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "name": "Fix the login button on the homepage",
+            "creator": {
+              "id": 1
+            },
+            "creator_type": "user",
+            "owner": {
+              "id": 1
+            },
+            "repository": {
+              "id": 1296269
+            },
+            "state": "completed",
+            "session_count": 1,
+            "artifacts": [
+              {
+                "provider": "github",
+                "type": "pull",
+                "data": {
+                  "id": 42
+                }
+              }
+            ],
+            "archived_at": null,
+            "created_at": "2025-01-01T00:00:00Z",
+            "updated_at": "2025-01-01T01:00:00Z"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "description": "List of tasks",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique task identifier"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "API URL for this task"
+                },
+                "html_url": {
+                  "type": "string",
+                  "description": "Web URL for this task"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Human-readable name derived from the task prompt"
+                },
+                "creator": {
+                  "description": "The entity who created this task",
+                  "oneOf": [
+                    {
+                      "description": "A GitHub user",
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "The unique identifier of the user",
+                          "format": "int64"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "creator_type": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "organization"
+                  ],
+                  "description": "Type of the task creator"
+                },
+                "user_collaborators": {
+                  "type": "array",
+                  "deprecated": true,
+                  "description": "User objects of collaborators on this task",
+                  "items": {
+                    "description": "A GitHub user",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "The unique identifier of the user",
+                        "format": "int64"
+                      }
+                    }
+                  }
+                },
+                "owner": {
+                  "type": "object",
+                  "description": "The owner of the repository",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "The unique identifier of the user",
+                      "format": "int64"
+                    }
+                  }
+                },
+                "repository": {
+                  "type": "object",
+                  "description": "The repository this task belongs to",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "The unique identifier of the repository",
+                      "format": "int64"
+                    }
+                  }
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "queued",
+                    "in_progress",
+                    "completed",
+                    "failed",
+                    "idle",
+                    "waiting_for_user",
+                    "timed_out",
+                    "cancelled"
+                  ],
+                  "description": "Current state of the task, derived from its most recent session"
+                },
+                "session_count": {
+                  "type": "integer",
+                  "description": "Number of sessions in this task",
+                  "format": "int32"
+                },
+                "artifacts": {
+                  "type": "array",
+                  "description": "Resources created by this task (PRs, branches, etc.)",
+                  "items": {
+                    "description": "A resource generated by the task",
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "github"
+                        ],
+                        "description": "Provider namespace"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "pull",
+                          "branch"
+                        ],
+                        "description": "Type of artifact. Available Values: `pull`, `branch`.\n"
+                      },
+                      "data": {
+                        "description": "Resource data (shape depends on type)",
+                        "oneOf": [
+                          {
+                            "description": "A GitHub resource (pull request, issue, etc.)",
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "description": "GitHub resource ID",
+                                "format": "int64"
+                              },
+                              "global_id": {
+                                "type": "string",
+                                "description": "GraphQL global ID"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ]
+                          },
+                          {
+                            "description": "A Git branch reference",
+                            "type": "object",
+                            "properties": {
+                              "head_ref": {
+                                "type": "string",
+                                "description": "Head branch name"
+                              },
+                              "base_ref": {
+                                "type": "string",
+                                "description": "Base branch name"
+                              }
+                            },
+                            "required": [
+                              "head_ref",
+                              "base_ref"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "type",
+                      "data"
+                    ]
+                  }
+                },
+                "archived_at": {
+                  "type": "string",
+                  "description": "Timestamp when the task was archived, null if not archived",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "description": "Timestamp of the most recent update",
+                  "format": "date-time"
+                },
+                "created_at": {
+                  "type": "string",
+                  "description": "Timestamp when the task was created",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "state",
+                "created_at"
+              ]
+            }
+          },
+          "total_active_count": {
+            "type": "integer",
+            "description": "Total count of active (non-archived) tasks",
+            "format": "int32"
+          },
+          "total_archived_count": {
+            "type": "integer",
+            "description": "Total count of archived tasks",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "tasks"
+        ]
+      }
+order: 1000

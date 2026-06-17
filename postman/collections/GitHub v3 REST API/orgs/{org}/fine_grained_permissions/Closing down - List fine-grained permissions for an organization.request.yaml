@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Closing down notice:** This operation is closing down and will be removed after September 6, 2023. Use the "[List fine-grained repository permissions](https://docs.github.com/enterprise-cloud@latest/rest/orgs/custom-roles#list-repository-fine-grained-permissions-for-an-organization)" endpoint instead.
+
+  Lists the fine-grained permissions that can be used in custom repository roles for an organization. For more information, see "[About custom repository roles](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/about-custom-repository-roles)."
+
+  To use this endpoint the authenticated user must be an administrator of the organization or of a repository of the organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` or `repo` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/fine_grained_permissions"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Closing down - List fine-grained permissions for an organization.resources/examples
+order: 1000

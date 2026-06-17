@@ -1,0 +1,877 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/secret-scanning/alerts/:alert_number"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: alert_number
+      value: "3336"
+      description: The number that identifies an alert. You can find this at the end of the URL for a code scanning alert within GitHub, and in the `number` field in the response from the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+  body:
+    type: json
+    content: |-
+      {
+        "state": "resolved",
+        "resolution": "false_positive"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "number": 42,
+        "created_at": "2020-11-06T18:18:30Z",
+        "url": "https://api.github.com/repos/owner/private-repo/secret-scanning/alerts/42",
+        "html_url": "https://github.com/owner/private-repo/security/secret-scanning/42",
+        "locations_url": "https://api.github.com/repos/owner/private-repo/secret-scanning/alerts/42/locations",
+        "state": "resolved",
+        "resolution": "used_in_tests",
+        "resolved_at": "2020-11-16T22:42:07Z",
+        "resolved_by": {
+          "login": "monalisa",
+          "id": 2,
+          "node_id": "MDQ6VXNlcjI=",
+          "avatar_url": "https://alambic.github.com/avatars/u/2?",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/monalisa",
+          "html_url": "https://github.com/monalisa",
+          "followers_url": "https://api.github.com/users/monalisa/followers",
+          "following_url": "https://api.github.com/users/monalisa/following{/other_user}",
+          "gists_url": "https://api.github.com/users/monalisa/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/monalisa/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/monalisa/subscriptions",
+          "organizations_url": "https://api.github.com/users/monalisa/orgs",
+          "repos_url": "https://api.github.com/users/monalisa/repos",
+          "events_url": "https://api.github.com/users/monalisa/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/monalisa/received_events",
+          "type": "User",
+          "site_admin": true
+        },
+        "secret_type": "mailchimp_api_key",
+        "secret_type_display_name": "Mailchimp API Key",
+        "secret": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-us2",
+        "push_protection_bypassed": false,
+        "push_protection_bypassed_by": null,
+        "push_protection_bypassed_at": null,
+        "push_protection_bypass_request_reviewer": null,
+        "push_protection_bypass_request_reviewer_comment": null,
+        "push_protection_bypass_request_comment": null,
+        "push_protection_bypass_request_html_url": null,
+        "resolution_comment": "Example comment",
+        "validity": "unknown",
+        "publicly_leaked": false,
+        "multi_repo": false,
+        "assigned_to": {
+          "login": "octocat",
+          "id": 1,
+          "node_id": "MDQ6VXNlcjE=",
+          "avatar_url": "https://alambic.github.com/avatars/u/1?",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/octocat",
+          "html_url": "https://github.com/octocat",
+          "followers_url": "https://api.github.com/users/octocat/followers",
+          "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+          "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+          "organizations_url": "https://api.github.com/users/octocat/orgs",
+          "repos_url": "https://api.github.com/users/octocat/repos",
+          "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/octocat/received_events",
+          "type": "User",
+          "site_admin": false
+        }
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "locations_url": {
+            "type": "string",
+            "description": "The REST API URL of the code locations for this alert.",
+            "format": "uri"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved"
+            ],
+            "description": "Sets the state of the secret scanning alert. You must provide `resolution` when you set the state to `resolved`."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "false_positive",
+              "wont_fix",
+              "revoked",
+              "used_in_tests"
+            ],
+            "description": "**Required when the `state` is `resolved`.** The reason for resolving the alert."
+          },
+          "resolved_at": {
+            "type": "string",
+            "description": "The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.",
+            "format": "date-time"
+          },
+          "resolved_by": {
+            "type": "object",
+            "title": "Simple User",
+            "description": "A GitHub user.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "login": {
+                "type": "string",
+                "example": "octocat"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "format": "int64"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VXNlcjE="
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif",
+                "format": "uri"
+              },
+              "gravatar_id": {
+                "type": "string",
+                "example": "41d064eb2195891e12d0413f63227ea7"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "followers_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/followers",
+                "format": "uri"
+              },
+              "following_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/following{/other_user}"
+              },
+              "gists_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+              },
+              "starred_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+              },
+              "subscriptions_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/subscriptions",
+                "format": "uri"
+              },
+              "organizations_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/orgs",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/events{/privacy}"
+              },
+              "received_events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/received_events",
+                "format": "uri"
+              },
+              "type": {
+                "type": "string",
+                "example": "User"
+              },
+              "site_admin": {
+                "type": "boolean"
+              },
+              "starred_at": {
+                "type": "string",
+                "example": "\"2020-07-09T00:17:55Z\""
+              },
+              "user_view_type": {
+                "type": "string",
+                "example": "public"
+              }
+            },
+            "required": [
+              "avatar_url",
+              "events_url",
+              "followers_url",
+              "following_url",
+              "gists_url",
+              "gravatar_id",
+              "html_url",
+              "id",
+              "node_id",
+              "login",
+              "organizations_url",
+              "received_events_url",
+              "repos_url",
+              "site_admin",
+              "starred_url",
+              "subscriptions_url",
+              "type",
+              "url"
+            ]
+          },
+          "resolution_comment": {
+            "type": "string",
+            "description": "An optional comment to resolve an alert."
+          },
+          "secret_type": {
+            "type": "string",
+            "description": "The type of secret that secret scanning detected."
+          },
+          "secret_type_display_name": {
+            "type": "string",
+            "description": "User-friendly name for the detected secret, matching the `secret_type`.\nFor a list of built-in patterns, see \"[Supported secret scanning patterns](https://docs.github.com/enterprise-cloud@latest/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets).\""
+          },
+          "provider": {
+            "type": "string",
+            "description": "The provider of the secret that was detected."
+          },
+          "provider_slug": {
+            "type": "string",
+            "description": "The slug identifier for the provider of the secret that was detected. Use this value for filtering by provider with the `providers` or `exclude_providers` parameters."
+          },
+          "secret": {
+            "type": "string",
+            "description": "The secret that was detected."
+          },
+          "push_protection_bypassed": {
+            "type": "boolean",
+            "description": "Whether push protection was bypassed for the detected secret."
+          },
+          "push_protection_bypassed_by": {
+            "type": "object",
+            "title": "Simple User",
+            "description": "A GitHub user.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "login": {
+                "type": "string",
+                "example": "octocat"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "format": "int64"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VXNlcjE="
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif",
+                "format": "uri"
+              },
+              "gravatar_id": {
+                "type": "string",
+                "example": "41d064eb2195891e12d0413f63227ea7"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "followers_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/followers",
+                "format": "uri"
+              },
+              "following_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/following{/other_user}"
+              },
+              "gists_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+              },
+              "starred_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+              },
+              "subscriptions_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/subscriptions",
+                "format": "uri"
+              },
+              "organizations_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/orgs",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/events{/privacy}"
+              },
+              "received_events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/received_events",
+                "format": "uri"
+              },
+              "type": {
+                "type": "string",
+                "example": "User"
+              },
+              "site_admin": {
+                "type": "boolean"
+              },
+              "starred_at": {
+                "type": "string",
+                "example": "\"2020-07-09T00:17:55Z\""
+              },
+              "user_view_type": {
+                "type": "string",
+                "example": "public"
+              }
+            },
+            "required": [
+              "avatar_url",
+              "events_url",
+              "followers_url",
+              "following_url",
+              "gists_url",
+              "gravatar_id",
+              "html_url",
+              "id",
+              "node_id",
+              "login",
+              "organizations_url",
+              "received_events_url",
+              "repos_url",
+              "site_admin",
+              "starred_url",
+              "subscriptions_url",
+              "type",
+              "url"
+            ]
+          },
+          "push_protection_bypassed_at": {
+            "type": "string",
+            "description": "The time that push protection was bypassed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.",
+            "format": "date-time"
+          },
+          "push_protection_bypass_request_reviewer": {
+            "type": "object",
+            "title": "Simple User",
+            "description": "A GitHub user.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "login": {
+                "type": "string",
+                "example": "octocat"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "format": "int64"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VXNlcjE="
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif",
+                "format": "uri"
+              },
+              "gravatar_id": {
+                "type": "string",
+                "example": "41d064eb2195891e12d0413f63227ea7"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "followers_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/followers",
+                "format": "uri"
+              },
+              "following_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/following{/other_user}"
+              },
+              "gists_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+              },
+              "starred_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+              },
+              "subscriptions_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/subscriptions",
+                "format": "uri"
+              },
+              "organizations_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/orgs",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/events{/privacy}"
+              },
+              "received_events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/received_events",
+                "format": "uri"
+              },
+              "type": {
+                "type": "string",
+                "example": "User"
+              },
+              "site_admin": {
+                "type": "boolean"
+              },
+              "starred_at": {
+                "type": "string",
+                "example": "\"2020-07-09T00:17:55Z\""
+              },
+              "user_view_type": {
+                "type": "string",
+                "example": "public"
+              }
+            },
+            "required": [
+              "avatar_url",
+              "events_url",
+              "followers_url",
+              "following_url",
+              "gists_url",
+              "gravatar_id",
+              "html_url",
+              "id",
+              "node_id",
+              "login",
+              "organizations_url",
+              "received_events_url",
+              "repos_url",
+              "site_admin",
+              "starred_url",
+              "subscriptions_url",
+              "type",
+              "url"
+            ]
+          },
+          "push_protection_bypass_request_reviewer_comment": {
+            "type": "string",
+            "description": "An optional comment when reviewing a push protection bypass."
+          },
+          "push_protection_bypass_request_comment": {
+            "type": "string",
+            "description": "An optional comment when requesting a push protection bypass."
+          },
+          "push_protection_bypass_request_html_url": {
+            "type": "string",
+            "description": "The URL to a push protection bypass request.",
+            "format": "uri"
+          },
+          "validity": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive",
+              "unknown"
+            ],
+            "description": "The token status as of the latest validity check."
+          },
+          "publicly_leaked": {
+            "type": "boolean",
+            "description": "Whether the detected secret was publicly leaked."
+          },
+          "multi_repo": {
+            "type": "boolean",
+            "description": "Whether the detected secret was found in multiple repositories under the same organization or enterprise."
+          },
+          "is_base64_encoded": {
+            "type": "boolean",
+            "description": "A boolean value representing whether or not alert is base64 encoded"
+          },
+          "first_location_detected": {
+            "type": "object",
+            "description": "Represents a 'commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository.",
+            "properties": {
+              "path": {
+                "type": "string",
+                "example": "/example/secrets.txt",
+                "description": "The file path in the repository"
+              },
+              "start_line": {
+                "type": "number",
+                "description": "Line number at which the secret starts in the file"
+              },
+              "end_line": {
+                "type": "number",
+                "description": "Line number at which the secret ends in the file"
+              },
+              "start_column": {
+                "type": "number",
+                "description": "The column at which the secret starts within the start line when the file is interpreted as 8BIT ASCII"
+              },
+              "end_column": {
+                "type": "number",
+                "description": "The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII"
+              },
+              "blob_sha": {
+                "type": "string",
+                "example": "af5626b4a114abcb82d63db7c8082c3c4756e51b",
+                "description": "SHA-1 hash ID of the associated blob"
+              },
+              "blob_url": {
+                "type": "string",
+                "description": "The API URL to get the associated blob resource"
+              },
+              "commit_sha": {
+                "type": "string",
+                "example": "af5626b4a114abcb82d63db7c8082c3c4756e51b",
+                "description": "SHA-1 hash ID of the associated commit"
+              },
+              "commit_url": {
+                "type": "string",
+                "description": "The API URL to get the associated commit resource"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat/Hello-World/blob/af5626b/example/secrets.txt#L1-L1",
+                "description": "The GitHub URL to get the associated commit resource.",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "path",
+              "start_line",
+              "end_line",
+              "start_column",
+              "end_column",
+              "blob_sha",
+              "blob_url",
+              "commit_sha",
+              "commit_url"
+            ]
+          },
+          "has_more_locations": {
+            "type": "boolean",
+            "description": "A boolean value representing whether or not the token in the alert was detected in more than one location."
+          },
+          "assigned_to": {
+            "type": "object",
+            "title": "Simple User",
+            "description": "A GitHub user.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "login": {
+                "type": "string",
+                "example": "octocat"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "format": "int64"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VXNlcjE="
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif",
+                "format": "uri"
+              },
+              "gravatar_id": {
+                "type": "string",
+                "example": "41d064eb2195891e12d0413f63227ea7"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "followers_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/followers",
+                "format": "uri"
+              },
+              "following_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/following{/other_user}"
+              },
+              "gists_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+              },
+              "starred_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+              },
+              "subscriptions_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/subscriptions",
+                "format": "uri"
+              },
+              "organizations_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/orgs",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/events{/privacy}"
+              },
+              "received_events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/received_events",
+                "format": "uri"
+              },
+              "type": {
+                "type": "string",
+                "example": "User"
+              },
+              "site_admin": {
+                "type": "boolean"
+              },
+              "starred_at": {
+                "type": "string",
+                "example": "\"2020-07-09T00:17:55Z\""
+              },
+              "user_view_type": {
+                "type": "string",
+                "example": "public"
+              }
+            },
+            "required": [
+              "avatar_url",
+              "events_url",
+              "followers_url",
+              "following_url",
+              "gists_url",
+              "gravatar_id",
+              "html_url",
+              "id",
+              "node_id",
+              "login",
+              "organizations_url",
+              "received_events_url",
+              "repos_url",
+              "site_admin",
+              "starred_url",
+              "subscriptions_url",
+              "type",
+              "url"
+            ]
+          },
+          "closure_request_comment": {
+            "type": "string",
+            "description": "An optional comment from the closure request author."
+          },
+          "closure_request_reviewer_comment": {
+            "type": "string",
+            "description": "An optional comment from the closure request reviewer."
+          },
+          "closure_request_reviewer": {
+            "type": "object",
+            "title": "Simple User",
+            "description": "A GitHub user.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "login": {
+                "type": "string",
+                "example": "octocat"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "format": "int64"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VXNlcjE="
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif",
+                "format": "uri"
+              },
+              "gravatar_id": {
+                "type": "string",
+                "example": "41d064eb2195891e12d0413f63227ea7"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "followers_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/followers",
+                "format": "uri"
+              },
+              "following_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/following{/other_user}"
+              },
+              "gists_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+              },
+              "starred_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+              },
+              "subscriptions_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/subscriptions",
+                "format": "uri"
+              },
+              "organizations_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/orgs",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/events{/privacy}"
+              },
+              "received_events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/received_events",
+                "format": "uri"
+              },
+              "type": {
+                "type": "string",
+                "example": "User"
+              },
+              "site_admin": {
+                "type": "boolean"
+              },
+              "starred_at": {
+                "type": "string",
+                "example": "\"2020-07-09T00:17:55Z\""
+              },
+              "user_view_type": {
+                "type": "string",
+                "example": "public"
+              }
+            },
+            "required": [
+              "avatar_url",
+              "events_url",
+              "followers_url",
+              "following_url",
+              "gists_url",
+              "gravatar_id",
+              "html_url",
+              "id",
+              "node_id",
+              "login",
+              "organizations_url",
+              "received_events_url",
+              "repos_url",
+              "site_admin",
+              "starred_url",
+              "subscriptions_url",
+              "type",
+              "url"
+            ]
+          }
+        }
+      }
+order: 1000

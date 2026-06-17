@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/markdown"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: text/html
+  body:
+    type: json
+    content: |-
+      {
+        "text": "Hello **world**"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: text/html
+    - key: Content-Type
+      value: ""
+    - key: Content-Length
+      value: "279"
+      $type: string
+    - key: X-CommonMarker-Version
+      value: ""
+  body:
+    type: text
+    content: <p>Hello <strong>world</strong></p>
+    $type: |-
+      {
+        "type": "string"
+      }
+order: 1000

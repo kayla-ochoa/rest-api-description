@@ -1,0 +1,55 @@
+$kind: http-request
+description: |-
+  Fetches the status of a migration.
+
+  The `state` of a migration can be one of the following values:
+
+  *   `pending`, which means the migration hasn't started yet.
+  *   `exporting`, which means the migration is in progress.
+  *   `exported`, which means the migration finished successfully.
+  *   `failed`, which means the migration failed.
+url: "{{baseUrl}}/orgs/:org/migrations/:migration_id?exclude=repositories&exclude=repositories"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: exclude
+    value: repositories
+    description: Exclude attributes from the API response to improve performance
+    $type: array
+  - key: exclude
+    value: repositories
+    description: Exclude attributes from the API response to improve performance
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: migration_id
+    value: "5597"
+    description: The unique identifier of the migration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get an organization migration status.resources/examples
+order: 4000

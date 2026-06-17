@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API. We recommend migrating your existing code to use the [Get a team by name](https://docs.github.com/enterprise-cloud@latest/rest/teams/teams#get-a-team-by-name) endpoint.
+url: "{{baseUrl}}/teams/:team_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: team_id
+    value: "5597"
+    description: The unique identifier of the team.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a team (Legacy).resources/examples
+order: 7000

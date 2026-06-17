@@ -1,0 +1,128 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/budgets/:budget_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: budget_id
+      value: string
+      description: The ID corresponding to the budget.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "2066deda-923f-43f9-88d2-62395a28c0cdd",
+        "budget_type": "ProductPricing",
+        "budget_product_sku": "actions_linux",
+        "budget_scope": "repository",
+        "budget_entity_name": "example-repo-name",
+        "budget_amount": 0,
+        "prevent_further_usage": true,
+        "budget_alerting": {
+          "will_alert": true,
+          "alert_recipients": [
+            "mona",
+            "lisa"
+          ]
+        }
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the budget."
+          },
+          "budget_scope": {
+            "type": "string",
+            "enum": [
+              "enterprise",
+              "organization",
+              "repository",
+              "cost_center",
+              "multi_user_customer",
+              "user"
+            ],
+            "example": "enterprise",
+            "description": "The type of scope for the budget"
+          },
+          "budget_entity_name": {
+            "type": "string",
+            "example": "octocat/hello-world",
+            "description": "The name of the entity to apply the budget to"
+          },
+          "user": {
+            "type": "string",
+            "example": "octocat",
+            "description": "The user login when the budget is scoped to a single user (`user` scope)."
+          },
+          "budget_amount": {
+            "type": "integer",
+            "description": "The budget amount in whole dollars. For license-based products, this represents the number of licenses."
+          },
+          "prevent_further_usage": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether to prevent additional spending once the budget is exceeded"
+          },
+          "budget_product_sku": {
+            "type": "string",
+            "example": "actions_linux",
+            "description": "A single product or sku to apply the budget to."
+          },
+          "budget_type": {
+            "example": "ProductPricing",
+            "description": "The type of pricing for the budget",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "budget_alerting": {
+            "type": "object",
+            "properties": {
+              "will_alert": {
+                "type": "boolean",
+                "example": true,
+                "description": "Whether alerts are enabled for this budget"
+              },
+              "alert_recipients": {
+                "type": "array",
+                "example": [
+                  "mona",
+                  "lisa"
+                ],
+                "description": "Array of user login names who will receive alerts",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "budget_amount",
+          "prevent_further_usage",
+          "budget_product_sku",
+          "budget_type",
+          "budget_alerting",
+          "budget_scope",
+          "budget_entity_name"
+        ]
+      }
+order: 1000

@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Returns a token that you can pass to the `config` script to remove a self-hosted runner from an enterprise. The token expires after one hour.
+
+  Example using remove token:
+
+  To remove your self-hosted runner from an enterprise, replace `TOKEN` with the remove token provided by this
+  endpoint.
+
+  ```
+  ./config.sh remove --token TOKEN
+  ```
+
+  OAuth app tokens and personal access tokens (classic) need the `manage_runners:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/runners/remove-token"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Create a remove token for an enterprise.resources/examples
+order: 1000

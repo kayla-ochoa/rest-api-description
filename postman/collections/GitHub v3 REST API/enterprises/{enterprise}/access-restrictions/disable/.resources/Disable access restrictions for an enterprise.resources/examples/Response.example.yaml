@@ -1,0 +1,50 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/access-restrictions/disable"
+  method: POST
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Enterprise access restrictions successfully disabled.",
+        "header_name": "sec-GitHub-allowed-enterprise",
+        "header_value": "12345"
+      }
+    $type: |-
+      {
+        "description": "Information about the enterprise access restrictions proxy header.",
+        "title": "Enterprise Access Restrictions",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "The message returned for the request."
+          },
+          "header_name": {
+            "type": "string",
+            "example": "sec-GitHub-allowed-enterprise",
+            "description": "The name of the proxy header."
+          },
+          "header_value": {
+            "type": "string",
+            "description": "The value of the proxy header."
+          }
+        },
+        "required": [
+          "message",
+          "header_name",
+          "header_value"
+        ]
+      }
+order: 1000

@@ -1,0 +1,118 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/licenses?featured=true&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: featured
+      value: "true"
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZW1pdA=="
+        },
+        {
+          "key": "lgpl-3.0",
+          "name": "GNU Lesser General Public License v3.0",
+          "spdx_id": "LGPL-3.0",
+          "url": "https://api.github.com/licenses/lgpl-3.0",
+          "node_id": "MDc6TGljZW5zZW1pdA=="
+        },
+        {
+          "key": "mpl-2.0",
+          "name": "Mozilla Public License 2.0",
+          "spdx_id": "MPL-2.0",
+          "url": "https://api.github.com/licenses/mpl-2.0",
+          "node_id": "MDc6TGljZW5zZW1pdA=="
+        },
+        {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0",
+          "node_id": "MDc6TGljZW5zZW1pdA=="
+        },
+        {
+          "key": "unlicense",
+          "name": "The Unlicense",
+          "spdx_id": "Unlicense",
+          "url": "https://api.github.com/licenses/unlicense",
+          "node_id": "MDc6TGljZW5zZW1pdA=="
+        },
+        {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZW1pdA=="
+        },
+        {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZW1pdA=="
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "License Simple",
+          "title": "License Simple",
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "example": "mit"
+            },
+            "name": {
+              "type": "string",
+              "example": "MIT License"
+            },
+            "url": {
+              "type": "string",
+              "example": "https://api.github.com/licenses/mit",
+              "format": "uri"
+            },
+            "spdx_id": {
+              "type": "string",
+              "example": "MIT"
+            },
+            "node_id": {
+              "type": "string",
+              "example": "MDc6TGljZW5zZW1pdA=="
+            },
+            "html_url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "key",
+            "name",
+            "url",
+            "spdx_id",
+            "node_id"
+          ]
+        }
+      }
+order: 1000

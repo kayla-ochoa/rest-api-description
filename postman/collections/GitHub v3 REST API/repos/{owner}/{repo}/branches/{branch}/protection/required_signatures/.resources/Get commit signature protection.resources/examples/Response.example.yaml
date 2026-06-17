@@ -1,0 +1,50 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/branches/:branch/protection/required_signatures"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: branch
+      value: string
+      description: The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use [the GraphQL API](https://docs.github.com/enterprise-cloud@latest/graphql).
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_signatures",
+        "enabled": true
+      }
+    $type: |-
+      {
+        "description": "Protected Branch Admin Enforced",
+        "title": "Protected Branch Admin Enforced",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/enforce_admins",
+            "format": "uri"
+          },
+          "enabled": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "url",
+          "enabled"
+        ]
+      }
+order: 1000

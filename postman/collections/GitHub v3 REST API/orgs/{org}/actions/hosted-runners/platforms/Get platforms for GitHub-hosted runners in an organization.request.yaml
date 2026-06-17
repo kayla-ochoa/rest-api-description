@@ -1,0 +1,24 @@
+$kind: http-request
+description: Get the list of platforms available for GitHub-hosted runners for an organization.
+url: "{{baseUrl}}/orgs/:org/actions/hosted-runners/platforms"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get platforms for GitHub-hosted runners in an organization.resources/examples
+order: 1000

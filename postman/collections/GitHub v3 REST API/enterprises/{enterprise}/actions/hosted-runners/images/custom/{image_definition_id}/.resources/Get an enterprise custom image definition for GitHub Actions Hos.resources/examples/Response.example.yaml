@@ -1,0 +1,90 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/hosted-runners/images/custom/:image_definition_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: image_definition_id
+      value: "5597"
+      description: Image definition ID of custom image
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "platform": "linux-x64",
+        "name": "CustomImage",
+        "source": "custom",
+        "versions_count": 4,
+        "total_versions_size": 200,
+        "latest_version": "1.3.0",
+        "state": "Ready"
+      }
+    $type: |-
+      {
+        "description": "Provides details of a custom runner image",
+        "title": "GitHub-hosted runner custom image details",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "description": "The ID of the image. Use this ID for the `image` parameter when creating a new larger runner."
+          },
+          "platform": {
+            "type": "string",
+            "example": "linux-x64",
+            "description": "The operating system of the image."
+          },
+          "total_versions_size": {
+            "type": "integer",
+            "example": 200,
+            "description": "Total size of all the image versions in GB."
+          },
+          "name": {
+            "type": "string",
+            "example": "CustomImage",
+            "description": "Display name for this image."
+          },
+          "source": {
+            "type": "string",
+            "example": "custom",
+            "description": "The image provider."
+          },
+          "versions_count": {
+            "type": "integer",
+            "example": 4,
+            "description": "The number of image versions associated with the image."
+          },
+          "latest_version": {
+            "type": "string",
+            "example": "1.3.0",
+            "description": "The latest image version associated with the image."
+          },
+          "state": {
+            "type": "string",
+            "example": "Ready",
+            "description": "The number of image versions associated with the image."
+          }
+        },
+        "required": [
+          "id",
+          "platform",
+          "name",
+          "source",
+          "versions_count",
+          "total_versions_size",
+          "latest_version",
+          "state"
+        ]
+      }
+order: 1000

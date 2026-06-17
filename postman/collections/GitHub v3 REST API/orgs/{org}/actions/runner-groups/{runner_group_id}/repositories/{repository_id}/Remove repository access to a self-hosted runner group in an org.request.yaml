@@ -1,0 +1,56 @@
+$kind: http-request
+name: Remove repository access to a self-hosted runner group in an organization
+description: |-
+  Removes a repository from the list of selected repositories that can access a self-hosted runner group. The runner group must have `visibility` set to `selected`. For more information, see "[Create a self-hosted runner group for an organization](#create-a-self-hosted-runner-group-for-an-organization)."
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/runner-groups/:runner_group_id/repositories/:repository_id"
+method: DELETE
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: runner_group_id
+    value: "5597"
+    description: Unique identifier of the self-hosted runner group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repository_id
+    value: "5597"
+    description: The unique identifier of the repository.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove repository access to a self-hosted runner group in an org.resources/examples
+order: 2000

@@ -1,0 +1,154 @@
+$kind: http-request
+description: |-
+  Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access.
+
+  The authenticated user has explicit permission to access repositories they own, repositories where they are a collaborator, and repositories that they can access through an organization membership.
+url: "{{baseUrl}}/user/repos?visibility=all&affiliation=owner,collaborator,organization_member&type=all&sort=full_name&direction=desc&per_page=30&page=1&since=1983-09-25T03:38:29.269Z&before=1983-09-25T03:38:29.269Z"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: visibility
+    value: all
+    description: Limit results to repositories with the specified visibility.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "all",
+            "enum": [
+              "all",
+              "public",
+              "private"
+            ]
+          }
+        }
+      }
+  - key: affiliation
+    value: owner,collaborator,organization_member
+    description: |-
+      Comma-separated list of values. Can include:  
+       * `owner`: Repositories that are owned by the authenticated user.  
+       * `collaborator`: Repositories that the user has been added to as a collaborator.  
+       * `organization_member`: Repositories that the user has access to through being a member of an organization. This includes every repository on every team that the user is on.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "owner,collaborator,organization_member"
+          }
+        }
+      }
+  - key: type
+    value: all
+    description: Limit results to repositories of the specified type. Will cause a `422` error if used in the same request as **visibility** or **affiliation**.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "all",
+            "enum": [
+              "all",
+              "owner",
+              "public",
+              "private",
+              "member"
+            ]
+          }
+        }
+      }
+  - key: sort
+    value: full_name
+    description: The property to sort the results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "full_name",
+            "enum": [
+              "created",
+              "updated",
+              "pushed",
+              "full_name"
+            ]
+          }
+        }
+      }
+  - key: direction
+    value: desc
+    description: "The order to sort by. Default: `asc` when using `full_name`, otherwise `desc`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      }
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+  - key: since
+    value: 1983-09-25T03:38:29.269Z
+    description: "Only show repositories updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+  - key: before
+    value: 1983-09-25T03:38:29.269Z
+    description: "Only show repositories updated before the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+examples: ./.resources/List repositories for the authenticated user.resources/examples
+order: 1000

@@ -1,0 +1,70 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/dismissal-requests/code-scanning?reviewer=string&requester=string&time_period=month&request_status=all&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: reviewer
+      value: string
+      description: Filter alert dismissal requests by the handle of the GitHub user who reviewed the dismissal request.
+    - key: requester
+      value: string
+      description: Filter alert dismissal requests by the handle of the GitHub user who requested the dismissal.
+    - key: time_period
+      value: month
+      description: |-
+        The time period to filter by.
+
+        For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for insights that occurred in the past 7 days (168 hours).
+    - key: request_status
+      value: all
+      description: Filter alert dismissal requests by status. When specified, only requests with this status will be returned.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

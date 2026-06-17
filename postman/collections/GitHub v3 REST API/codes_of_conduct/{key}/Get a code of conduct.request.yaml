@@ -1,0 +1,23 @@
+$kind: http-request
+description: Returns information about the specified GitHub code of conduct.
+url: "{{baseUrl}}/codes_of_conduct/:key"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: key
+    value: string
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a code of conduct.resources/examples
+order: 1000

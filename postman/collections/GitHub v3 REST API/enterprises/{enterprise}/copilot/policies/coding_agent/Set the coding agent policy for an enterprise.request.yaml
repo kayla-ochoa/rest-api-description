@@ -1,0 +1,59 @@
+$kind: http-request
+description: |-
+  Sets the policy for Copilot cloud agent usage across an enterprise.
+
+  Enterprise owners can configure whether Copilot cloud agent is enabled for all
+  organizations, disabled for all organizations, configured by individual organization
+  admins, or enabled for selected organizations only.
+
+  Only enterprise owners can set the coding agent policy for their enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or `admin:enterprise` scopes to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/copilot/policies/coding_agent"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "policy_state": "enabled_for_all_orgs"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "policy_state": {
+          "type": "string",
+          "enum": [
+            "enabled_for_all_orgs",
+            "disabled_for_all_orgs",
+            "enabled_for_selected_orgs",
+            "configured_by_org_admins"
+          ],
+          "description": "The policy state for Copilot cloud agent in the enterprise. Can be one of `enabled_for_all_orgs`, `disabled_for_all_orgs`, `enabled_for_selected_orgs`, or `configured_by_org_admins`."
+        }
+      },
+      "required": [
+        "policy_state"
+      ]
+    }
+examples: ./.resources/Set the coding agent policy for an enterprise.resources/examples
+order: 2000

@@ -1,0 +1,51 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/migrations/:migration_id/repos/:repo_name/lock"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: migration_id
+      value: "5597"
+      description: The unique identifier of the migration.
+    - key: repo_name
+      value: string
+      description: repo_name parameter
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

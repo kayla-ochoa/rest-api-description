@@ -1,0 +1,28 @@
+$kind: http-example
+name: A header with no content is returned.
+request:
+  url: "{{baseUrl}}/orgs/:org/personal-access-token-requests/:pat_request_id"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: pat_request_id
+      value: "5597"
+      description: Unique identifier of the request for access via fine-grained personal access token.
+  body:
+    type: json
+    content: |-
+      {
+        "action": "deny",
+        "reason": "This request is denied because the access is too broad."
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

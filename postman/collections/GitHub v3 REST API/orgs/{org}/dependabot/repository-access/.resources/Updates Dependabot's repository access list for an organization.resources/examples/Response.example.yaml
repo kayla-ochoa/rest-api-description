@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/dependabot/repository-access"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "repository_ids_to_add": [
+          123,
+          456
+        ],
+        "repository_ids_to_remove": [
+          789
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

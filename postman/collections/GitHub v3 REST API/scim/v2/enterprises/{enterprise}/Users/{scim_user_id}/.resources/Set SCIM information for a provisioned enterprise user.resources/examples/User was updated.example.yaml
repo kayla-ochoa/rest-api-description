@@ -1,0 +1,290 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Users/:scim_user_id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/scim+json
+  pathVariables:
+    - key: scim_user_id
+      value: string
+      description: The unique identifier of the SCIM user.
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "schemas": [
+          "urn:ietf:params:scim:schemas:core:2.0:User"
+        ],
+        "externalId": "E012345",
+        "active": true,
+        "userName": "E012345",
+        "name": {
+          "formatted": "Ms. Mona Lisa Octocat",
+          "familyName": "Octocat",
+          "givenName": "Mona",
+          "middleName": "Lisa"
+        },
+        "displayName": "Mona Lisa",
+        "emails": [
+          {
+            "value": "mlisa@example.com",
+            "type": "work",
+            "primary": true
+          }
+        ],
+        "roles": [
+          {
+            "value": "user",
+            "primary": false
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/scim+json
+  body:
+    type: json
+    content: |-
+      {
+        "schemas": [
+          "urn:ietf:params:scim:schemas:core:2.0:User"
+        ],
+        "id": "7fce0092-d52e-4f76-b727-3955bd72c939",
+        "externalId": "E012345",
+        "active": true,
+        "userName": "E012345",
+        "name": {
+          "formatted": "Ms. Mona Lisa Octocat",
+          "familyName": "Octocat",
+          "givenName": "Mona",
+          "middleName": "Lisa"
+        },
+        "displayName": "Mona Lisa",
+        "emails": [
+          {
+            "value": "mlisa@example.com",
+            "type": "work",
+            "primary": true
+          }
+        ],
+        "roles": [
+          {
+            "value": "User",
+            "primary": false
+          }
+        ],
+        "meta": {
+          "resourceType": "User",
+          "created": "2012-03-27T19:59:26.000Z",
+          "lastModified": "2018-03-27T19:59:26.000Z",
+          "location": "https://api.github.localhost/scim/v2/Users/7fce0092-d52e-4f76-b727-3955bd72c939"
+        }
+      }
+    $type: |-
+      {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "schemas": {
+                "type": "array",
+                "example": [
+                  "urn:ietf:params:scim:schemas:core:2.0:User"
+                ],
+                "description": "The URIs that are used to indicate the namespaces of the SCIM schemas.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "externalId": {
+                "type": "string",
+                "example": "E012345",
+                "description": "A unique identifier for the resource as defined by the provisioning client."
+              },
+              "active": {
+                "type": "boolean",
+                "example": true,
+                "description": "Whether the user active in the IdP."
+              },
+              "userName": {
+                "type": "string",
+                "example": "E012345",
+                "description": "The username for the user."
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "formatted": {
+                    "type": "string",
+                    "example": "Ms. Mona Lisa Octocat",
+                    "description": "The full name, including all middle names, titles, and suffixes as appropriate, formatted for display."
+                  },
+                  "familyName": {
+                    "type": "string",
+                    "example": "Octocat",
+                    "description": "The family name of the user."
+                  },
+                  "givenName": {
+                    "type": "string",
+                    "example": "Mona",
+                    "description": "The given name of the user."
+                  },
+                  "middleName": {
+                    "type": "string",
+                    "example": "Lisa",
+                    "description": "The middle name(s) of the user."
+                  }
+                }
+              },
+              "displayName": {
+                "type": "string",
+                "example": "Mona Lisa",
+                "description": "A human-readable name for the user."
+              },
+              "emails": {
+                "type": "array",
+                "description": "The emails for the user.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "example": "mlisa@example.com",
+                      "description": "The email address."
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "work",
+                      "description": "The type of email address."
+                    },
+                    "primary": {
+                      "type": "boolean",
+                      "example": true,
+                      "description": "Whether this email address is the primary address."
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              "roles": {
+                "type": "array",
+                "description": "The roles assigned to the user.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "display": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string",
+                      "enum": [
+                        "user",
+                        "27d9891d-2c17-4f45-a262-781a0e55c80a",
+                        "guest_collaborator",
+                        "1ebc4a02-e56c-43a6-92a5-02ee09b90824",
+                        "enterprise_owner",
+                        "981df190-8801-4618-a08a-d91f6206c954",
+                        "ba4987ab-a1c3-412a-b58c-360fc407cb10",
+                        "billing_manager",
+                        "0e338b8c-cc7f-498a-928d-ea3470d7e7e3",
+                        "e6be2762-e4ad-4108-b72d-1bbe884a0f91"
+                      ],
+                      "example": "user",
+                      "description": "The role value representing a user role in GitHub."
+                    },
+                    "primary": {
+                      "type": "boolean",
+                      "example": false,
+                      "description": "Is the role a primary role for the user."
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "schemas",
+              "active",
+              "emails"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "7fce0092-d52e-4f76-b727-3955bd72c939",
+                "description": "The internally generated id for the user object."
+              },
+              "groups": {
+                "type": "array",
+                "description": "Provisioned SCIM groups that the user is a member of.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "$ref": {
+                      "type": "string"
+                    },
+                    "display": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "meta": {
+                "type": "object",
+                "description": "The metadata associated with the creation/updates to the user.",
+                "properties": {
+                  "resourceType": {
+                    "type": "string",
+                    "enum": [
+                      "User",
+                      "Group"
+                    ],
+                    "example": "User",
+                    "description": "A type of a resource"
+                  },
+                  "created": {
+                    "type": "string",
+                    "example": "2022-03-27T19:59:26.000Z",
+                    "description": "A date and time when the user was created."
+                  },
+                  "lastModified": {
+                    "type": "string",
+                    "example": "2022-03-27T19:59:26.000Z",
+                    "description": "A data and time when the user was last modified."
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "A URL location of an object"
+                  }
+                },
+                "required": [
+                  "resourceType"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "meta"
+            ]
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,41 @@
+$kind: http-example
+name: No Content when custom property values are successfully created or updated
+request:
+  url: "{{baseUrl}}/orgs/:org/properties/values"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "repository_names": [
+          "Hello-World",
+          "octo-repo"
+        ],
+        "properties": [
+          {
+            "property_name": "environment",
+            "value": "production"
+          },
+          {
+            "property_name": "service",
+            "value": "web"
+          },
+          {
+            "property_name": "team",
+            "value": "octocat"
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Engineering Team"
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "An internal server error occurred. Please try again later."
+      }
+order: 4000

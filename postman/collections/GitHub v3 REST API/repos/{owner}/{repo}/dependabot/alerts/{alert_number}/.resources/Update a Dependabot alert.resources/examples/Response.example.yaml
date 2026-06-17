@@ -1,0 +1,376 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/dependabot/alerts/:alert_number"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: alert_number
+      value: "3336"
+      description: |-
+        The number that identifies a Dependabot alert in its repository.
+        You can find this at the end of the URL for a Dependabot alert within GitHub,
+        or in `number` fields in the response from the
+        `GET /repos/{owner}/{repo}/dependabot/alerts` operation.
+  body:
+    type: json
+    content: |-
+      {
+        "state": "dismissed",
+        "dismissed_reason": "tolerable_risk",
+        "dismissed_comment": "This alert is accurate but we use a sanitizer."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "number": 2,
+        "state": "dismissed",
+        "dependency": {
+          "package": {
+            "ecosystem": "pip",
+            "name": "django"
+          },
+          "manifest_path": "path/to/requirements.txt",
+          "scope": "runtime"
+        },
+        "security_advisory": {
+          "ghsa_id": "GHSA-rf4j-j272-fj86",
+          "cve_id": "CVE-2018-6188",
+          "summary": "Django allows remote attackers to obtain potentially sensitive information by leveraging data exposure from the confirm_login_allowed() method, as demonstrated by discovering whether a user account is inactive",
+          "description": "django.contrib.auth.forms.AuthenticationForm in Django 2.0 before 2.0.2, and 1.11.8 and 1.11.9, allows remote attackers to obtain potentially sensitive information by leveraging data exposure from the confirm_login_allowed() method, as demonstrated by discovering whether a user account is inactive.",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "django"
+              },
+              "severity": "high",
+              "vulnerable_version_range": ">= 2.0.0, < 2.0.2",
+              "first_patched_version": {
+                "identifier": "2.0.2"
+              }
+            },
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "django"
+              },
+              "severity": "high",
+              "vulnerable_version_range": ">= 1.11.8, < 1.11.10",
+              "first_patched_version": {
+                "identifier": "1.11.10"
+              }
+            }
+          ],
+          "severity": "high",
+          "cvss": {
+            "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 7.5
+          },
+          "cvss_severities": {
+            "cvss_v3": {
+              "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "score": 7.5
+            },
+            "cvss_v4": {
+              "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+              "score": 8.7
+            }
+          },
+          "cwes": [
+            {
+              "cwe_id": "CWE-200",
+              "name": "Exposure of Sensitive Information to an Unauthorized Actor"
+            }
+          ],
+          "identifiers": [
+            {
+              "type": "GHSA",
+              "value": "GHSA-rf4j-j272-fj86"
+            },
+            {
+              "type": "CVE",
+              "value": "CVE-2018-6188"
+            }
+          ],
+          "references": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-6188"
+            },
+            {
+              "url": "https://github.com/advisories/GHSA-rf4j-j272-fj86"
+            },
+            {
+              "url": "https://usn.ubuntu.com/3559-1/"
+            },
+            {
+              "url": "https://www.djangoproject.com/weblog/2018/feb/01/security-releases/"
+            },
+            {
+              "url": "http://www.securitytracker.com/id/1040422"
+            }
+          ],
+          "published_at": "2018-10-03T21:13:54Z",
+          "updated_at": "2022-04-26T18:35:37Z",
+          "withdrawn_at": null
+        },
+        "security_vulnerability": {
+          "package": {
+            "ecosystem": "pip",
+            "name": "django"
+          },
+          "severity": "high",
+          "vulnerable_version_range": ">= 2.0.0, < 2.0.2",
+          "first_patched_version": {
+            "identifier": "2.0.2"
+          }
+        },
+        "url": "https://api.github.com/repos/octocat/hello-world/dependabot/alerts/2",
+        "html_url": "https://github.com/octocat/hello-world/security/dependabot/2",
+        "created_at": "2022-06-15T07:43:03Z",
+        "updated_at": "2022-08-23T14:29:47Z",
+        "dismissed_at": "2022-08-23T14:29:47Z",
+        "dismissed_by": {
+          "login": "octocat",
+          "id": 1,
+          "node_id": "MDQ6VXNlcjE=",
+          "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/octocat",
+          "html_url": "https://github.com/octocat",
+          "followers_url": "https://api.github.com/users/octocat/followers",
+          "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+          "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+          "organizations_url": "https://api.github.com/users/octocat/orgs",
+          "repos_url": "https://api.github.com/users/octocat/repos",
+          "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/octocat/received_events",
+          "type": "User",
+          "site_admin": false
+        },
+        "dismissed_reason": "tolerable_risk",
+        "dismissed_comment": "This alert is accurate but we use a sanitizer.",
+        "fixed_at": null,
+        "assignees": []
+      }
+    $type: |-
+      {
+        "description": "A Dependabot alert.",
+        "type": "object",
+        "properties": {
+          "dismissed_by": {
+            "type": "object",
+            "title": "Simple User",
+            "description": "A GitHub user.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "login": {
+                "type": "string",
+                "example": "octocat"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "format": "int64"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VXNlcjE="
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif",
+                "format": "uri"
+              },
+              "gravatar_id": {
+                "type": "string",
+                "example": "41d064eb2195891e12d0413f63227ea7"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "followers_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/followers",
+                "format": "uri"
+              },
+              "following_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/following{/other_user}"
+              },
+              "gists_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+              },
+              "starred_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+              },
+              "subscriptions_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/subscriptions",
+                "format": "uri"
+              },
+              "organizations_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/orgs",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/events{/privacy}"
+              },
+              "received_events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/received_events",
+                "format": "uri"
+              },
+              "type": {
+                "type": "string",
+                "example": "User"
+              },
+              "site_admin": {
+                "type": "boolean"
+              },
+              "starred_at": {
+                "type": "string",
+                "example": "\"2020-07-09T00:17:55Z\""
+              },
+              "user_view_type": {
+                "type": "string",
+                "example": "public"
+              }
+            },
+            "required": [
+              "avatar_url",
+              "events_url",
+              "followers_url",
+              "following_url",
+              "gists_url",
+              "gravatar_id",
+              "html_url",
+              "id",
+              "node_id",
+              "login",
+              "organizations_url",
+              "received_events_url",
+              "repos_url",
+              "site_admin",
+              "starred_url",
+              "subscriptions_url",
+              "type",
+              "url"
+            ]
+          },
+          "dismissed_reason": {
+            "type": "string",
+            "enum": [
+              "fix_started",
+              "inaccurate",
+              "no_bandwidth",
+              "not_used",
+              "tolerable_risk"
+            ],
+            "description": "The reason that the alert was dismissed."
+          },
+          "dismissed_comment": {
+            "type": "string",
+            "maxLength": 280,
+            "description": "An optional comment associated with the alert's dismissal."
+          },
+          "dismissal_request": {
+            "type": "object",
+            "title": "Dependabot alert dismissal request",
+            "description": "Information about an active dismissal request for this Dependabot alert.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The unique identifier of the dismissal request."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "approved",
+                  "rejected",
+                  "cancelled"
+                ],
+                "description": "The current status of the dismissal request."
+              },
+              "requester": {
+                "type": "object",
+                "description": "The user who requested the dismissal.",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The unique identifier of the user."
+                  },
+                  "login": {
+                    "type": "string",
+                    "description": "The login name of the user."
+                  }
+                }
+              },
+              "created_at": {
+                "type": "string",
+                "description": "The date and time when the dismissal request was created.",
+                "format": "date-time"
+              },
+              "url": {
+                "type": "string",
+                "description": "The API URL to get more information about this dismissal request.",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "number",
+          "state",
+          "dependency",
+          "security_advisory",
+          "security_vulnerability",
+          "url",
+          "html_url",
+          "created_at",
+          "updated_at",
+          "dismissed_at",
+          "dismissed_by",
+          "dismissed_reason",
+          "dismissed_comment",
+          "fixed_at"
+        ]
+      }
+order: 1000

@@ -1,0 +1,26 @@
+$kind: http-example
+name: Unprocessable entity if you attempt to modify an enterprise team at the organization level.
+request:
+  url: "{{baseUrl}}/orgs/:org/teams/:team_slug/invitations?per_page=30&page=1"
+  method: GET
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 2000

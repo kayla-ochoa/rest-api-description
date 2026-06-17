@@ -1,0 +1,101 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/custom-agents/source"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "organization_id": 123
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "organization": {
+          "id": 123,
+          "login": "my-org",
+          "avatar_url": "https://avatars.githubusercontent.com/u/123"
+        },
+        "repository": {
+          "id": 456,
+          "name": ".github-private",
+          "full_name": "my-org/.github-private"
+        },
+        "ruleset": {
+          "id": 10783894,
+          "name": "Enterprise Custom Agent Configuration",
+          "enforcement": "enabled"
+        }
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The ID of the organization."
+              },
+              "login": {
+                "type": "string",
+                "description": "The login name of the organization."
+              },
+              "avatar_url": {
+                "type": "string",
+                "description": "The avatar URL of the organization."
+              }
+            }
+          },
+          "repository": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The ID of the .github-private repository."
+              },
+              "name": {
+                "type": "string",
+                "description": "The name of the repository."
+              },
+              "full_name": {
+                "type": "string",
+                "description": "The full name of the repository (owner/name)."
+              }
+            }
+          },
+          "ruleset": {
+            "type": "object",
+            "description": "The created or existing ruleset (if create_ruleset was true).",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The ID of the ruleset."
+              },
+              "name": {
+                "type": "string",
+                "description": "The name of the ruleset."
+              },
+              "enforcement": {
+                "type": "string",
+                "description": "The enforcement level of the ruleset."
+              }
+            }
+          }
+        }
+      }
+order: 1000

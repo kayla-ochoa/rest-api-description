@@ -1,0 +1,58 @@
+$kind: http-request
+description: |-
+  Deletes a resource from a specific Copilot Space owned by a user.
+  The authenticated user must have write permissions on the space.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/resources/:space_resource_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_resource_id
+    value: "5597"
+    description: The unique identifier of the resource.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a resource from a Copilot Space for a user.resources/examples
+order: 3000

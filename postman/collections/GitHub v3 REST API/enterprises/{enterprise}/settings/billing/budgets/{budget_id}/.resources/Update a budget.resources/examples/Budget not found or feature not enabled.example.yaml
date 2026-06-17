@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/budgets/:budget_id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name
+    - key: budget_id
+      value: string
+      description: The unique identifier of the budget
+  body:
+    type: json
+    content: |-
+      {
+        "prevent_further_usage": false,
+        "budget_amount": 10,
+        "budget_alerting": {
+          "will_alert": false,
+          "alert_recipients": []
+        }
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Budget with ID 550e8400-e29b-41d4-a716-446655440000 not found.",
+        "documentation_url": "https://docs.github.com/rest/billing/budgets#update-a-budget"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 5000

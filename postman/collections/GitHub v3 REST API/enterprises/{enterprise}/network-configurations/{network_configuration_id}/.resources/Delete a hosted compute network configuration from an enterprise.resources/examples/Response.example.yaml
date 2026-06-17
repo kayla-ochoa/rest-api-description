@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/network-configurations/:network_configuration_id"
+  method: DELETE
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: network_configuration_id
+      value: string
+      description: Unique identifier of the hosted compute network configuration.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

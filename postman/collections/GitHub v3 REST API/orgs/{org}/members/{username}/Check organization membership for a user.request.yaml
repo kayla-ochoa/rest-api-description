@@ -1,0 +1,37 @@
+$kind: http-request
+description: Check if a user is, publicly or privately, a member of the organization.
+url: "{{baseUrl}}/orgs/:org/members/:username"
+method: GET
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Check organization membership for a user.resources/examples
+order: 3000

@@ -1,0 +1,54 @@
+$kind: http-request
+name: Set selected organizations enabled for GitHub Actions in an enterprise
+description: |-
+  Replaces the list of selected organizations that are enabled for GitHub Actions in an enterprise. To use this endpoint, the enterprise permission policy for `enabled_organizations` must be configured to `selected`. For more information, see "[Set GitHub Actions permissions for an enterprise](#set-github-actions-permissions-for-an-enterprise)."
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/organizations"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_organization_ids": [
+        32,
+        91
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_organization_ids": {
+          "type": "array",
+          "description": "List of organization IDs to enable for GitHub Actions.",
+          "items": {
+            "type": "integer",
+            "description": "Unique identifier of the organization."
+          }
+        }
+      },
+      "required": [
+        "selected_organization_ids"
+      ]
+    }
+examples: ./.resources/Set selected organizations enabled for GitHub Actions in an ente.resources/examples
+order: 3000

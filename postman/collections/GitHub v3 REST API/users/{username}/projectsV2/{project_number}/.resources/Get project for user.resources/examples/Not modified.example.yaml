@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:username/projectsV2/:project_number"
+  method: GET
+  pathVariables:
+    - key: project_number
+      value: "5597"
+      description: The project's number.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

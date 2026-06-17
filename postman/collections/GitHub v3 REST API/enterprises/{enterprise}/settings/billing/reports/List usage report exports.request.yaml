@@ -1,0 +1,24 @@
+$kind: http-request
+description: Lists all usage report exports for an enterprise. The authenticated user must be an enterprise admin or billing manager.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/reports"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List usage report exports.resources/examples
+order: 2000

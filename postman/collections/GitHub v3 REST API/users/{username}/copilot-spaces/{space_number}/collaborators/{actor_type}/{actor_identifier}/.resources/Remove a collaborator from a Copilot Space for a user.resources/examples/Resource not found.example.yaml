@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/collaborators/:actor_type/:actor_identifier"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+    - key: space_number
+      value: "5597"
+      description: The unique identifier of the Copilot Space.
+    - key: actor_type
+      value: Team
+      description: The type of actor (must be `User` for user-owned spaces; `Team` will be rejected).
+    - key: actor_identifier
+      value: string
+      description: The username of the collaborator. The numeric user ID is also accepted.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

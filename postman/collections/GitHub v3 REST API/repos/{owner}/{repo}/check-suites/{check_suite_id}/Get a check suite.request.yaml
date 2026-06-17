@@ -1,0 +1,60 @@
+$kind: http-request
+description: |-
+  Gets a single check suite using its `id`.
+
+  > [!NOTE]
+  > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value for `head_branch`.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
+url: "{{baseUrl}}/repos/:owner/:repo/check-suites/:check_suite_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: check_suite_id
+    value: "5597"
+    description: The unique identifier of the check suite.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a check suite.resources/examples
+order: 3000

@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot/coding-agent/permissions"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enabled_repositories": "all"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "enabled_repositories": {
+            "type": "string",
+            "enum": [
+              "all",
+              "selected",
+              "none"
+            ],
+            "description": "The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`."
+          },
+          "selected_repositories_url": {
+            "type": "string",
+            "description": "The URL for the selected repositories endpoint. Only present when `enabled_repositories` is `selected`."
+          }
+        },
+        "required": [
+          "enabled_repositories"
+        ]
+      }
+order: 1000

@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot/content_exclusion"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "octo-repo": [
+          "/src/some-dir/kernel.rs"
+        ]
+      }
+    $type: |-
+      {
+        "description": "List all Copilot Content Exclusion rules for an organization.",
+        "title": "Copilot Organization Content Exclusion Details",
+        "type": "object"
+      }
+order: 1000

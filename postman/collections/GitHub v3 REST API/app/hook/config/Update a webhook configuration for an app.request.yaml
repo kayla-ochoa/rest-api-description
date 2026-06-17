@@ -1,0 +1,55 @@
+$kind: http-request
+description: |-
+  Updates the webhook configuration for a GitHub App. For more information about configuring a webhook for your app, see "[Creating a GitHub App](/developers/apps/creating-a-github-app)."
+
+  You must use a [JWT](https://docs.github.com/enterprise-cloud@latest/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+url: "{{baseUrl}}/app/hook/config"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "content_type": "json",
+      "insecure_ssl": "0",
+      "secret": "********",
+      "url": "https://example.com/webhook"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "example": "https://example.com/webhook",
+          "description": "The URL to which the payloads will be delivered.",
+          "format": "uri"
+        },
+        "content_type": {
+          "type": "string",
+          "example": "\"json\"",
+          "description": "The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`."
+        },
+        "secret": {
+          "type": "string",
+          "example": "\"********\"",
+          "description": "If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature headers](https://docs.github.com/enterprise-cloud@latest/webhooks/event-payloads/#delivery-headers)."
+        },
+        "insecure_ssl": {
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "Determines whether the SSL certificate of the host for `url` will be verified when delivering payloads. Supported values include `0` (verification is performed) and `1` (verification is not performed). The default is `0`. **We strongly recommend not setting this to `1` as you are subject to man-in-the-middle and other attacks.**",
+              "example": "\"0\""
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      }
+    }
+examples: ./.resources/Update a webhook configuration for an app.resources/examples
+order: 2000

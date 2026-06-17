@@ -1,0 +1,94 @@
+$kind: http-request
+description: |-
+  Updates a deployment branch or tag policy for an environment.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/environments/:environment_name/deployment-branch-policies/:branch_policy_id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: environment_name
+    value: string
+    description: The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with `%2F`.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: branch_policy_id
+    value: "5597"
+    description: The unique identifier of the branch policy.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "release/*"
+    }
+  $type: |-
+    {
+      "title": "Deployment branch policy name pattern",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "release/*",
+          "description": "The name pattern that branches must match in order to deploy to the environment.\n\nWildcard characters will not match `/`. For example, to match branches that begin with `release/` and contain an additional single slash, use `release/*/*`.\nFor more information about pattern matching syntax, see the [Ruby File.fnmatch documentation](https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch)."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+examples: ./.resources/Update a deployment branch policy.resources/examples
+order: 2000

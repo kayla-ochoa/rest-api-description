@@ -1,0 +1,113 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers?state=active"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: state
+      value: active
+      description: Set to `active` or `deleted` to only list cost centers in a specific state.
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "costCenters": [
+          {
+            "id": "2eeb8ffe-6903-11ee-8c99-0242ac120002",
+            "name": "Cost Center Name",
+            "state": "active",
+            "azure_subscription": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+            "resources": [
+              {
+                "type": "User",
+                "name": "Monalisa"
+              },
+              {
+                "type": "Repo",
+                "name": "octocat/hello-world"
+              }
+            ]
+          },
+          {
+            "id": "3ffb9ffe-6903-11ee-8c99-0242ac120003",
+            "name": "Another Cost Center",
+            "state": "active",
+            "resources": [
+              {
+                "type": "User",
+                "name": "Octocat"
+              }
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "costCenters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "ID of the cost center."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name of the cost center."
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "deleted"
+                  ],
+                  "description": "State of the cost center."
+                },
+                "azure_subscription": {
+                  "type": "string",
+                  "description": "Azure subscription ID associated with the cost center. Only present for cost centers linked to Azure subscriptions."
+                },
+                "resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "Type of the resource."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Name of the resource."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "name"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "resources"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

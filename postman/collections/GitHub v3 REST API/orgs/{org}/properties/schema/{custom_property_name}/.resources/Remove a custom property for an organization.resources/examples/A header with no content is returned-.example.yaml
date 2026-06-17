@@ -1,0 +1,19 @@
+$kind: http-example
+name: A header with no content is returned.
+request:
+  url: "{{baseUrl}}/orgs/:org/properties/schema/:custom_property_name"
+  method: DELETE
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: custom_property_name
+      value: string
+      description: The custom property name
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,63 @@
+$kind: http-request
+name: Remove enterprise teams from the Copilot subscription for an enterprise
+description: |-
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Sets seats for all members of each enterprise team specified to "pending cancellation".
+  This will cause the members of the specified enterprise team(s) to lose access to GitHub Copilot at the end of the current billing cycle unless they retain access through another enterprise team.
+
+  Only enterprise owners can cancel Copilot seats for their enterprise members.
+
+  The response contains the total number of seats set to "pending cancellation".
+
+  OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or `admin:enterprise` scopes to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/copilot/billing/selected_enterprise_teams"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_enterprise_teams": [
+        "engteam1",
+        "engteam2",
+        "engteam3"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_enterprise_teams": {
+          "type": "array",
+          "description": "List of enterprise team names within the enterprise to which to grant access to GitHub Copilot.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "selected_enterprise_teams"
+      ]
+    }
+examples: ./.resources/Remove enterprise teams from the Copilot subscription for an ent.resources/examples
+order: 2000

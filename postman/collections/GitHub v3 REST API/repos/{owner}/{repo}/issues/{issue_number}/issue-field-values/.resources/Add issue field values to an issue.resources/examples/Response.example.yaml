@@ -1,0 +1,195 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/issues/:issue_number/issue-field-values"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: issue_number
+      value: "5597"
+      description: The number that identifies the issue.
+  body:
+    type: json
+    content: |-
+      {
+        "issue_field_values": [
+          {
+            "field_id": 123,
+            "value": "Critical"
+          },
+          {
+            "field_id": 456,
+            "value": 5
+          },
+          {
+            "field_id": 789,
+            "value": "2024-12-31"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "issue_field_id": 1,
+          "node_id": "IFT_GDKND",
+          "data_type": "text",
+          "value": "DRI"
+        },
+        {
+          "issue_field_id": 2,
+          "node_id": "IFSS_SADMS",
+          "data_type": "single_select",
+          "value": 1,
+          "single_select_option": {
+            "id": 1,
+            "name": "High",
+            "color": "red"
+          }
+        },
+        {
+          "issue_field_id": 3,
+          "node_id": "IFN_POINTS",
+          "data_type": "number",
+          "value": 42
+        },
+        {
+          "issue_field_id": 4,
+          "node_id": "IFD_DUEDATE",
+          "data_type": "date",
+          "value": "2025-12-25"
+        },
+        {
+          "issue_field_id": 5,
+          "node_id": "IFMS_LABELS",
+          "data_type": "multi_select",
+          "value": "Frontend,Backend",
+          "multi_select_options": [
+            {
+              "id": 1,
+              "name": "Frontend",
+              "color": "blue"
+            },
+            {
+              "id": 2,
+              "name": "Backend",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "description": "The current issue field values for this issue after adding the new values",
+        "items": {
+          "description": "A value assigned to an issue field",
+          "title": "Issue Field Value",
+          "type": "object",
+          "properties": {
+            "issue_field_id": {
+              "type": "integer",
+              "example": 1,
+              "description": "Unique identifier for the issue field.",
+              "format": "int64"
+            },
+            "node_id": {
+              "type": "string",
+              "example": "IFT_GDKND"
+            },
+            "data_type": {
+              "type": "string",
+              "enum": [
+                "text",
+                "single_select",
+                "multi_select",
+                "number",
+                "date"
+              ],
+              "example": "text",
+              "description": "The data type of the issue field"
+            },
+            "value": {
+              "type": "string",
+              "example": "Sample text"
+            },
+            "single_select_option": {
+              "type": "object",
+              "description": "Details about the selected option (only present for single_select fields)",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1,
+                  "description": "Unique identifier for the option.",
+                  "format": "int64"
+                },
+                "name": {
+                  "type": "string",
+                  "example": "High",
+                  "description": "The name of the option"
+                },
+                "color": {
+                  "type": "string",
+                  "example": "red",
+                  "description": "The color of the option"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "color"
+              ]
+            },
+            "multi_select_options": {
+              "type": "array",
+              "description": "Details about the selected options",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1,
+                    "description": "Unique identifier for the option.",
+                    "format": "int64"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "High",
+                    "description": "The name of the option"
+                  },
+                  "color": {
+                    "type": "string",
+                    "example": "red",
+                    "description": "The color of the option"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "color"
+                ]
+              }
+            }
+          },
+          "required": [
+            "issue_field_id",
+            "node_id",
+            "data_type",
+            "value"
+          ]
+        }
+      }
+order: 1000

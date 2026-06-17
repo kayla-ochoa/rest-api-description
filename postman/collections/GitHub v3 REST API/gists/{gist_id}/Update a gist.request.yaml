@@ -1,0 +1,66 @@
+$kind: http-request
+description: |-
+  Allows you to update a gist's description and to update, delete, or rename gist files. Files
+  from the previous version of the gist that aren't explicitly changed during an edit
+  are unchanged.
+
+  At least one of `description` or `files` is required.
+
+  This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+
+  - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific media type.
+url: "{{baseUrl}}/gists/:gist_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: gist_id
+    value: string
+    description: The unique identifier of the gist.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "description": "An updated gist description",
+      "files": {
+        "README.md": {
+          "content": "Hello World from GitHub"
+        }
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "example": "Example Ruby script",
+          "description": "The description of the gist."
+        },
+        "files": {
+          "type": "object",
+          "example": {
+            "hello.rb": {
+              "content": "blah",
+              "filename": "goodbye.rb"
+            }
+          },
+          "description": "The gist files to be updated, renamed, or deleted. Each `key` must match the current filename\n(including extension) of the targeted gist file. For example: `hello.py`.\n\nTo delete a file, set the whole file to null. For example: `hello.py : null`. The file will also be\ndeleted if the specified object does not contain at least one of `content` or `filename`."
+        }
+      }
+    }
+examples: ./.resources/Update a gist.resources/examples
+order: 7000

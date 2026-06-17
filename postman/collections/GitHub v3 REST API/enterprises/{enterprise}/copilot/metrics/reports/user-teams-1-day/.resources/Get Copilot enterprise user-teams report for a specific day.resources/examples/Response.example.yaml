@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/metrics/reports/user-teams-1-day?day=2025-10-13"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: day
+      value: 2025-10-13
+      description: The day to request data for, in `YYYY-MM-DD` format.
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "download_links": [
+          "https://example.com/copilot-usage-report-1.ndjson",
+          "https://example.com/copilot-usage-report-2.ndjson"
+        ],
+        "report_day": "2025-07-01"
+      }
+    $type: |-
+      {
+        "description": "Links to download the Copilot usage metrics report for an enterprise/organization for a specific day.",
+        "title": "Copilot Metrics 1 Day Report",
+        "type": "object",
+        "properties": {
+          "download_links": {
+            "type": "array",
+            "description": "The URLs to download the Copilot usage metrics report for the enterprise/organization for the specified day.",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "report_day": {
+            "type": "string",
+            "description": "The day of the report in `YYYY-MM-DD` format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "download_links",
+          "report_day"
+        ]
+      }
+order: 1000

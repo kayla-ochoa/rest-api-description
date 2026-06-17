@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/workflow"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "default_workflow_permissions": "read",
+        "can_approve_pull_request_reviews": true
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "default_workflow_permissions": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ],
+            "description": "The default workflow permissions granted to the GITHUB_TOKEN when running workflows."
+          },
+          "can_approve_pull_request_reviews": {
+            "type": "boolean",
+            "description": "Whether GitHub Actions can approve pull requests. Enabling this can be a security risk."
+          }
+        },
+        "required": [
+          "default_workflow_permissions",
+          "can_approve_pull_request_reviews"
+        ]
+      }
+order: 1000

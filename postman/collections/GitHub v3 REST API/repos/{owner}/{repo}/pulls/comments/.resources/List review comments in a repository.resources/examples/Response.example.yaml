@@ -1,0 +1,496 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/pulls/comments?sort=updated&direction=desc&since=1983-09-25T03:38:29.269Z&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: sort
+      value: updated
+    - key: direction
+      value: desc
+      description: The direction to sort results. Ignored without `sort` parameter.
+    - key: since
+      value: 1983-09-25T03:38:29.269Z
+      description: "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "url": "https://api.github.com/repos/octocat/Hello-World/pulls/comments/1",
+          "pull_request_review_id": 42,
+          "id": 10,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDEw",
+          "diff_hunk": "@@ -16,33 +16,40 @@ public class Connection : IConnection...",
+          "path": "file1.txt",
+          "position": 1,
+          "original_position": 4,
+          "commit_id": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+          "original_commit_id": "9c48853fa3dc5c1c3d6f1f1cd1f2743e72652840",
+          "in_reply_to_id": 8,
+          "user": {
+            "login": "octocat",
+            "id": 1,
+            "node_id": "MDQ6VXNlcjE=",
+            "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/octocat",
+            "html_url": "https://github.com/octocat",
+            "followers_url": "https://api.github.com/users/octocat/followers",
+            "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+            "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+            "organizations_url": "https://api.github.com/users/octocat/orgs",
+            "repos_url": "https://api.github.com/users/octocat/repos",
+            "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/octocat/received_events",
+            "type": "User",
+            "site_admin": false
+          },
+          "body": "Great stuff!",
+          "created_at": "2011-04-14T16:00:49Z",
+          "updated_at": "2011-04-14T16:00:49Z",
+          "html_url": "https://github.com/octocat/Hello-World/pull/1#discussion-diff-1",
+          "pull_request_url": "https://api.github.com/repos/octocat/Hello-World/pulls/1",
+          "author_association": "NONE",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/octocat/Hello-World/pulls/comments/1"
+            },
+            "html": {
+              "href": "https://github.com/octocat/Hello-World/pull/1#discussion-diff-1"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/octocat/Hello-World/pulls/1"
+            }
+          },
+          "start_line": 1,
+          "original_start_line": 1,
+          "start_side": "RIGHT",
+          "line": 2,
+          "original_line": 2,
+          "side": "RIGHT"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Pull Request Review Comments are comments on a portion of the Pull Request's diff.",
+          "title": "Pull Request Review Comment",
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "example": "https://api.github.com/repos/octocat/Hello-World/pulls/comments/1",
+              "description": "URL for the pull request review comment"
+            },
+            "pull_request_review_id": {
+              "type": "integer",
+              "example": 42,
+              "description": "The ID of the pull request review to which the comment belongs.",
+              "format": "int64"
+            },
+            "id": {
+              "type": "integer",
+              "example": 1,
+              "description": "The ID of the pull request review comment.",
+              "format": "int64"
+            },
+            "node_id": {
+              "type": "string",
+              "example": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDEw",
+              "description": "The node ID of the pull request review comment."
+            },
+            "diff_hunk": {
+              "type": "string",
+              "example": "@@ -16,33 +16,40 @@ public class Connection : IConnection...",
+              "description": "The diff of the line that the comment refers to."
+            },
+            "path": {
+              "type": "string",
+              "example": "config/database.yaml",
+              "description": "The relative path of the file to which the comment applies."
+            },
+            "position": {
+              "type": "integer",
+              "example": 1,
+              "description": "The line index in the diff to which the comment applies. This field is closing down; use `line` instead."
+            },
+            "original_position": {
+              "type": "integer",
+              "example": 4,
+              "description": "The index of the original line in the diff to which the comment applies. This field is closing down; use `original_line` instead."
+            },
+            "commit_id": {
+              "type": "string",
+              "example": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+              "description": "The SHA of the commit to which the comment applies."
+            },
+            "original_commit_id": {
+              "type": "string",
+              "example": "9c48853fa3dc5c1c3d6f1f1cd1f2743e72652840",
+              "description": "The SHA of the original commit to which the comment applies."
+            },
+            "in_reply_to_id": {
+              "type": "integer",
+              "example": 8,
+              "description": "The comment ID to reply to."
+            },
+            "user": {
+              "type": "object",
+              "title": "Simple User",
+              "description": "A GitHub user.",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "login": {
+                  "type": "string",
+                  "example": "octocat"
+                },
+                "id": {
+                  "type": "integer",
+                  "example": 1,
+                  "format": "int64"
+                },
+                "node_id": {
+                  "type": "string",
+                  "example": "MDQ6VXNlcjE="
+                },
+                "avatar_url": {
+                  "type": "string",
+                  "example": "https://github.com/images/error/octocat_happy.gif",
+                  "format": "uri"
+                },
+                "gravatar_id": {
+                  "type": "string",
+                  "example": "41d064eb2195891e12d0413f63227ea7"
+                },
+                "url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat",
+                  "format": "uri"
+                },
+                "html_url": {
+                  "type": "string",
+                  "example": "https://github.com/octocat",
+                  "format": "uri"
+                },
+                "followers_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/followers",
+                  "format": "uri"
+                },
+                "following_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/following{/other_user}"
+                },
+                "gists_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                },
+                "starred_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                },
+                "subscriptions_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/subscriptions",
+                  "format": "uri"
+                },
+                "organizations_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/orgs",
+                  "format": "uri"
+                },
+                "repos_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/repos",
+                  "format": "uri"
+                },
+                "events_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/events{/privacy}"
+                },
+                "received_events_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/received_events",
+                  "format": "uri"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "User"
+                },
+                "site_admin": {
+                  "type": "boolean"
+                },
+                "starred_at": {
+                  "type": "string",
+                  "example": "\"2020-07-09T00:17:55Z\""
+                },
+                "user_view_type": {
+                  "type": "string",
+                  "example": "public"
+                }
+              },
+              "required": [
+                "avatar_url",
+                "events_url",
+                "followers_url",
+                "following_url",
+                "gists_url",
+                "gravatar_id",
+                "html_url",
+                "id",
+                "node_id",
+                "login",
+                "organizations_url",
+                "received_events_url",
+                "repos_url",
+                "site_admin",
+                "starred_url",
+                "subscriptions_url",
+                "type",
+                "url"
+              ]
+            },
+            "body": {
+              "type": "string",
+              "example": "We should probably include a check for null values here.",
+              "description": "The text of the comment."
+            },
+            "created_at": {
+              "type": "string",
+              "example": "2011-04-14T16:00:49Z",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "example": "2011-04-14T16:00:49Z",
+              "format": "date-time"
+            },
+            "html_url": {
+              "type": "string",
+              "example": "https://github.com/octocat/Hello-World/pull/1#discussion-diff-1",
+              "description": "HTML URL for the pull request review comment.",
+              "format": "uri"
+            },
+            "pull_request_url": {
+              "type": "string",
+              "example": "https://api.github.com/repos/octocat/Hello-World/pulls/1",
+              "description": "URL for the pull request that the review comment belongs to.",
+              "format": "uri"
+            },
+            "author_association": {
+              "type": "string",
+              "enum": [
+                "COLLABORATOR",
+                "CONTRIBUTOR",
+                "FIRST_TIMER",
+                "FIRST_TIME_CONTRIBUTOR",
+                "MANNEQUIN",
+                "MEMBER",
+                "NONE",
+                "OWNER"
+              ],
+              "example": "OWNER",
+              "title": "author_association",
+              "description": "How the author is associated with the repository."
+            },
+            "_links": {
+              "type": "object",
+              "properties": {
+                "self": {
+                  "type": "object",
+                  "properties": {
+                    "href": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/pulls/comments/1",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "href"
+                  ]
+                },
+                "html": {
+                  "type": "object",
+                  "properties": {
+                    "href": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/pull/1#discussion-diff-1",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "href"
+                  ]
+                },
+                "pull_request": {
+                  "type": "object",
+                  "properties": {
+                    "href": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/pulls/1",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "href"
+                  ]
+                }
+              },
+              "required": [
+                "self",
+                "html",
+                "pull_request"
+              ]
+            },
+            "start_line": {
+              "type": "integer",
+              "example": 2,
+              "description": "The first line of the range for a multi-line comment."
+            },
+            "original_start_line": {
+              "type": "integer",
+              "example": 2,
+              "description": "The first line of the range for a multi-line comment."
+            },
+            "start_side": {
+              "type": "string",
+              "enum": [
+                "LEFT",
+                "RIGHT"
+              ],
+              "description": "The side of the first line of the range for a multi-line comment."
+            },
+            "line": {
+              "type": "integer",
+              "example": 2,
+              "description": "The line of the blob to which the comment applies. The last line of the range for a multi-line comment"
+            },
+            "original_line": {
+              "type": "integer",
+              "example": 2,
+              "description": "The line of the blob to which the comment applies. The last line of the range for a multi-line comment"
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "LEFT",
+                "RIGHT"
+              ],
+              "description": "The side of the diff to which the comment applies. The side of the last line of the range for a multi-line comment"
+            },
+            "subject_type": {
+              "type": "string",
+              "enum": [
+                "line",
+                "file"
+              ],
+              "description": "The level at which the comment is targeted, can be a diff line or a file."
+            },
+            "reactions": {
+              "type": "object",
+              "title": "Reaction Rollup",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "total_count": {
+                  "type": "integer"
+                },
+                "+1": {
+                  "type": "integer"
+                },
+                "-1": {
+                  "type": "integer"
+                },
+                "laugh": {
+                  "type": "integer"
+                },
+                "confused": {
+                  "type": "integer"
+                },
+                "heart": {
+                  "type": "integer"
+                },
+                "hooray": {
+                  "type": "integer"
+                },
+                "eyes": {
+                  "type": "integer"
+                },
+                "rocket": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "url",
+                "total_count",
+                "+1",
+                "-1",
+                "laugh",
+                "confused",
+                "heart",
+                "hooray",
+                "eyes",
+                "rocket"
+              ]
+            },
+            "body_html": {
+              "type": "string",
+              "example": "\"<p>comment body</p>\""
+            },
+            "body_text": {
+              "type": "string",
+              "example": "\"comment body\""
+            }
+          },
+          "required": [
+            "url",
+            "id",
+            "node_id",
+            "pull_request_review_id",
+            "diff_hunk",
+            "path",
+            "commit_id",
+            "original_commit_id",
+            "user",
+            "body",
+            "created_at",
+            "updated_at",
+            "html_url",
+            "pull_request_url",
+            "author_association",
+            "_links"
+          ]
+        }
+      }
+order: 1000

@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/dependabot/alerts/:alert_number"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: alert_number
+      value: "3336"
+      description: |-
+        The number that identifies a Dependabot alert in its repository.
+        You can find this at the end of the URL for a Dependabot alert within GitHub,
+        or in `number` fields in the response from the
+        `GET /repos/{owner}/{repo}/dependabot/alerts` operation.
+  body:
+    type: json
+    content: |-
+      {
+        "state": "dismissed",
+        "dismissed_reason": "tolerable_risk",
+        "dismissed_comment": "This alert is accurate but we use a sanitizer."
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 4000

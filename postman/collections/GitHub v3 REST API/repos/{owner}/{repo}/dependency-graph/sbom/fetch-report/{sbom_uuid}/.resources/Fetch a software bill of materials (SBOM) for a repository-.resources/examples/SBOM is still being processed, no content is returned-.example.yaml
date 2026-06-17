@@ -1,0 +1,22 @@
+$kind: http-example
+name: SBOM is still being processed, no content is returned.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/dependency-graph/sbom/fetch-report/:sbom_uuid"
+  method: GET
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: sbom_uuid
+      value: string
+      description: The unique identifier of the SBOM export.
+response:
+  statusCode: 202
+  statusText: Accepted
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/pages/builds"
+  method: POST
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://api.github.com/repos/github/developer.github.com/pages/builds/latest",
+        "status": "queued"
+      }
+    $type: |-
+      {
+        "description": "Page Build Status",
+        "title": "Page Build Status",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/repos/github/hello-world/pages/builds/latest",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "example": "queued"
+          }
+        },
+        "required": [
+          "url",
+          "status"
+        ]
+      }
+order: 1000

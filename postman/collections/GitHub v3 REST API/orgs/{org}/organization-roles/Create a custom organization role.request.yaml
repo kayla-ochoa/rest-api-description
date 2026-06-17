@@ -1,0 +1,93 @@
+$kind: http-request
+description: |-
+  Creates a custom organization role that can be assigned to users and teams, granting them specific
+  permissions over the organization and optionally across all repositories in the organization. For
+  more information on custom organization roles, see "[Managing people's access to your organization with roles](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/about-custom-organization-roles)."
+
+  To include repository permissions in an organization role, you must also include the `base_role`
+  field, which is one of `read`, `write`, `triage`, `maintain`, or `admin` (or `none` if no base role is set). This base role provides a set of
+  fine-grained permissions as well as implicit permissions - those that aren't exposed as fine-grained permissions
+  and can only be granted through the base role (like "reading a repo").  If you include repository permissions, those
+  permissions apply across all of the repositories in the organization. You do not have to include organization permissions
+  in order to add repository permissions.
+
+  See "[List repository permissions](https://docs.github.com/enterprise-cloud@latest/rest/orgs/custom-roles#list-repository-fine-grained-permissions-for-an-organization)" for valid repository permissions.
+
+  To use this endpoint, the authenticated user must be one of:
+
+  - An administrator for the organization.
+  - An organization member (or a member of a team) assigned a custom organization role that includes the **Manage custom organization roles** (`write_organization_custom_org_role`) permission. For more information, see "[Permissions for organization access](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles#permissions-for-organization-access)."
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/organization-roles"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Custom Role Manager",
+      "description": "Permissions to manage custom roles within an org",
+      "permissions": [
+        "write_organization_custom_repo_role",
+        "write_organization_custom_org_role",
+        "read_organization_custom_repo_role",
+        "read_organization_custom_org_role"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the custom role."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description about the intended usage of this role or what permissions it grants."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "A list of additional permissions included in this role.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "base_role": {
+          "type": "string",
+          "enum": [
+            "read",
+            "triage",
+            "write",
+            "maintain",
+            "admin"
+          ],
+          "description": "The system role from which this role can inherit permissions."
+        }
+      },
+      "required": [
+        "name",
+        "permissions"
+      ]
+    }
+examples: ./.resources/Create a custom organization role.resources/examples
+order: 5000

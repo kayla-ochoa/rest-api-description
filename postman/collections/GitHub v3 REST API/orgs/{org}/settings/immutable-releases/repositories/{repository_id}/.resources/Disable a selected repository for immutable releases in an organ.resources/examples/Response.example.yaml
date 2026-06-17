@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/settings/immutable-releases/repositories/:repository_id"
+  method: DELETE
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: repository_id
+      value: "5597"
+      description: The unique identifier of the repository.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

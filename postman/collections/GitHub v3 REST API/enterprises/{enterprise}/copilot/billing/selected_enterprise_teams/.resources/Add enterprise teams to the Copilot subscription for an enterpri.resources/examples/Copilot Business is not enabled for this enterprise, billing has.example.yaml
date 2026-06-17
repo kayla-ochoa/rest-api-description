@@ -1,0 +1,28 @@
+$kind: http-example
+name: Copilot Business is not enabled for this enterprise, billing has not been set up for this enterprise or a public code suggestions policy has not been set for this enterprise.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/billing/selected_enterprise_teams"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "selected_enterprise_teams": [
+          "engteam1",
+          "engteam2",
+          "engteam3"
+        ]
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 5000

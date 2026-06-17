@@ -1,0 +1,19 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/markdown/raw"
+  method: POST
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: |-
+      {
+        "text": "Hello **world**"
+      }
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

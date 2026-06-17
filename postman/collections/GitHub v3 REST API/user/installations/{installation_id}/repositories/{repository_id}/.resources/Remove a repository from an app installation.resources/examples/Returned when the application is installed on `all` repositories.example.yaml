@@ -1,0 +1,19 @@
+$kind: http-example
+name: Returned when the application is installed on `all` repositories in the organization, or if this request would remove the last repository that the application has access to in the organization.
+request:
+  url: "{{baseUrl}}/user/installations/:installation_id/repositories/:repository_id"
+  method: DELETE
+  pathVariables:
+    - key: installation_id
+      value: "1"
+      description: The unique identifier of the installation.
+    - key: repository_id
+      value: "5597"
+      description: The unique identifier of the repository.
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 5000

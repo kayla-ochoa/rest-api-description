@@ -1,0 +1,342 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/marketplace_listing/stubbed/plans/:plan_id/accounts?sort=created&direction=desc&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: sort
+      value: created
+      description: The property to sort the results by.
+    - key: direction
+      value: desc
+      description: To return the oldest accounts first, set to `asc`. Ignored without the `sort` parameter.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: plan_id
+      value: "5597"
+      description: The unique identifier of the plan.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "url": "https://api.github.com/orgs/github",
+          "type": "Organization",
+          "id": 4,
+          "login": "github",
+          "organization_billing_email": "billing@github.com",
+          "marketplace_pending_change": {
+            "effective_date": "2017-11-11T00:00:00Z",
+            "unit_count": null,
+            "id": 77,
+            "plan": {
+              "url": "https://api.github.com/marketplace_listing/plans/1111",
+              "accounts_url": "https://api.github.com/marketplace_listing/plans/1111/accounts",
+              "id": 1111,
+              "number": 2,
+              "name": "Startup",
+              "description": "A professional-grade CI solution",
+              "monthly_price_in_cents": 699,
+              "yearly_price_in_cents": 7870,
+              "price_model": "FLAT_RATE",
+              "has_free_trial": true,
+              "state": "published",
+              "unit_name": null,
+              "bullets": [
+                "Up to 10 private repositories",
+                "3 concurrent builds"
+              ]
+            }
+          },
+          "marketplace_purchase": {
+            "billing_cycle": "monthly",
+            "next_billing_date": "2017-11-11T00:00:00Z",
+            "unit_count": null,
+            "on_free_trial": true,
+            "free_trial_ends_on": "2017-11-11T00:00:00Z",
+            "updated_at": "2017-11-02T01:12:12Z",
+            "plan": {
+              "url": "https://api.github.com/marketplace_listing/plans/1313",
+              "accounts_url": "https://api.github.com/marketplace_listing/plans/1313/accounts",
+              "id": 1313,
+              "number": 3,
+              "name": "Pro",
+              "description": "A professional-grade CI solution",
+              "monthly_price_in_cents": 1099,
+              "yearly_price_in_cents": 11870,
+              "price_model": "FLAT_RATE",
+              "has_free_trial": true,
+              "unit_name": null,
+              "state": "published",
+              "bullets": [
+                "Up to 25 private repositories",
+                "11 concurrent builds"
+              ]
+            }
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Marketplace Purchase",
+          "title": "Marketplace Purchase",
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "login": {
+              "type": "string"
+            },
+            "organization_billing_email": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "marketplace_pending_change": {
+              "type": "object",
+              "properties": {
+                "is_installed": {
+                  "type": "boolean"
+                },
+                "effective_date": {
+                  "type": "string"
+                },
+                "unit_count": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "plan": {
+                  "type": "object",
+                  "title": "Marketplace Listing Plan",
+                  "description": "Marketplace Listing Plan",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "example": "https://api.github.com/marketplace_listing/plans/1313",
+                      "format": "uri"
+                    },
+                    "accounts_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/marketplace_listing/plans/1313/accounts",
+                      "format": "uri"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1313
+                    },
+                    "number": {
+                      "type": "integer",
+                      "example": 3
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Pro"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "A professional-grade CI solution"
+                    },
+                    "monthly_price_in_cents": {
+                      "type": "integer",
+                      "example": 1099
+                    },
+                    "yearly_price_in_cents": {
+                      "type": "integer",
+                      "example": 11870
+                    },
+                    "price_model": {
+                      "type": "string",
+                      "enum": [
+                        "FREE",
+                        "FLAT_RATE",
+                        "PER_UNIT"
+                      ],
+                      "example": "FLAT_RATE"
+                    },
+                    "has_free_trial": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "unit_name": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "example": "published"
+                    },
+                    "bullets": {
+                      "type": "array",
+                      "example": [
+                        "Up to 25 private repositories",
+                        "11 concurrent builds"
+                      ],
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "accounts_url",
+                    "id",
+                    "number",
+                    "name",
+                    "description",
+                    "has_free_trial",
+                    "price_model",
+                    "unit_name",
+                    "monthly_price_in_cents",
+                    "state",
+                    "yearly_price_in_cents",
+                    "bullets"
+                  ]
+                }
+              }
+            },
+            "marketplace_purchase": {
+              "type": "object",
+              "properties": {
+                "billing_cycle": {
+                  "type": "string"
+                },
+                "next_billing_date": {
+                  "type": "string"
+                },
+                "is_installed": {
+                  "type": "boolean"
+                },
+                "unit_count": {
+                  "type": "integer"
+                },
+                "on_free_trial": {
+                  "type": "boolean"
+                },
+                "free_trial_ends_on": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string"
+                },
+                "plan": {
+                  "type": "object",
+                  "title": "Marketplace Listing Plan",
+                  "description": "Marketplace Listing Plan",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "example": "https://api.github.com/marketplace_listing/plans/1313",
+                      "format": "uri"
+                    },
+                    "accounts_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/marketplace_listing/plans/1313/accounts",
+                      "format": "uri"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1313
+                    },
+                    "number": {
+                      "type": "integer",
+                      "example": 3
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Pro"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "A professional-grade CI solution"
+                    },
+                    "monthly_price_in_cents": {
+                      "type": "integer",
+                      "example": 1099
+                    },
+                    "yearly_price_in_cents": {
+                      "type": "integer",
+                      "example": 11870
+                    },
+                    "price_model": {
+                      "type": "string",
+                      "enum": [
+                        "FREE",
+                        "FLAT_RATE",
+                        "PER_UNIT"
+                      ],
+                      "example": "FLAT_RATE"
+                    },
+                    "has_free_trial": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "unit_name": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "example": "published"
+                    },
+                    "bullets": {
+                      "type": "array",
+                      "example": [
+                        "Up to 25 private repositories",
+                        "11 concurrent builds"
+                      ],
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "accounts_url",
+                    "id",
+                    "number",
+                    "name",
+                    "description",
+                    "has_free_trial",
+                    "price_model",
+                    "unit_name",
+                    "monthly_price_in_cents",
+                    "state",
+                    "yearly_price_in_cents",
+                    "bullets"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "url",
+            "id",
+            "type",
+            "login",
+            "marketplace_purchase"
+          ]
+        }
+      }
+order: 1000

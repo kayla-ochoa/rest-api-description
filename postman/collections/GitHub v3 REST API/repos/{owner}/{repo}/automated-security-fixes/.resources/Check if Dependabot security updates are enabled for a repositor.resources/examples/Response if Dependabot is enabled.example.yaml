@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/automated-security-fixes"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enabled": true,
+        "paused": false
+      }
+    $type: |-
+      {
+        "description": "Check Dependabot security updates",
+        "title": "Check Dependabot security updates",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether Dependabot security updates are enabled for the repository."
+          },
+          "paused": {
+            "type": "boolean",
+            "example": false,
+            "description": "Whether Dependabot security updates are paused for the repository."
+          }
+        },
+        "required": [
+          "enabled",
+          "paused"
+        ]
+      }
+order: 1000

@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Removes a public SSH key from the authenticated user's GitHub account.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:public_key` scope to use this endpoint.
+url: "{{baseUrl}}/user/keys/:key_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: key_id
+    value: "5597"
+    description: The unique identifier of the key.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a public SSH key for the authenticated user.resources/examples
+order: 2000

@@ -1,0 +1,41 @@
+$kind: http-request
+description: Gets a list of all the cost centers for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers?state=active"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: state
+    value: active
+    description: Set to `active` or `deleted` to only list cost centers in a specific state.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "active",
+              "deleted"
+            ]
+          }
+        }
+      }
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get all cost centers for an enterprise.resources/examples
+order: 2000

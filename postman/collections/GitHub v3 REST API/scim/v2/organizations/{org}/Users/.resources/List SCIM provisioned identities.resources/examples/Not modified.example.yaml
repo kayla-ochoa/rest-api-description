@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/organizations/:org/Users?startIndex=5597&count=5597&filter=string"
+  method: GET
+  queryParams:
+    - key: startIndex
+      value: "5597"
+      description: "Used for pagination: the index of the first result to return."
+    - key: count
+      value: "5597"
+      description: "Used for pagination: the number of results to return."
+    - key: filter
+      value: string
+      description: |-
+        Filters results using the equals query parameter operator (`eq`). You can filter results that are equal to `id`, `userName`, `emails`, and `externalId`. For example, to search for an identity with the `userName` Octocat, you would use this query:
+
+        `?filter=userName%20eq%20\"Octocat\"`.
+
+        To filter results for the identity with the email `octocat@github.com`, you would use this query:
+
+        `?filter=emails%20eq%20\"octocat@github.com\"`.
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

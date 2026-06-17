@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/:security_product/:enablement"
+  method: POST
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: security_product
+      value: secret_scanning
+      description: The security feature to enable or disable.
+    - key: enablement
+      value: enable_all
+      description: |-
+        The action to take.
+
+        `enable_all` means to enable the specified security feature for all repositories in the enterprise.
+        `disable_all` means to disable the specified security feature for all repositories in the enterprise.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

@@ -1,0 +1,91 @@
+$kind: http-request
+description: Removes review requests from a pull request for a given set of users and/or teams.
+url: "{{baseUrl}}/repos/:owner/:repo/pulls/:pull_number/requested_reviewers"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: pull_number
+    value: "5597"
+    description: The number that identifies the pull request.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "reviewers": [
+        "octocat",
+        "hubot",
+        "other_user"
+      ],
+      "team_reviewers": [
+        "justice-league"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "reviewers": {
+          "type": "array",
+          "description": "An array of user `login`s that will be removed.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "team_reviewers": {
+          "type": "array",
+          "description": "An array of team `slug`s that will be removed.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "reviewers"
+      ]
+    }
+examples: ./.resources/Remove requested reviewers from a pull request.resources/examples
+order: 3000

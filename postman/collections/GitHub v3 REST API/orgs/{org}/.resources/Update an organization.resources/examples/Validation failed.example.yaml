@@ -1,0 +1,147 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "billing_email": "mona@github.com",
+        "company": "GitHub",
+        "email": "mona@github.com",
+        "twitter_username": "github",
+        "location": "San Francisco",
+        "name": "github",
+        "description": "GitHub, the company.",
+        "default_repository_permission": "read",
+        "members_can_create_repositories": true,
+        "members_allowed_repository_creation_type": "all"
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 1529,
+            "value": 2248
+          },
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 6143,
+            "value": [
+              "string",
+              "string"
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "oneOf": [
+          {
+            "description": "Validation Error",
+            "title": "Validation Error",
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "documentation_url": {
+                "type": "string"
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "resource": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "index": {
+                      "type": "integer"
+                    },
+                    "value": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "message",
+              "documentation_url"
+            ]
+          },
+          {
+            "description": "Validation Error Simple",
+            "title": "Validation Error Simple",
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "documentation_url": {
+                "type": "string"
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "message",
+              "documentation_url"
+            ]
+          }
+        ]
+      }
+order: 3000

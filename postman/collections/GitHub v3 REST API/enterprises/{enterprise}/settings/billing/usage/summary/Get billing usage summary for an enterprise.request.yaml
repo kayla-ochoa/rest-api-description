@@ -1,0 +1,60 @@
+$kind: http-request
+description: |-
+  Gets a summary report of usage for an enterprise. To use this endpoint, you must be an administrator or billing manager of the enterprise. By default, this endpoint will return usage across all cost centers in the enterprise.
+
+  **Note:** Only data from the past 24 months is accessible via this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/usage/summary?year=5597&month=5597&day=5597&organization=string&repository=string&product=string&sku=string&cost_center_id=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: year
+    value: "5597"
+    description: If specified, only return results for a single year. The value of `year` is an integer with four digits representing a year. For example, `2025`. Default value is the current year.
+    $type: integer
+  - key: month
+    value: "5597"
+    description: If specified, only return results for a single month. The value of `month` is an integer between `1` and `12`. Default value is the current month. If no year is specified the default `year` is used.
+    $type: integer
+  - key: day
+    value: "5597"
+    description: If specified, only return results for a single day. The value of `day` is an integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and `month` are used.
+    $type: integer
+  - key: organization
+    value: string
+    description: The organization name to query usage for. The name is not case sensitive.
+    $type: string
+  - key: repository
+    value: string
+    description: The repository name to query for usage in the format owner/repository.
+    $type: string
+  - key: product
+    value: string
+    description: The product name to query usage for. The name is not case sensitive.
+    $type: string
+  - key: sku
+    value: string
+    description: The SKU to query for usage.
+    $type: string
+  - key: cost_center_id
+    value: string
+    description: The ID corresponding to a cost center. An ID of 'none' will target usage not associated to any cost center.
+    $type: string
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get billing usage summary for an enterprise.resources/examples
+order: 1000

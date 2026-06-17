@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  Adds a repository custom property to be included in the OIDC token for repository actions in an enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/oidc/customization/properties/repo"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "custom_property_name": "environment"
+    }
+  $type: |-
+    {
+      "description": "Input for creating an OIDC custom property inclusion",
+      "title": "Actions OIDC Custom Property Inclusion Input",
+      "type": "object",
+      "properties": {
+        "custom_property_name": {
+          "type": "string",
+          "description": "The name of the custom property to include in the OIDC token"
+        }
+      },
+      "required": [
+        "custom_property_name"
+      ]
+    }
+examples: ./.resources/Create an OIDC custom property inclusion for an enterprise.resources/examples
+order: 3000

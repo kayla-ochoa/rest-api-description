@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/gitignore/templates/:name"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    name: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "C",
+        "source": "# Object files\n*.o\n\n# Libraries\n*.lib\n*.a\n\n# Shared objects (inc. Windows DLLs)\n*.dll\n*.so\n*.so.*\n*.dylib\n\n# Executables\n*.exe\n*.out\n*.app\n"
+      }
+    $type: |-
+      {
+        "description": "Gitignore Template",
+        "title": "Gitignore Template",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "C"
+          },
+          "source": {
+            "type": "string",
+            "example": "# Object files\n*.o\n\n# Libraries\n*.lib\n*.a\n\n# Shared objects (inc. Windows DLLs)\n*.dll\n*.so\n*.so.*\n*.dylib\n\n# Executables\n*.exe\n*.out\n*.app\n"
+          }
+        },
+        "required": [
+          "name",
+          "source"
+        ]
+      }
+order: 1000

@@ -1,0 +1,73 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/repos?visibility=all&affiliation=owner,collaborator,organization_member&type=all&sort=full_name&direction=desc&per_page=30&page=1&since=1983-09-25T03:38:29.269Z&before=1983-09-25T03:38:29.269Z"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: visibility
+      value: all
+      description: Limit results to repositories with the specified visibility.
+    - key: affiliation
+      value: owner,collaborator,organization_member
+      description: |-
+        Comma-separated list of values. Can include:  
+         * `owner`: Repositories that are owned by the authenticated user.  
+         * `collaborator`: Repositories that the user has been added to as a collaborator.  
+         * `organization_member`: Repositories that the user has access to through being a member of an organization. This includes every repository on every team that the user is on.
+    - key: type
+      value: all
+      description: Limit results to repositories of the specified type. Will cause a `422` error if used in the same request as **visibility** or **affiliation**.
+    - key: sort
+      value: full_name
+      description: The property to sort the results by.
+    - key: direction
+      value: desc
+      description: "The order to sort by. Default: `asc` when using `full_name`, otherwise `desc`."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: since
+      value: 1983-09-25T03:38:29.269Z
+      description: "Only show repositories updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: before
+      value: 1983-09-25T03:38:29.269Z
+      description: "Only show repositories updated before the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 4000

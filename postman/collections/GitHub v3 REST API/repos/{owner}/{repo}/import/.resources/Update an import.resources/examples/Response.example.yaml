@@ -1,0 +1,163 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/import"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "vcs_username": "octocat",
+        "vcs_password": "secret"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "vcs": "subversion",
+        "use_lfs": true,
+        "vcs_url": "http://svn.mycompany.com/svn/myproject",
+        "status": "detecting",
+        "url": "https://api.github.com/repos/octocat/socm/import",
+        "html_url": "https://import.github.com/octocat/socm/import",
+        "authors_url": "https://api.github.com/repos/octocat/socm/import/authors",
+        "repository_url": "https://api.github.com/repos/octocat/socm"
+      }
+    $type: |-
+      {
+        "description": "A repository import from an external source.",
+        "title": "Import",
+        "type": "object",
+        "properties": {
+          "vcs": {
+            "type": "string"
+          },
+          "use_lfs": {
+            "type": "boolean"
+          },
+          "vcs_url": {
+            "type": "string",
+            "description": "The URL of the originating repository."
+          },
+          "svc_root": {
+            "type": "string"
+          },
+          "tfvc_project": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "auth",
+              "error",
+              "none",
+              "detecting",
+              "choose",
+              "auth_failed",
+              "importing",
+              "mapping",
+              "waiting_to_push",
+              "pushing",
+              "complete",
+              "setup",
+              "unknown",
+              "detection_found_multiple",
+              "detection_found_nothing",
+              "detection_needs_auth"
+            ]
+          },
+          "status_text": {
+            "type": "string"
+          },
+          "failed_step": {
+            "type": "string"
+          },
+          "error_message": {
+            "type": "string"
+          },
+          "import_percent": {
+            "type": "integer"
+          },
+          "commit_count": {
+            "type": "integer"
+          },
+          "push_percent": {
+            "type": "integer"
+          },
+          "has_large_files": {
+            "type": "boolean"
+          },
+          "large_files_size": {
+            "type": "integer"
+          },
+          "large_files_count": {
+            "type": "integer"
+          },
+          "project_choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vcs": {
+                  "type": "string"
+                },
+                "tfvc_project": {
+                  "type": "string"
+                },
+                "human_name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "authors_count": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "html_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "authors_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "repository_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "svn_root": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "vcs",
+          "vcs_url",
+          "status",
+          "url",
+          "repository_url",
+          "html_url",
+          "authors_url"
+        ]
+      }
+order: 1000

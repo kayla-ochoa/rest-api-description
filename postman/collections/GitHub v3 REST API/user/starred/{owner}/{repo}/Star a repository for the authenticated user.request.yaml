@@ -1,0 +1,39 @@
+$kind: http-request
+description: Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see "[HTTP method](https://docs.github.com/enterprise-cloud@latest/rest/guides/getting-started-with-the-rest-api#http-method)."
+url: "{{baseUrl}}/user/starred/:owner/:repo"
+method: PUT
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Star a repository for the authenticated user.resources/examples
+order: 2000

@@ -1,0 +1,55 @@
+$kind: http-request
+description: |-
+  The return hash contains `failed_at` and `failed_reason` fields which
+  represent the time at which the invitation failed and the reason for the failure.
+
+  This endpoint is not available for [Enterprise Managed User (EMU) organizations](https://docs.github.com/enterprise-cloud@latest/admin/identity-and-access-management/using-enterprise-managed-users-for-iam/about-enterprise-managed-users).
+url: "{{baseUrl}}/orgs/:org/failed_invitations?per_page=30&page=1"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List failed organization invitations.resources/examples
+order: 1000

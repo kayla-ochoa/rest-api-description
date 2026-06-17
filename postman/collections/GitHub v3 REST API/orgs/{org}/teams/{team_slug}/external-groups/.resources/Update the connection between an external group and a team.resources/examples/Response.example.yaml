@@ -1,0 +1,169 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/teams/:team_slug/external-groups"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+  body:
+    type: json
+    content: |-
+      {
+        "group_id": 123
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "group_id": "123",
+        "group_name": "Octocat admins",
+        "updated_at": "2021-01-24T11:31:04-06:00",
+        "teams": [
+          {
+            "team_id": 1,
+            "team_name": "team-test"
+          },
+          {
+            "team_id": 2,
+            "team_name": "team-test2"
+          }
+        ],
+        "members": [
+          {
+            "member_id": 1,
+            "member_login": "mona-lisa_eocsaxrs",
+            "member_name": "Mona Lisa",
+            "member_email": "mona_lisa@github.com"
+          },
+          {
+            "member_id": 2,
+            "member_login": "octo-lisa_eocsaxrs",
+            "member_name": "Octo Lisa",
+            "member_email": "octo_lisa@github.com"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "Information about an external group's usage and its members",
+        "title": "ExternalGroup",
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "integer",
+            "example": 1,
+            "description": "The internal ID of the group"
+          },
+          "group_name": {
+            "type": "string",
+            "example": "group-azuread-test",
+            "description": "The display name for the group"
+          },
+          "updated_at": {
+            "type": "string",
+            "example": "2021-01-03 22:27:15:000 -700",
+            "description": "The date when the group was last updated_at"
+          },
+          "teams": {
+            "type": "array",
+            "example": [
+              {
+                "team_id": 1,
+                "team_name": "team-test"
+              },
+              {
+                "team_id": 2,
+                "team_name": "team-test2"
+              }
+            ],
+            "description": "An array of teams linked to this group",
+            "items": {
+              "type": "object",
+              "properties": {
+                "team_id": {
+                  "type": "integer",
+                  "example": 1,
+                  "description": "The id for a team"
+                },
+                "team_name": {
+                  "type": "string",
+                  "example": "team-test",
+                  "description": "The name of the team"
+                }
+              },
+              "required": [
+                "team_id",
+                "team_name"
+              ]
+            }
+          },
+          "members": {
+            "type": "array",
+            "example": [
+              {
+                "member_id": 1,
+                "member_login": "mona-lisa_eocsaxrs",
+                "member_name": "Mona Lisa",
+                "member_email": "mona_lisa@github.com"
+              },
+              {
+                "member_id": 2,
+                "member_login": "octo-lisa_eocsaxrs",
+                "member_name": "Octo Lisa",
+                "member_email": "octo_lisa@github.com"
+              }
+            ],
+            "description": "An array of external members linked to this group",
+            "items": {
+              "type": "object",
+              "properties": {
+                "member_id": {
+                  "type": "integer",
+                  "example": 1,
+                  "description": "The internal user ID of the identity"
+                },
+                "member_login": {
+                  "type": "string",
+                  "example": "mona-lisa_eocsaxrs",
+                  "description": "The handle/login for the user"
+                },
+                "member_name": {
+                  "type": "string",
+                  "example": "Mona Lisa",
+                  "description": "The user display name/profile name"
+                },
+                "member_email": {
+                  "type": "string",
+                  "example": "mona_lisa@github.com",
+                  "description": "An email attached to a user"
+                }
+              },
+              "required": [
+                "member_id",
+                "member_login",
+                "member_name",
+                "member_email"
+              ]
+            }
+          }
+        },
+        "required": [
+          "group_id",
+          "group_name",
+          "teams",
+          "members"
+        ]
+      }
+order: 1000

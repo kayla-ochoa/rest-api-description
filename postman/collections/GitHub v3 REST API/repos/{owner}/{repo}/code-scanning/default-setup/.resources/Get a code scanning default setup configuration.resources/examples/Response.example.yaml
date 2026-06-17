@@ -1,0 +1,97 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/code-scanning/default-setup"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "state": "configured",
+        "languages": [
+          "ruby",
+          "python"
+        ],
+        "query_suite": "default",
+        "threat_model": "remote",
+        "updated_at": "2023-01-19T11:21:34Z",
+        "schedule": "weekly"
+      }
+    $type: |-
+      {
+        "description": "Configuration for code scanning default setup.",
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "configured",
+              "not-configured"
+            ],
+            "description": "Code scanning default setup has been configured or not."
+          },
+          "languages": {
+            "type": "array",
+            "description": "Languages to be analyzed.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "runner_type": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "labeled"
+            ],
+            "description": "Runner type to be used."
+          },
+          "runner_label": {
+            "type": "string",
+            "example": "code-scanning",
+            "description": "Runner label to be used if the runner type is labeled."
+          },
+          "query_suite": {
+            "type": "string",
+            "enum": [
+              "default",
+              "extended"
+            ],
+            "description": "CodeQL query suite to be used."
+          },
+          "threat_model": {
+            "type": "string",
+            "enum": [
+              "remote",
+              "remote_and_local"
+            ],
+            "description": "Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads, environment variable and standard input."
+          },
+          "updated_at": {
+            "type": "string",
+            "example": "2023-12-06T14:20:20.000Z",
+            "description": "Timestamp of latest configuration update.",
+            "format": "date-time"
+          },
+          "schedule": {
+            "type": "string",
+            "enum": [
+              "weekly"
+            ],
+            "description": "The frequency of the periodic analysis."
+          }
+        }
+      }
+order: 1000

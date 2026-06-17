@@ -1,0 +1,91 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Closing down notice:** This operation is closing down and will be removed after September 6, 2023. Use the "[Update a custom repository role](https://docs.github.com/enterprise-cloud@latest/rest/orgs/custom-roles#update-a-custom-repository-role)" endpoint instead.
+
+  Updates a custom repository role that can be used by all repositories owned by the organization. For more information about custom repository roles, see "[About custom repository roles](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/about-custom-repository-roles)."
+
+  The authenticated user must be an administrator for the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/custom_roles/:role_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: role_id
+    value: "5597"
+    description: The unique identifier of the role.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Labeler",
+      "description": "A role for issue and PR labelers",
+      "base_role": "read",
+      "permissions": [
+        "add_label",
+        "remove_label"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the custom role."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description about who this role is for or what permissions it grants."
+        },
+        "base_role": {
+          "type": "string",
+          "enum": [
+            "read",
+            "triage",
+            "write",
+            "maintain"
+          ],
+          "description": "The system role from which this role inherits permissions."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "A list of additional permissions included in this role.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+examples: ./.resources/Closing down - Update a custom role.resources/examples
+order: 2000

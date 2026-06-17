@@ -1,0 +1,70 @@
+$kind: http-example
+name: Response including the workflow run ID and URLs when `return_run_details` parameter is `true`.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/workflows/:workflow_id/dispatches"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: workflow_id
+      value: "5597"
+      description: The ID of the workflow. You can also pass the workflow file name as a string.
+  body:
+    type: json
+    content: |-
+      {
+        "ref": "topic-branch",
+        "inputs": {
+          "name": "Mona the Octocat",
+          "home": "San Francisco, CA"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "workflow_run_id": 1,
+        "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/1",
+        "html_url": "https://github.com/octo-org/octo-repo/actions/runs/1"
+      }
+    $type: |-
+      {
+        "description": "Response containing the workflow run ID and URLs.",
+        "title": "Workflow Dispatch Response",
+        "type": "object",
+        "properties": {
+          "workflow_run_id": {
+            "type": "integer",
+            "title": "Workflow Run ID",
+            "description": "The ID of the workflow run.",
+            "format": "int64"
+          },
+          "run_url": {
+            "type": "string",
+            "description": "The URL to the workflow run.",
+            "format": "uri"
+          },
+          "html_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "workflow_run_id",
+          "run_url",
+          "html_url"
+        ]
+      }
+order: 1000

@@ -1,0 +1,188 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/consumed-licenses?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_seats_consumed": 5000,
+        "total_seats_purchased": 4500,
+        "users": [
+          {
+            "github_com_login": "monalisa",
+            "github_com_name": "Mona Lisa",
+            "enterprise_server_user_ids": [
+              "example_host_name.com:123",
+              "example_host_name_2:222"
+            ],
+            "github_com_user": true,
+            "enterprise_server_user": true,
+            "visual_studio_subscription_user": false,
+            "license_type": "enterprise",
+            "github_com_profile": "https://github.com/monalisa",
+            "github_com_member_roles": [
+              "org1:Owner",
+              "org2:Owner"
+            ],
+            "github_com_enterprise_roles": [
+              "owner"
+            ],
+            "github_com_verified_domain_emails": [
+              "monalisa@github.com"
+            ],
+            "github_com_saml_name_id": "monalisa",
+            "github_com_orgs_with_pending_invites": [
+              "org1",
+              "org2"
+            ],
+            "github_com_two_factor_auth": true,
+            "enterprise_server_emails": [
+              "monalisa@github.com"
+            ],
+            "visual_studio_license_status": "",
+            "visual_studio_subscription_email": "",
+            "total_user_accounts": 3
+          },
+          {
+            "github_com_login": "",
+            "github_com_name": "",
+            "enterprise_server_user_ids": [
+              "example_host_name:123"
+            ],
+            "github_com_user": false,
+            "enterprise_server_user": true,
+            "visual_studio_subscription_user": false,
+            "license_type": "enterprise",
+            "github_com_profile": "",
+            "github_com_member_roles": [],
+            "github_com_enterprise_role": "",
+            "github_com_enterprise_roles": [],
+            "github_com_verified_domain_emails": [],
+            "github_com_saml_name_id": "",
+            "github_com_orgs_with_pending_invites": [],
+            "github_com_two_factor_auth": "",
+            "enterprise_server_emails": [
+              "hubot@example.com"
+            ],
+            "visual_studio_license_status": "",
+            "visual_studio_subscription_email": "",
+            "total_user_accounts": 1
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "A breakdown of the licenses consumed by an enterprise.",
+        "title": "Enterprise Consumed Licenses",
+        "type": "object",
+        "properties": {
+          "total_seats_consumed": {
+            "type": "integer"
+          },
+          "total_seats_purchased": {
+            "type": "integer"
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "github_com_login": {
+                  "type": "string"
+                },
+                "github_com_name": {
+                  "type": "string"
+                },
+                "enterprise_server_user_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "github_com_user": {
+                  "type": "boolean"
+                },
+                "enterprise_server_user": {
+                  "type": "boolean"
+                },
+                "visual_studio_subscription_user": {
+                  "type": "boolean"
+                },
+                "license_type": {
+                  "type": "string"
+                },
+                "github_com_profile": {
+                  "type": "string"
+                },
+                "github_com_member_roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "github_com_enterprise_roles": {
+                  "type": "array",
+                  "description": "All enterprise roles for a user.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "github_com_verified_domain_emails": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "github_com_saml_name_id": {
+                  "type": "string"
+                },
+                "github_com_orgs_with_pending_invites": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "github_com_two_factor_auth": {
+                  "type": "boolean"
+                },
+                "enterprise_server_emails": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "visual_studio_license_status": {
+                  "type": "string"
+                },
+                "visual_studio_subscription_email": {
+                  "type": "string"
+                },
+                "total_user_accounts": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+order: 1000

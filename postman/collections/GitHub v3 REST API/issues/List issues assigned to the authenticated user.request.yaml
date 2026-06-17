@@ -1,0 +1,151 @@
+$kind: http-request
+description: |-
+  List issues assigned to the authenticated user across all visible repositories including owned repositories, member
+  repositories, and organization repositories. You can use the `filter` query parameter to fetch issues that are not
+  necessarily assigned to you.
+
+  > [!NOTE]
+  > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use the "[List pull requests](https://docs.github.com/enterprise-cloud@latest/rest/pulls/pulls#list-pull-requests)" endpoint.
+
+  This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+
+  - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+  - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.
+  - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include `body_html`.
+  - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+url: "{{baseUrl}}/issues?filter=assigned&state=open&labels=string&sort=created&direction=desc&since=1983-09-25T03:38:29.269Z&collab=true&orgs=true&owned=true&pulls=true&per_page=30&page=1"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: filter
+    value: assigned
+    description: Indicates which sorts of issues to return. `assigned` means issues assigned to you. `created` means issues created by you. `mentioned` means issues mentioning you. `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all issues you can see, regardless of participation or creation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "assigned",
+            "enum": [
+              "assigned",
+              "created",
+              "mentioned",
+              "subscribed",
+              "repos",
+              "all"
+            ]
+          }
+        }
+      }
+  - key: state
+    value: open
+    description: Indicates the state of the issues to return.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "open",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ]
+          }
+        }
+      }
+  - key: labels
+    value: string
+    description: "A list of comma separated label names. Example: `bug,ui,@high`"
+    $type: string
+  - key: sort
+    value: created
+    description: What to sort results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "created",
+            "enum": [
+              "created",
+              "updated",
+              "comments"
+            ]
+          }
+        }
+      }
+  - key: direction
+    value: desc
+    description: The direction to sort the results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      }
+  - key: since
+    value: 1983-09-25T03:38:29.269Z
+    description: "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+  - key: collab
+    value: "true"
+    $type: boolean
+  - key: orgs
+    value: "true"
+    $type: boolean
+  - key: owned
+    value: "true"
+    $type: boolean
+  - key: pulls
+    value: "true"
+    $type: boolean
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+examples: ./.resources/List issues assigned to the authenticated user.resources/examples
+order: 1000

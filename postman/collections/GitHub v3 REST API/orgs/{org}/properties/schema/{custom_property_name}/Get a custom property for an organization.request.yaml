@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Gets a custom property that is defined for an organization.
+  Organization members can read these properties.
+url: "{{baseUrl}}/orgs/:org/properties/schema/:custom_property_name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The custom property name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a custom property for an organization.resources/examples
+order: 1000

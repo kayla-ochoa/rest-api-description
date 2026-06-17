@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  View extended details for a single GPG key.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:gpg_key` scope to use this endpoint.
+url: "{{baseUrl}}/user/gpg_keys/:gpg_key_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: gpg_key_id
+    value: "5597"
+    description: The unique identifier of the GPG key.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a GPG key for the authenticated user.resources/examples
+order: 1000

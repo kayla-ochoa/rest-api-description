@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/properties/values"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "property_name": "environment",
+          "value": "production"
+        },
+        {
+          "property_name": "service",
+          "value": "web"
+        },
+        {
+          "property_name": "team",
+          "value": "octocat"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Custom property name and associated value",
+          "title": "Custom Property Value",
+          "type": "object",
+          "properties": {
+            "property_name": {
+              "type": "string",
+              "description": "The name of the property"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "property_name",
+            "value"
+          ]
+        }
+      }
+order: 1000

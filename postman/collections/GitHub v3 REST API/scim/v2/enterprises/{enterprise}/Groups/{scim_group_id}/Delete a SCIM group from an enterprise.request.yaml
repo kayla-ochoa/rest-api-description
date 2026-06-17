@@ -1,0 +1,40 @@
+$kind: http-request
+description: Deletes a SCIM group from an enterprise.
+url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Groups/:scim_group_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_group_id
+    value: 7fce0092-d52e-4f76-b727-3955bd72c939
+    description: A unique identifier of the SCIM group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "7fce0092-d52e-4f76-b727-3955bd72c939"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a SCIM group from an enterprise.resources/examples
+order: 4000

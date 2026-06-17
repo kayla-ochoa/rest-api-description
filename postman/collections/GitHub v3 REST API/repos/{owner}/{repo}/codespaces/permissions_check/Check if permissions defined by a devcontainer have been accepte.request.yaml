@@ -1,0 +1,76 @@
+$kind: http-request
+name: Check if permissions defined by a devcontainer have been accepted by the authenticated user
+description: |-
+  Checks whether the permissions defined by a given devcontainer configuration have been accepted by the authenticated user.
+
+  OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/codespaces/permissions_check?ref=master&devcontainer_path=.devcontainer/example/devcontainer.json"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: ref
+    value: master
+    description: The git reference that points to the location of the devcontainer configuration to use for the permission check. The value of `ref` will typically be a branch name (`heads/BRANCH_NAME`). For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "master"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: devcontainer_path
+    value: .devcontainer/example/devcontainer.json
+    description: Path to the devcontainer.json configuration to use for the permission check.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": ".devcontainer/example/devcontainer.json"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Check if permissions defined by a devcontainer have been accepte.resources/examples
+order: 1000

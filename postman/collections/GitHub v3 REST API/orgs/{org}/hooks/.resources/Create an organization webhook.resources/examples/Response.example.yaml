@@ -1,0 +1,149 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/hooks"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "web",
+        "active": true,
+        "events": [
+          "push",
+          "pull_request"
+        ],
+        "config": {
+          "url": "http://example.com/webhook",
+          "content_type": "json"
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Location
+      value: https://api.github.com/orgs/octocat/hooks/1
+      $type: string
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "url": "https://api.github.com/orgs/octocat/hooks/1",
+        "ping_url": "https://api.github.com/orgs/octocat/hooks/1/pings",
+        "deliveries_url": "https://api.github.com/orgs/octocat/hooks/1/deliveries",
+        "name": "web",
+        "events": [
+          "push",
+          "pull_request"
+        ],
+        "active": true,
+        "config": {
+          "url": "http://example.com",
+          "content_type": "json"
+        },
+        "updated_at": "2011-09-06T20:39:23Z",
+        "created_at": "2011-09-06T17:26:27Z",
+        "type": "Organization"
+      }
+    $type: |-
+      {
+        "description": "Org Hook",
+        "title": "Org Hook",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/octocat/hooks/1",
+            "format": "uri"
+          },
+          "ping_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/octocat/hooks/1/pings",
+            "format": "uri"
+          },
+          "deliveries_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/octocat/hooks/1/deliveries",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string",
+            "example": "web"
+          },
+          "events": {
+            "type": "array",
+            "example": [
+              "push",
+              "pull_request"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          },
+          "config": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "example": "\"http://example.com/2\""
+              },
+              "insecure_ssl": {
+                "type": "string",
+                "example": "\"0\""
+              },
+              "content_type": {
+                "type": "string",
+                "example": "\"form\""
+              },
+              "secret": {
+                "type": "string",
+                "example": "\"********\""
+              }
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "example": "2011-09-06T20:39:23Z",
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "example": "2011-09-06T17:26:27Z",
+            "format": "date-time"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "type",
+          "name",
+          "active",
+          "events",
+          "config",
+          "ping_url",
+          "created_at",
+          "updated_at"
+        ]
+      }
+order: 1000

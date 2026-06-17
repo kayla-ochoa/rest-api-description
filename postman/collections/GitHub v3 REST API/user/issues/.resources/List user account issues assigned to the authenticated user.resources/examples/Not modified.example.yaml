@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/issues?filter=assigned&state=open&labels=string&sort=created&direction=desc&since=1983-09-25T03:38:29.269Z&per_page=30&page=1"
+  method: GET
+  queryParams:
+    - key: filter
+      value: assigned
+      description: Indicates which sorts of issues to return. `assigned` means issues assigned to you. `created` means issues created by you. `mentioned` means issues mentioning you. `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all issues you can see, regardless of participation or creation.
+    - key: state
+      value: open
+      description: Indicates the state of the issues to return.
+    - key: labels
+      value: string
+      description: "A list of comma separated label names. Example: `bug,ui,@high`"
+    - key: sort
+      value: created
+      description: What to sort results by.
+    - key: direction
+      value: desc
+      description: The direction to sort the results by.
+    - key: since
+      value: 1983-09-25T03:38:29.269Z
+      description: "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

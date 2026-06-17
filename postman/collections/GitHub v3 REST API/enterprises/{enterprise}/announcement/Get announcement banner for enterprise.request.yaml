@@ -1,0 +1,24 @@
+$kind: http-request
+description: Gets the announcement banner currently set for the enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/announcement"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get announcement banner for enterprise.resources/examples
+order: 1000

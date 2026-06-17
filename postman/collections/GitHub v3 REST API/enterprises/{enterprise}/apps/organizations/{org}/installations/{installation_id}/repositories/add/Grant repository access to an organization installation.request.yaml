@@ -1,0 +1,83 @@
+$kind: http-request
+description: |-
+  Grant repository access to an organization installation. You can add up to 50 repositories at a time. If the installation already has access to the repository, it will not be added again.
+
+  This API can only be called by a GitHub App installed on the enterprise that owns the organization.
+url: "{{baseUrl}}/enterprises/:enterprise/apps/organizations/:org/installations/:installation_id/repositories/add"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: installation_id
+    value: "1"
+    description: The unique identifier of the installation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "repositories": [
+        "hello-world",
+        "hello-world-2"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "description": "The repository names to add to the installation.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "repositories"
+      ]
+    }
+examples: ./.resources/Grant repository access to an organization installation.resources/examples
+order: 1000

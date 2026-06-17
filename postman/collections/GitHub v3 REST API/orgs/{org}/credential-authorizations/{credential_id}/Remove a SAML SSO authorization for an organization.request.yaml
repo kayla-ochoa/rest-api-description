@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Removes a credential authorization for an organization that uses SAML SSO. Once you remove someone's credential authorization, they will need to create a new personal access token or SSH key and authorize it for the organization they want to access.
+
+  The authenticated user must be an organization owner to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/credential-authorizations/:credential_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: credential_id
+    value: "5597"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove a SAML SSO authorization for an organization.resources/examples
+order: 1000

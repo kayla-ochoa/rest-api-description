@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/permissions"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enabled": true,
+        "allowed_actions": "selected",
+        "selected_actions_url": "https://api.github.com/repositories/42/actions/permissions/selected-actions",
+        "sha_pinning_required": true
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether GitHub Actions is enabled on the repository."
+          },
+          "allowed_actions": {
+            "type": "string",
+            "enum": [
+              "all",
+              "local_only",
+              "selected"
+            ],
+            "description": "The permissions policy that controls the actions and reusable workflows that are allowed to run."
+          },
+          "selected_actions_url": {
+            "type": "string",
+            "description": "The API URL to use to get or set the actions and reusable workflows that are allowed to run, when `allowed_actions` is set to `selected`."
+          },
+          "sha_pinning_required": {
+            "type": "boolean",
+            "description": "Whether actions must be pinned to a full-length commit SHA."
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+order: 1000

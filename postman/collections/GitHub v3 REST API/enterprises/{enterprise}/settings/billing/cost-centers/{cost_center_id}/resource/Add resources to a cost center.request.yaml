@@ -1,0 +1,78 @@
+$kind: http-request
+description: |-
+  Adds resources to a cost center.
+
+  The usage for the resources will be charged to the cost center's budget. The authenticated user must be an enterprise admin in order to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers/:cost_center_id/resource"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: cost_center_id
+    value: string
+    description: The ID corresponding to the cost center.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "users": [
+        "monalisa"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "users": {
+          "type": "array",
+          "description": "The usernames of the users to add to the cost center.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "organizations": {
+          "type": "array",
+          "description": "The organizations to add to the cost center.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repositories": {
+          "type": "array",
+          "description": "The repositories to add to the cost center.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+examples: ./.resources/Add resources to a cost center.resources/examples
+order: 1000

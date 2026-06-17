@@ -1,0 +1,66 @@
+$kind: http-request
+name: Update the access a fine-grained personal access token has to organization resources
+description: |-
+  Updates the access an organization member has to organization resources via a fine-grained personal access token. Limited to revoking the token's existing access. Limited to revoking a token's existing access.
+
+  Only GitHub Apps can use this endpoint.
+url: "{{baseUrl}}/orgs/:org/personal-access-tokens/:pat_id"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: pat_id
+    value: "5597"
+    description: The unique identifier of the fine-grained personal access token.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "action": "revoke"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "revoke"
+          ],
+          "description": "Action to apply to the fine-grained personal access token."
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+examples: ./.resources/Update the access a fine-grained personal access token has to or.resources/examples
+order: 2000

@@ -1,0 +1,142 @@
+$kind: http-request
+description: |-
+  Creates a new file or replaces an existing file in a repository.
+
+  > [!NOTE]
+  > If you use this endpoint and the "[Delete a file](https://docs.github.com/enterprise-cloud@latest/rest/repos/contents/#delete-a-file)" endpoint in parallel, the concurrent requests will conflict and you will receive errors. You must use these endpoints serially instead.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. The `workflow` scope is also required in order to modify files in the `.github/workflows` directory.
+url: "{{baseUrl}}/repos/:owner/:repo/contents/:path"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: path
+    value: string
+    description: path parameter
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "message": "my commit message",
+      "committer": {
+        "name": "Monalisa Octocat",
+        "email": "octocat@github.com"
+      },
+      "content": "bXkgbmV3IGZpbGUgY29udGVudHM="
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "The commit message."
+        },
+        "content": {
+          "type": "string",
+          "description": "The new file content, using Base64 encoding."
+        },
+        "sha": {
+          "type": "string",
+          "description": "**Required if you are updating a file**. The blob SHA of the file being replaced."
+        },
+        "branch": {
+          "type": "string",
+          "description": "The branch name. Default: the repository’s default branch."
+        },
+        "committer": {
+          "type": "object",
+          "description": "The person that committed the file. Default: the authenticated user.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the author or committer of the commit. You'll receive a `422` status code if `name` is omitted."
+            },
+            "email": {
+              "type": "string",
+              "description": "The email of the author or committer of the commit. You'll receive a `422` status code if `email` is omitted."
+            },
+            "date": {
+              "type": "string",
+              "example": "\"2013-01-05T13:13:22+05:00\""
+            }
+          },
+          "required": [
+            "name",
+            "email"
+          ]
+        },
+        "author": {
+          "type": "object",
+          "description": "The author of the file. Default: The `committer` or the authenticated user if you omit `committer`.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the author or committer of the commit. You'll receive a `422` status code if `name` is omitted."
+            },
+            "email": {
+              "type": "string",
+              "description": "The email of the author or committer of the commit. You'll receive a `422` status code if `email` is omitted."
+            },
+            "date": {
+              "type": "string",
+              "example": "\"2013-01-15T17:13:22+05:00\""
+            }
+          },
+          "required": [
+            "name",
+            "email"
+          ]
+        }
+      },
+      "required": [
+        "message",
+        "content"
+      ]
+    }
+examples: ./.resources/Create or update file contents.resources/examples
+order: 2000

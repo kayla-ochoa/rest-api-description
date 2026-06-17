@@ -1,0 +1,96 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/resources/:space_resource_id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+    - key: space_number
+      value: "5597"
+      description: The unique identifier of the Copilot Space.
+    - key: space_resource_id
+      value: "5597"
+      description: The unique identifier of the resource.
+  body:
+    type: json
+    content: |-
+      {
+        "metadata": {
+          "name": "updated-notes.txt",
+          "text": "Updated content"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "resource_type": "free_text",
+        "copilot_chat_attachment_id": null,
+        "metadata": {
+          "name": "updated-notes.txt",
+          "text": "Updated content"
+        },
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T12:00:00Z"
+      }
+    $type: |-
+      {
+        "description": "A resource attached to a Copilot Space.",
+        "title": "Copilot Space Resource",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The unique identifier of the resource."
+          },
+          "resource_type": {
+            "type": "string",
+            "enum": [
+              "repository",
+              "github_file",
+              "free_text",
+              "github_issue",
+              "github_pull_request",
+              "media_content",
+              "uploaded_text_file"
+            ],
+            "description": "The type of the resource."
+          },
+          "copilot_chat_attachment_id": {
+            "type": "integer",
+            "description": "The ID of the associated chat attachment, if any."
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Resource-specific metadata. The keys and values depend on the resource type."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "The date and time the resource was created.",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "The date and time the resource was last updated.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "resource_type",
+          "metadata",
+          "created_at",
+          "updated_at"
+        ]
+      }
+order: 1000

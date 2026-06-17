@@ -1,0 +1,97 @@
+$kind: http-request
+description: |-
+  Users with push access in a repository can create commit statuses for a given SHA.
+
+  Note: there is a limit of 1000 statuses per `sha` and `context` within a repository. Attempts to create more than 1000 statuses will result in a validation error.
+url: "{{baseUrl}}/repos/:owner/:repo/statuses/:sha"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: sha
+    value: string
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "state": "success",
+      "target_url": "https://example.com/build/status",
+      "description": "The build succeeded!",
+      "context": "continuous-integration/jenkins"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "error",
+            "failure",
+            "pending",
+            "success"
+          ],
+          "description": "The state of the status."
+        },
+        "target_url": {
+          "type": "string",
+          "description": "The target URL to associate with this status. This URL will be linked from the GitHub UI to allow users to easily see the source of the status.  \nFor example, if your continuous integration system is posting build status, you would want to provide the deep link for the build output for this specific SHA:  \n`http://ci.example.com/user/repo/build/sha`"
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description of the status."
+        },
+        "context": {
+          "type": "string",
+          "description": "A string label to differentiate this status from the status of other systems. This field is case-insensitive."
+        }
+      },
+      "required": [
+        "state"
+      ]
+    }
+examples: ./.resources/Create a commit status.resources/examples
+order: 1000

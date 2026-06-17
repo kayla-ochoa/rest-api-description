@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Removes a GPG key from the authenticated user's GitHub account.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:gpg_key` scope to use this endpoint.
+url: "{{baseUrl}}/user/gpg_keys/:gpg_key_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: gpg_key_id
+    value: "5597"
+    description: The unique identifier of the GPG key.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a GPG key for the authenticated user.resources/examples
+order: 2000

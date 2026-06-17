@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/workflow"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "default_workflow_permissions": "read",
+        "can_approve_pull_request_reviews": true
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

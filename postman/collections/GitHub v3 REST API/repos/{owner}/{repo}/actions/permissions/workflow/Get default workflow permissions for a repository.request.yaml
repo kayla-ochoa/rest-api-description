@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository,
+  as well as if GitHub Actions can submit approving pull request reviews.
+  For more information, see "[Setting the permissions of the GITHUB_TOKEN for your repository](https://docs.github.com/enterprise-cloud@latest/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#setting-the-permissions-of-the-github_token-for-your-repository)."
+
+  OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/permissions/workflow"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get default workflow permissions for a repository.resources/examples
+order: 1000

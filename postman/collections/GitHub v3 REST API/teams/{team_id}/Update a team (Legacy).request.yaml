@@ -1,0 +1,87 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API. We recommend migrating your existing code to use the new [Update a team](https://docs.github.com/enterprise-cloud@latest/rest/teams/teams#update-a-team) endpoint.
+
+  To edit a team, the authenticated user must either be an organization owner or a team maintainer.
+
+  > [!NOTE]
+  > With nested teams, the `privacy` for parent teams cannot be `secret`.
+url: "{{baseUrl}}/teams/:team_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: team_id
+    value: "5597"
+    description: The unique identifier of the team.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "new team name",
+      "description": "new team description",
+      "privacy": "closed",
+      "notification_setting": "notifications_enabled"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the team."
+        },
+        "description": {
+          "type": "string",
+          "description": "The description of the team."
+        },
+        "privacy": {
+          "type": "string",
+          "enum": [
+            "secret",
+            "closed"
+          ],
+          "description": "The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy` intact. The options are:  \n**For a non-nested team:**  \n * `secret` - only visible to organization owners and members of this team.  \n * `closed` - visible to all members of this organization.  \n**For a parent or child team:**  \n * `closed` - visible to all members of this organization."
+        },
+        "notification_setting": {
+          "type": "string",
+          "enum": [
+            "notifications_enabled",
+            "notifications_disabled"
+          ],
+          "description": "The notification setting the team has chosen. Editing teams without specifying this parameter leaves `notification_setting` intact. The options are: \n * `notifications_enabled` - team members receive notifications when the team is @mentioned.  \n * `notifications_disabled` - no one receives notifications."
+        },
+        "permission": {
+          "type": "string",
+          "enum": [
+            "pull",
+            "push",
+            "admin"
+          ],
+          "description": "**Closing down notice**. The permission that new repositories will be added to the team with when none is specified."
+        },
+        "parent_team_id": {
+          "type": "integer",
+          "description": "The ID of a team to set as the parent team."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+examples: ./.resources/Update a team (Legacy).resources/examples
+order: 8000

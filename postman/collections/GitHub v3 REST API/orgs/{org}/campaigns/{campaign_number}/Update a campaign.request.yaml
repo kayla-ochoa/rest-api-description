@@ -1,0 +1,103 @@
+$kind: http-request
+description: |-
+  Updates a campaign in an organization.
+
+  The authenticated user must be an owner or security manager for the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/campaigns/:campaign_number"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: campaign_number
+    value: "5597"
+    description: The campaign number.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Critical CodeQL alerts"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "The name of the campaign"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "description": "A description for the campaign"
+        },
+        "managers": {
+          "type": "array",
+          "description": "The logins of the users to set as the campaign managers. At this time, only a single manager can be supplied.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "team_managers": {
+          "type": "array",
+          "description": "The slugs of the teams to set as the campaign managers.",
+          "items": {
+            "type": "string",
+            "description": "The slug of each team"
+          }
+        },
+        "ends_at": {
+          "type": "string",
+          "description": "The end date and time of the campaign, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.",
+          "format": "date-time"
+        },
+        "contact_link": {
+          "type": "string",
+          "description": "The contact link of the campaign. Must be a URI.",
+          "format": "uri"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "title": "Campaign state",
+          "description": "Indicates whether a campaign is open or closed"
+        }
+      }
+    }
+examples: ./.resources/Update a campaign.resources/examples
+order: 2000

@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/hash-algorithm"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "hash_algorithm": "sha1"
+      }
+    $type: |-
+      {
+        "description": "Repository hash algorithm",
+        "title": "Repository hash algorithm",
+        "type": "object",
+        "properties": {
+          "hash_algorithm": {
+            "type": "string",
+            "enum": [
+              "sha1",
+              "sha256"
+            ],
+            "example": "sha1",
+            "description": "The Git hash algorithm used by this repository."
+          }
+        },
+        "required": [
+          "hash_algorithm"
+        ]
+      }
+order: 1000

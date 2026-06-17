@@ -1,0 +1,447 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "login": "github",
+        "id": 1,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE=",
+        "url": "https://api.github.com/orgs/github",
+        "repos_url": "https://api.github.com/orgs/github/repos",
+        "events_url": "https://api.github.com/orgs/github/events",
+        "hooks_url": "https://api.github.com/orgs/github/hooks",
+        "issues_url": "https://api.github.com/orgs/github/issues",
+        "members_url": "https://api.github.com/orgs/github/members{/member}",
+        "public_members_url": "https://api.github.com/orgs/github/public_members{/member}",
+        "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+        "description": "A great organization",
+        "name": "github",
+        "company": "GitHub",
+        "blog": "https://github.com/blog",
+        "location": "San Francisco",
+        "email": "octocat@github.com",
+        "twitter_username": "github",
+        "is_verified": true,
+        "has_organization_projects": true,
+        "has_repository_projects": true,
+        "public_repos": 2,
+        "public_gists": 1,
+        "followers": 20,
+        "following": 0,
+        "html_url": "https://github.com/octocat",
+        "created_at": "2008-01-14T04:33:35Z",
+        "type": "Organization",
+        "total_private_repos": 100,
+        "owned_private_repos": 100,
+        "private_gists": 81,
+        "disk_usage": 10000,
+        "collaborators": 8,
+        "billing_email": "mona@github.com",
+        "plan": {
+          "name": "Medium",
+          "space": 400,
+          "private_repos": 20,
+          "filled_seats": 4,
+          "seats": 5
+        },
+        "default_repository_permission": "read",
+        "default_repository_branch": "main",
+        "members_can_create_repositories": true,
+        "two_factor_requirement_enabled": true,
+        "members_allowed_repository_creation_type": "all",
+        "members_can_create_public_repositories": false,
+        "members_can_create_private_repositories": false,
+        "members_can_create_internal_repositories": false,
+        "members_can_create_pages": true,
+        "members_can_create_public_pages": true,
+        "members_can_create_private_pages": true,
+        "members_can_delete_repositories": true,
+        "members_can_change_repo_visibility": true,
+        "members_can_invite_outside_collaborators": true,
+        "members_can_delete_issues": false,
+        "display_commenter_full_name_setting_enabled": false,
+        "readers_can_create_discussions": true,
+        "members_can_create_teams": true,
+        "members_can_view_dependency_insights": true,
+        "members_can_fork_private_repositories": false,
+        "web_commit_signoff_required": false,
+        "updated_at": "2014-03-03T18:58:10Z",
+        "archived_at": null,
+        "deploy_keys_enabled_for_repositories": false,
+        "dependency_graph_enabled_for_new_repositories": false,
+        "dependabot_alerts_enabled_for_new_repositories": false,
+        "dependabot_security_updates_enabled_for_new_repositories": false,
+        "advanced_security_enabled_for_new_repositories": false,
+        "secret_scanning_enabled_for_new_repositories": false,
+        "secret_scanning_push_protection_enabled_for_new_repositories": false,
+        "secret_scanning_push_protection_custom_link": "https://github.com/octo-org/octo-repo/blob/main/im-blocked.md",
+        "secret_scanning_push_protection_custom_link_enabled": false,
+        "secret_scanning_validity_checks_enabled": false
+      }
+    $type: |-
+      {
+        "description": "Prevents users in the organization from using insecure methods of two-factor authentication to fulfill a two-factor requirement.\nRemoves non-compliant outside collaborators from the organization and its repositories.\n\nGitHub currently defines SMS as an insecure method of two-factor authentication.\n\nIf your users are managed by the enterprise this policy will not affect them. The first admin account of the enterprise will still be affected.",
+        "title": "Organization Full",
+        "type": "object",
+        "properties": {
+          "login": {
+            "type": "string",
+            "example": "github"
+          },
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "node_id": {
+            "type": "string",
+            "example": "MDEyOk9yZ2FuaXphdGlvbjE="
+          },
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/github",
+            "format": "uri"
+          },
+          "repos_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/github/repos",
+            "format": "uri"
+          },
+          "events_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/github/events",
+            "format": "uri"
+          },
+          "hooks_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/github/hooks"
+          },
+          "issues_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/github/issues"
+          },
+          "members_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/github/members{/member}"
+          },
+          "public_members_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/github/public_members{/member}"
+          },
+          "avatar_url": {
+            "type": "string",
+            "example": "https://github.com/images/error/octocat_happy.gif"
+          },
+          "description": {
+            "type": "string",
+            "example": "A great organization"
+          },
+          "name": {
+            "type": "string",
+            "example": "github"
+          },
+          "company": {
+            "type": "string",
+            "example": "GitHub"
+          },
+          "blog": {
+            "type": "string",
+            "example": "https://github.com/blog",
+            "format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "email": {
+            "type": "string",
+            "example": "octocat@github.com",
+            "format": "email"
+          },
+          "twitter_username": {
+            "type": "string",
+            "example": "github"
+          },
+          "is_verified": {
+            "type": "boolean",
+            "example": true
+          },
+          "has_organization_projects": {
+            "type": "boolean",
+            "example": true
+          },
+          "has_repository_projects": {
+            "type": "boolean",
+            "example": true
+          },
+          "public_repos": {
+            "type": "integer",
+            "example": 2
+          },
+          "public_gists": {
+            "type": "integer",
+            "example": 1
+          },
+          "followers": {
+            "type": "integer",
+            "example": 20
+          },
+          "following": {
+            "type": "integer",
+            "example": 0
+          },
+          "html_url": {
+            "type": "string",
+            "example": "https://github.com/octocat",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "example": "Organization"
+          },
+          "total_private_repos": {
+            "type": "integer",
+            "example": 100
+          },
+          "owned_private_repos": {
+            "type": "integer",
+            "example": 100
+          },
+          "private_gists": {
+            "type": "integer",
+            "example": 81
+          },
+          "disk_usage": {
+            "type": "integer",
+            "example": 10000
+          },
+          "collaborators": {
+            "type": "integer",
+            "example": 8,
+            "description": "The number of collaborators on private repositories.\n\nThis field may be null if the number of private repositories is over 50,000."
+          },
+          "billing_email": {
+            "type": "string",
+            "example": "org@example.com",
+            "format": "email"
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "space": {
+                "type": "integer"
+              },
+              "private_repos": {
+                "type": "integer"
+              },
+              "filled_seats": {
+                "type": "integer"
+              },
+              "seats": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "space",
+              "private_repos"
+            ]
+          },
+          "default_repository_permission": {
+            "type": "string"
+          },
+          "default_repository_branch": {
+            "type": "string",
+            "example": "main",
+            "description": "The default branch for repositories created in this organization."
+          },
+          "members_can_create_repositories": {
+            "type": "boolean",
+            "example": true
+          },
+          "two_factor_requirement_enabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_allowed_repository_creation_type": {
+            "type": "string",
+            "example": "all"
+          },
+          "members_can_create_public_repositories": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_create_private_repositories": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_create_internal_repositories": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_create_pages": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_create_public_pages": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_create_private_pages": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_delete_repositories": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_change_repo_visibility": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_invite_outside_collaborators": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_delete_issues": {
+            "type": "boolean",
+            "example": true
+          },
+          "display_commenter_full_name_setting_enabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "readers_can_create_discussions": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_create_teams": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_view_dependency_insights": {
+            "type": "boolean",
+            "example": true
+          },
+          "members_can_fork_private_repositories": {
+            "type": "boolean",
+            "example": false
+          },
+          "web_commit_signoff_required": {
+            "type": "boolean",
+            "example": false
+          },
+          "advanced_security_enabled_for_new_repositories": {
+            "type": "boolean",
+            "deprecated": true,
+            "example": false,
+            "description": "**Endpoint closing down notice.** Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead.\n\nWhether GitHub Advanced Security is enabled for new repositories and repositories transferred to this organization.\n\nThis field is only visible to organization owners or members of a team with the security manager role."
+          },
+          "dependabot_alerts_enabled_for_new_repositories": {
+            "type": "boolean",
+            "deprecated": true,
+            "example": false,
+            "description": "**Endpoint closing down notice.** Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead.\n\nWhether Dependabot alerts are automatically enabled for new repositories and repositories transferred to this organization.\n\nThis field is only visible to organization owners or members of a team with the security manager role."
+          },
+          "dependabot_security_updates_enabled_for_new_repositories": {
+            "type": "boolean",
+            "deprecated": true,
+            "example": false,
+            "description": "**Endpoint closing down notice.** Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead.\n\nWhether Dependabot security updates are automatically enabled for new repositories and repositories transferred to this organization.\n\nThis field is only visible to organization owners or members of a team with the security manager role."
+          },
+          "dependency_graph_enabled_for_new_repositories": {
+            "type": "boolean",
+            "deprecated": true,
+            "example": false,
+            "description": "**Endpoint closing down notice.** Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead.\n\nWhether dependency graph is automatically enabled for new repositories and repositories transferred to this organization.\n\nThis field is only visible to organization owners or members of a team with the security manager role."
+          },
+          "secret_scanning_enabled_for_new_repositories": {
+            "type": "boolean",
+            "deprecated": true,
+            "example": false,
+            "description": "**Endpoint closing down notice.** Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead.\n\nWhether secret scanning is automatically enabled for new repositories and repositories transferred to this organization.\n\nThis field is only visible to organization owners or members of a team with the security manager role."
+          },
+          "secret_scanning_push_protection_enabled_for_new_repositories": {
+            "type": "boolean",
+            "deprecated": true,
+            "example": false,
+            "description": "**Endpoint closing down notice.** Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead.\n\nWhether secret scanning push protection is automatically enabled for new repositories and repositories transferred to this organization.\n\nThis field is only visible to organization owners or members of a team with the security manager role."
+          },
+          "secret_scanning_push_protection_custom_link_enabled": {
+            "type": "boolean",
+            "example": false,
+            "description": "Whether a custom link is shown to contributors who are blocked from pushing a secret by push protection."
+          },
+          "secret_scanning_push_protection_custom_link": {
+            "type": "string",
+            "example": "https://github.com/test-org/test-repo/blob/main/README.md",
+            "description": "An optional URL string to display to contributors who are blocked from pushing a secret."
+          },
+          "secret_scanning_validity_checks_enabled": {
+            "type": "boolean",
+            "deprecated": true,
+            "example": false,
+            "description": "**Endpoint closing down notice.** Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead.\n\nWhether secret scanning automatic validity checks on supported partner tokens is enabled for all repositories under this organization."
+          },
+          "created_at": {
+            "type": "string",
+            "example": "2008-01-14T04:33:35Z",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "archived_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deploy_keys_enabled_for_repositories": {
+            "type": "boolean",
+            "example": false,
+            "description": "Controls whether or not deploy keys may be added and used for repositories in the organization."
+          }
+        },
+        "required": [
+          "login",
+          "url",
+          "id",
+          "node_id",
+          "repos_url",
+          "events_url",
+          "hooks_url",
+          "issues_url",
+          "members_url",
+          "public_members_url",
+          "avatar_url",
+          "description",
+          "html_url",
+          "has_organization_projects",
+          "has_repository_projects",
+          "public_repos",
+          "public_gists",
+          "followers",
+          "following",
+          "type",
+          "created_at",
+          "updated_at",
+          "archived_at"
+        ]
+      }
+order: 1000

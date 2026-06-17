@@ -1,0 +1,27 @@
+$kind: http-example
+name: Forbidden if user is the last owner of the organization, not a member of the organization, or if the enterprise enforces a policy for inviting outside collaborators. For more information, see "[Enforcing repository management policies in your enterprise](
+request:
+  url: "{{baseUrl}}/orgs/:org/outside_collaborators/:username"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+  body:
+    type: json
+    content: |-
+      {
+        "async": true
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 3000

@@ -1,0 +1,104 @@
+$kind: http-request
+description: |-
+  Updates the secret scanning pattern configurations for an enterprise.
+
+  Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/secret-scanning/pattern-configurations"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "pattern_config_version": "0ujsswThIGTUYm2K8FjOOfXtY1K",
+      "provider_pattern_settings": [
+        {
+          "token_type": "GITHUB_PERSONAL_ACCESS_TOKEN",
+          "push_protection_setting": "enabled"
+        }
+      ],
+      "custom_pattern_settings": [
+        {
+          "token_type": "cp_2",
+          "custom_pattern_version": "0ujsswThIGTUYm2K8FjOOfXtY1K",
+          "push_protection_setting": "enabled"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "pattern_config_version": {
+          "type": "string",
+          "description": "The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update."
+        },
+        "provider_pattern_settings": {
+          "type": "array",
+          "description": "Pattern settings for provider patterns.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "token_type": {
+                "type": "string",
+                "description": "The ID of the pattern to configure."
+              },
+              "push_protection_setting": {
+                "type": "string",
+                "enum": [
+                  "not-set",
+                  "disabled",
+                  "enabled"
+                ],
+                "description": "Push protection setting to set for the pattern."
+              }
+            }
+          }
+        },
+        "custom_pattern_settings": {
+          "type": "array",
+          "description": "Pattern settings for custom patterns.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "token_type": {
+                "type": "string",
+                "description": "The ID of the pattern to configure."
+              },
+              "custom_pattern_version": {
+                "type": "string",
+                "description": "The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update."
+              },
+              "push_protection_setting": {
+                "type": "string",
+                "enum": [
+                  "disabled",
+                  "enabled"
+                ],
+                "description": "Push protection setting to set for the pattern."
+              }
+            }
+          }
+        }
+      }
+    }
+examples: ./.resources/Update enterprise pattern configurations.resources/examples
+order: 2000

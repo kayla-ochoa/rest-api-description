@@ -1,0 +1,105 @@
+$kind: http-request
+description: |-
+  Users with push access to the repository can create a release.
+
+  This endpoint triggers [notifications](https://docs.github.com/enterprise-cloud@latest/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "[Rate limits for the API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)" and "[Best practices for using the REST API](https://docs.github.com/enterprise-cloud@latest/rest/guides/best-practices-for-using-the-rest-api)."
+url: "{{baseUrl}}/repos/:owner/:repo/releases"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "tag_name": "v1.0.0",
+      "target_commitish": "master",
+      "name": "v1.0.0",
+      "body": "Description of the release",
+      "draft": false,
+      "prerelease": false,
+      "generate_release_notes": false
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "tag_name": {
+          "type": "string",
+          "description": "The name of the tag."
+        },
+        "target_commitish": {
+          "type": "string",
+          "description": "Specifies the commitish value that determines where the Git tag is created from. Can be any branch or commit SHA. Unused if the Git tag already exists. Default: the repository's default branch."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the release."
+        },
+        "body": {
+          "type": "string",
+          "description": "Text describing the contents of the tag."
+        },
+        "draft": {
+          "type": "boolean",
+          "description": "`true` to create a draft (unpublished) release, `false` to create a published one."
+        },
+        "prerelease": {
+          "type": "boolean",
+          "description": "`true` to identify the release as a prerelease. `false` to identify the release as a full release."
+        },
+        "discussion_category_name": {
+          "type": "string",
+          "description": "If specified, a discussion of the specified category is created and linked to the release. The value must be a category that already exists in the repository. For more information, see \"[Managing categories for discussions in your repository](https://docs.github.com/enterprise-cloud@latest/discussions/managing-discussions-for-your-community/managing-categories-for-discussions-in-your-repository).\""
+        },
+        "generate_release_notes": {
+          "type": "boolean",
+          "description": "Whether to automatically generate the name and body for this release. If `name` is specified, the specified name will be used; otherwise, a name will be automatically generated. If `body` is specified, the body will be pre-pended to the automatically generated notes."
+        },
+        "make_latest": {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "legacy"
+          ],
+          "description": "Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases cannot be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest release should be determined based on the release creation date and higher semantic version."
+        }
+      },
+      "required": [
+        "tag_name"
+      ]
+    }
+examples: ./.resources/Create a release.resources/examples
+order: 7000

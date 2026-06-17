@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/cache/retention-limit"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "max_cache_retention_days": 80
+      }
+    $type: |-
+      {
+        "description": "GitHub Actions cache retention policy for an enterprise.",
+        "title": "Actions cache retention limit for an enterprise",
+        "type": "object",
+        "properties": {
+          "max_cache_retention_days": {
+            "type": "integer",
+            "example": 14,
+            "description": "For repositories & organizations in an enterprise, the maximum duration, in days, for which caches in a repository may be retained."
+          }
+        }
+      }
+order: 1000

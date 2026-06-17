@@ -1,0 +1,24 @@
+$kind: http-request
+description: Gets a GitHub Classroom classroom for the current user. Classroom will only be returned if the current user is an administrator of the GitHub Classroom.
+url: "{{baseUrl}}/classrooms/:classroom_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: classroom_id
+    value: "5597"
+    description: The unique identifier of the classroom.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a classroom.resources/examples
+order: 2000

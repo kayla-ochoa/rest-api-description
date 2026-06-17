@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/:security_product/:enablement"
+  method: POST
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: security_product
+      value: secret_scanning
+      description: The security feature to enable or disable.
+    - key: enablement
+      value: enable_all
+      description: |-
+        The action to take.
+
+        `enable_all` means to enable the specified security feature for all repositories in the enterprise.
+        `disable_all` means to disable the specified security feature for all repositories in the enterprise.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

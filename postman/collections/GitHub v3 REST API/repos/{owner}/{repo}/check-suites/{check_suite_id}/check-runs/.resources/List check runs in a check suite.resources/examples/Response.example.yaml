@@ -1,0 +1,927 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/check-suites/:check_suite_id/check-runs?check_name=string&status=queued&filter=latest&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: check_name
+      value: string
+      description: Returns check runs with the specified `name`.
+    - key: status
+      value: queued
+      description: Returns check runs with the specified `status`.
+    - key: filter
+      value: latest
+      description: Filters check runs by their `completed_at` timestamp. `latest` returns the most recent check runs.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: check_suite_id
+      value: "5597"
+      description: The unique identifier of the check suite.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 1,
+        "check_runs": [
+          {
+            "id": 4,
+            "head_sha": "ce587453ced02b1526dfb4cb910479d431683101",
+            "node_id": "MDg6Q2hlY2tSdW40",
+            "external_id": "",
+            "url": "https://api.github.com/repos/github/hello-world/check-runs/4",
+            "html_url": "https://github.com/github/hello-world/runs/4",
+            "details_url": "https://example.com",
+            "status": "completed",
+            "conclusion": "neutral",
+            "started_at": "2018-05-04T01:14:52Z",
+            "completed_at": "2018-05-04T01:14:52Z",
+            "output": {
+              "title": "Mighty Readme report",
+              "summary": "There are 0 failures, 2 warnings, and 1 notice.",
+              "text": "You may have some misspelled words on lines 2 and 4. You also may want to add a section in your README about how to install your app.",
+              "annotations_count": 2,
+              "annotations_url": "https://api.github.com/repos/github/hello-world/check-runs/4/annotations"
+            },
+            "name": "mighty_readme",
+            "check_suite": {
+              "id": 5
+            },
+            "app": {
+              "id": 1,
+              "slug": "octoapp",
+              "node_id": "MDExOkludGVncmF0aW9uMQ==",
+              "owner": {
+                "login": "github",
+                "id": 1,
+                "node_id": "MDEyOk9yZ2FuaXphdGlvbjE=",
+                "url": "https://api.github.com/orgs/github",
+                "repos_url": "https://api.github.com/orgs/github/repos",
+                "events_url": "https://api.github.com/orgs/github/events",
+                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+                "gravatar_id": "",
+                "html_url": "https://github.com/octocat",
+                "followers_url": "https://api.github.com/users/octocat/followers",
+                "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+                "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+                "organizations_url": "https://api.github.com/users/octocat/orgs",
+                "received_events_url": "https://api.github.com/users/octocat/received_events",
+                "type": "User",
+                "site_admin": true
+              },
+              "name": "Octocat App",
+              "description": "",
+              "external_url": "https://example.com",
+              "html_url": "https://github.com/apps/octoapp",
+              "created_at": "2017-07-08T16:18:44-04:00",
+              "updated_at": "2017-07-08T16:18:44-04:00",
+              "permissions": {
+                "metadata": "read",
+                "contents": "read",
+                "issues": "write",
+                "single_file": "write"
+              },
+              "events": [
+                "push",
+                "pull_request"
+              ]
+            },
+            "pull_requests": [
+              {
+                "url": "https://api.github.com/repos/github/hello-world/pulls/1",
+                "id": 1934,
+                "number": 3956,
+                "head": {
+                  "ref": "say-hello",
+                  "sha": "3dca65fa3e8d4b3da3f3d056c59aee1c50f41390",
+                  "repo": {
+                    "id": 526,
+                    "url": "https://api.github.com/repos/github/hello-world",
+                    "name": "hello-world"
+                  }
+                },
+                "base": {
+                  "ref": "master",
+                  "sha": "e7fdf7640066d71ad16a86fbcbb9c6a10a18af4f",
+                  "repo": {
+                    "id": 526,
+                    "url": "https://api.github.com/repos/github/hello-world",
+                    "name": "hello-world"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "check_runs": {
+            "type": "array",
+            "items": {
+              "description": "A check performed on the code of a given code change",
+              "title": "CheckRun",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 21,
+                  "description": "The id of the check.",
+                  "format": "int64"
+                },
+                "head_sha": {
+                  "type": "string",
+                  "example": "009b8a3a9ccbb128af87f9b1c0f4c62e8a304f6d",
+                  "description": "The SHA of the commit that is being checked."
+                },
+                "node_id": {
+                  "type": "string",
+                  "example": "MDg6Q2hlY2tSdW40"
+                },
+                "external_id": {
+                  "type": "string",
+                  "example": "42"
+                },
+                "url": {
+                  "type": "string",
+                  "example": "https://api.github.com/repos/github/hello-world/check-runs/4"
+                },
+                "html_url": {
+                  "type": "string",
+                  "example": "https://github.com/github/hello-world/runs/4"
+                },
+                "details_url": {
+                  "type": "string",
+                  "example": "https://example.com"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "queued",
+                    "in_progress",
+                    "completed",
+                    "waiting",
+                    "requested",
+                    "pending"
+                  ],
+                  "example": "queued",
+                  "description": "The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are reserved for GitHub Actions check runs."
+                },
+                "conclusion": {
+                  "type": "string",
+                  "enum": [
+                    "success",
+                    "failure",
+                    "neutral",
+                    "cancelled",
+                    "skipped",
+                    "timed_out",
+                    "action_required"
+                  ],
+                  "example": "neutral"
+                },
+                "started_at": {
+                  "type": "string",
+                  "example": "2018-05-04T01:14:52Z",
+                  "format": "date-time"
+                },
+                "completed_at": {
+                  "type": "string",
+                  "example": "2018-05-04T01:14:52Z",
+                  "format": "date-time"
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "annotations_count": {
+                      "type": "integer"
+                    },
+                    "annotations_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "summary",
+                    "text",
+                    "annotations_count",
+                    "annotations_url"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "example": "test-coverage",
+                  "description": "The name of the check."
+                },
+                "check_suite": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "app": {
+                  "type": "object",
+                  "title": "GitHub app",
+                  "description": "GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub.",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 37,
+                      "description": "Unique identifier of the GitHub app"
+                    },
+                    "slug": {
+                      "type": "string",
+                      "example": "probot-owners",
+                      "description": "The slug name of the GitHub app"
+                    },
+                    "node_id": {
+                      "type": "string",
+                      "example": "MDExOkludGVncmF0aW9uMQ=="
+                    },
+                    "client_id": {
+                      "type": "string",
+                      "example": "\"Iv1.25b5d1e65ffc4022\""
+                    },
+                    "owner": {
+                      "type": "object",
+                      "title": "Simple User",
+                      "description": "A GitHub user.",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "login": {
+                          "type": "string",
+                          "example": "octocat"
+                        },
+                        "id": {
+                          "type": "integer",
+                          "example": 1,
+                          "format": "int64"
+                        },
+                        "node_id": {
+                          "type": "string",
+                          "example": "MDQ6VXNlcjE="
+                        },
+                        "avatar_url": {
+                          "type": "string",
+                          "example": "https://github.com/images/error/octocat_happy.gif",
+                          "format": "uri"
+                        },
+                        "gravatar_id": {
+                          "type": "string",
+                          "example": "41d064eb2195891e12d0413f63227ea7"
+                        },
+                        "url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat",
+                          "format": "uri"
+                        },
+                        "html_url": {
+                          "type": "string",
+                          "example": "https://github.com/octocat",
+                          "format": "uri"
+                        },
+                        "followers_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/followers",
+                          "format": "uri"
+                        },
+                        "following_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/following{/other_user}"
+                        },
+                        "gists_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                        },
+                        "starred_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                        },
+                        "subscriptions_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/subscriptions",
+                          "format": "uri"
+                        },
+                        "organizations_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/orgs",
+                          "format": "uri"
+                        },
+                        "repos_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/repos",
+                          "format": "uri"
+                        },
+                        "events_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/events{/privacy}"
+                        },
+                        "received_events_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/received_events",
+                          "format": "uri"
+                        },
+                        "type": {
+                          "type": "string",
+                          "example": "User"
+                        },
+                        "site_admin": {
+                          "type": "boolean"
+                        },
+                        "starred_at": {
+                          "type": "string",
+                          "example": "\"2020-07-09T00:17:55Z\""
+                        },
+                        "user_view_type": {
+                          "type": "string",
+                          "example": "public"
+                        }
+                      },
+                      "required": [
+                        "avatar_url",
+                        "events_url",
+                        "followers_url",
+                        "following_url",
+                        "gists_url",
+                        "gravatar_id",
+                        "html_url",
+                        "id",
+                        "node_id",
+                        "login",
+                        "organizations_url",
+                        "received_events_url",
+                        "repos_url",
+                        "site_admin",
+                        "starred_url",
+                        "subscriptions_url",
+                        "type",
+                        "url"
+                      ]
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Probot Owners",
+                      "description": "The name of the GitHub app"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "The description of the app."
+                    },
+                    "external_url": {
+                      "type": "string",
+                      "example": "https://example.com",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/apps/super-ci",
+                      "format": "uri"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "2017-07-08T16:18:44-04:00",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "example": "2017-07-08T16:18:44-04:00",
+                      "format": "date-time"
+                    },
+                    "permissions": {
+                      "type": "object",
+                      "example": {
+                        "issues": "read",
+                        "deployments": "write"
+                      },
+                      "description": "The set of permissions for the GitHub app",
+                      "properties": {
+                        "issues": {
+                          "type": "string"
+                        },
+                        "checks": {
+                          "type": "string"
+                        },
+                        "metadata": {
+                          "type": "string"
+                        },
+                        "contents": {
+                          "type": "string"
+                        },
+                        "deployments": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "events": {
+                      "type": "array",
+                      "example": [
+                        "label",
+                        "deployment"
+                      ],
+                      "description": "The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta` events are not included because they are global events and not specific to an installation.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installations_count": {
+                      "type": "integer",
+                      "example": 5,
+                      "description": "The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "node_id",
+                    "owner",
+                    "name",
+                    "description",
+                    "external_url",
+                    "html_url",
+                    "created_at",
+                    "updated_at",
+                    "permissions",
+                    "events"
+                  ]
+                },
+                "pull_requests": {
+                  "type": "array",
+                  "description": "Pull requests that are open with a `head_sha` or `head_branch` that matches the check. The returned pull requests do not necessarily indicate pull requests that triggered the check.",
+                  "items": {
+                    "title": "Pull Request Minimal",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "number": {
+                        "type": "integer"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "head": {
+                        "type": "object",
+                        "properties": {
+                          "ref": {
+                            "type": "string"
+                          },
+                          "sha": {
+                            "type": "string"
+                          },
+                          "repo": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "url",
+                              "name"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "ref",
+                          "sha",
+                          "repo"
+                        ]
+                      },
+                      "base": {
+                        "type": "object",
+                        "properties": {
+                          "ref": {
+                            "type": "string"
+                          },
+                          "sha": {
+                            "type": "string"
+                          },
+                          "repo": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "url",
+                              "name"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "ref",
+                          "sha",
+                          "repo"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "number",
+                      "url",
+                      "head",
+                      "base"
+                    ]
+                  }
+                },
+                "deployment": {
+                  "type": "object",
+                  "title": "Deployment",
+                  "description": "A deployment created as the result of an Actions check run from a workflow that references an environment",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/example/deployments/1",
+                      "format": "uri"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 42,
+                      "description": "Unique identifier of the deployment"
+                    },
+                    "node_id": {
+                      "type": "string",
+                      "example": "MDEwOkRlcGxveW1lbnQx"
+                    },
+                    "task": {
+                      "type": "string",
+                      "example": "deploy",
+                      "description": "Parameter to specify a task to execute"
+                    },
+                    "original_environment": {
+                      "type": "string",
+                      "example": "staging"
+                    },
+                    "environment": {
+                      "type": "string",
+                      "example": "production",
+                      "description": "Name for the target deployment environment."
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Deploy request from hubot"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "2012-07-20T01:19:13Z",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "example": "2012-07-20T01:19:13Z",
+                      "format": "date-time"
+                    },
+                    "statuses_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/example/deployments/1/statuses",
+                      "format": "uri"
+                    },
+                    "repository_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/example",
+                      "format": "uri"
+                    },
+                    "transient_environment": {
+                      "type": "boolean",
+                      "example": true,
+                      "description": "Specifies if the given environment is will no longer exist at some point in the future. Default: false."
+                    },
+                    "production_environment": {
+                      "type": "boolean",
+                      "example": true,
+                      "description": "Specifies if the given environment is one that end-users directly interact with. Default: false."
+                    },
+                    "performed_via_github_app": {
+                      "type": "object",
+                      "title": "GitHub app",
+                      "description": "GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub.",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 37,
+                          "description": "Unique identifier of the GitHub app"
+                        },
+                        "slug": {
+                          "type": "string",
+                          "example": "probot-owners",
+                          "description": "The slug name of the GitHub app"
+                        },
+                        "node_id": {
+                          "type": "string",
+                          "example": "MDExOkludGVncmF0aW9uMQ=="
+                        },
+                        "client_id": {
+                          "type": "string",
+                          "example": "\"Iv1.25b5d1e65ffc4022\""
+                        },
+                        "owner": {
+                          "type": "object",
+                          "title": "Simple User",
+                          "description": "A GitHub user.",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "login": {
+                              "type": "string",
+                              "example": "octocat"
+                            },
+                            "id": {
+                              "type": "integer",
+                              "example": 1,
+                              "format": "int64"
+                            },
+                            "node_id": {
+                              "type": "string",
+                              "example": "MDQ6VXNlcjE="
+                            },
+                            "avatar_url": {
+                              "type": "string",
+                              "example": "https://github.com/images/error/octocat_happy.gif",
+                              "format": "uri"
+                            },
+                            "gravatar_id": {
+                              "type": "string",
+                              "example": "41d064eb2195891e12d0413f63227ea7"
+                            },
+                            "url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat",
+                              "format": "uri"
+                            },
+                            "html_url": {
+                              "type": "string",
+                              "example": "https://github.com/octocat",
+                              "format": "uri"
+                            },
+                            "followers_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/followers",
+                              "format": "uri"
+                            },
+                            "following_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/following{/other_user}"
+                            },
+                            "gists_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                            },
+                            "starred_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                            },
+                            "subscriptions_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/subscriptions",
+                              "format": "uri"
+                            },
+                            "organizations_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/orgs",
+                              "format": "uri"
+                            },
+                            "repos_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/repos",
+                              "format": "uri"
+                            },
+                            "events_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/events{/privacy}"
+                            },
+                            "received_events_url": {
+                              "type": "string",
+                              "example": "https://api.github.com/users/octocat/received_events",
+                              "format": "uri"
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "User"
+                            },
+                            "site_admin": {
+                              "type": "boolean"
+                            },
+                            "starred_at": {
+                              "type": "string",
+                              "example": "\"2020-07-09T00:17:55Z\""
+                            },
+                            "user_view_type": {
+                              "type": "string",
+                              "example": "public"
+                            }
+                          },
+                          "required": [
+                            "avatar_url",
+                            "events_url",
+                            "followers_url",
+                            "following_url",
+                            "gists_url",
+                            "gravatar_id",
+                            "html_url",
+                            "id",
+                            "node_id",
+                            "login",
+                            "organizations_url",
+                            "received_events_url",
+                            "repos_url",
+                            "site_admin",
+                            "starred_url",
+                            "subscriptions_url",
+                            "type",
+                            "url"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Probot Owners",
+                          "description": "The name of the GitHub app"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "The description of the app."
+                        },
+                        "external_url": {
+                          "type": "string",
+                          "example": "https://example.com",
+                          "format": "uri"
+                        },
+                        "html_url": {
+                          "type": "string",
+                          "example": "https://github.com/apps/super-ci",
+                          "format": "uri"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "example": "2017-07-08T16:18:44-04:00",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "example": "2017-07-08T16:18:44-04:00",
+                          "format": "date-time"
+                        },
+                        "permissions": {
+                          "type": "object",
+                          "example": {
+                            "issues": "read",
+                            "deployments": "write"
+                          },
+                          "description": "The set of permissions for the GitHub app",
+                          "properties": {
+                            "issues": {
+                              "type": "string"
+                            },
+                            "checks": {
+                              "type": "string"
+                            },
+                            "metadata": {
+                              "type": "string"
+                            },
+                            "contents": {
+                              "type": "string"
+                            },
+                            "deployments": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "events": {
+                          "type": "array",
+                          "example": [
+                            "label",
+                            "deployment"
+                          ],
+                          "description": "The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta` events are not included because they are global events and not specific to an installation.",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "installations_count": {
+                          "type": "integer",
+                          "example": 5,
+                          "description": "The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "node_id",
+                        "owner",
+                        "name",
+                        "description",
+                        "external_url",
+                        "html_url",
+                        "created_at",
+                        "updated_at",
+                        "permissions",
+                        "events"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "node_id",
+                    "task",
+                    "environment",
+                    "description",
+                    "statuses_url",
+                    "repository_url",
+                    "url",
+                    "created_at",
+                    "updated_at"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "node_id",
+                "head_sha",
+                "name",
+                "url",
+                "html_url",
+                "details_url",
+                "status",
+                "conclusion",
+                "started_at",
+                "completed_at",
+                "external_id",
+                "check_suite",
+                "output",
+                "app",
+                "pull_requests"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "check_runs"
+        ]
+      }
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+name: Get GitHub-owned images for GitHub-hosted runners in an enterprise
+description: Get the list of GitHub-owned images available for GitHub-hosted runners for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/hosted-runners/images/github-owned"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get GitHub-owned images for GitHub-hosted runners in an enterpri.resources/examples
+order: 1000

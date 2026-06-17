@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/hosted-runners/machine-sizes"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "4-core",
+        "cpu_cores": 4,
+        "memory_gb": 16,
+        "storage_gb": 150
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "machine_specs": {
+            "type": "array",
+            "items": {
+              "description": "Provides details of a particular machine spec.",
+              "title": "Github-owned VM details.",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "example": "8-core",
+                  "description": "The ID used for the `size` parameter when creating a new runner."
+                },
+                "cpu_cores": {
+                  "type": "integer",
+                  "example": 8,
+                  "description": "The number of cores."
+                },
+                "memory_gb": {
+                  "type": "integer",
+                  "example": 32,
+                  "description": "The available RAM for the machine spec."
+                },
+                "storage_gb": {
+                  "type": "integer",
+                  "example": 300,
+                  "description": "The available SSD storage for the machine spec."
+                }
+              },
+              "required": [
+                "id",
+                "cpu_cores",
+                "memory_gb",
+                "storage_gb"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "machine_specs"
+        ]
+      }
+order: 1000

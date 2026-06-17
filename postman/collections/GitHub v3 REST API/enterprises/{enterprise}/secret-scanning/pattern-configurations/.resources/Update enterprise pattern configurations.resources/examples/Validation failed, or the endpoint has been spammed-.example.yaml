@@ -1,0 +1,125 @@
+$kind: http-example
+name: Validation failed, or the endpoint has been spammed.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/secret-scanning/pattern-configurations"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "pattern_config_version": "0ujsswThIGTUYm2K8FjOOfXtY1K",
+        "provider_pattern_settings": [
+          {
+            "token_type": "GITHUB_PERSONAL_ACCESS_TOKEN",
+            "push_protection_setting": "enabled"
+          }
+        ],
+        "custom_pattern_settings": [
+          {
+            "token_type": "cp_2",
+            "custom_pattern_version": "0ujsswThIGTUYm2K8FjOOfXtY1K",
+            "push_protection_setting": "enabled"
+          }
+        ]
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 1529,
+            "value": 2248
+          },
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 6143,
+            "value": [
+              "string",
+              "string"
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "Validation Error",
+        "title": "Validation Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          }
+        },
+        "required": [
+          "message",
+          "documentation_url"
+        ]
+      }
+order: 6000

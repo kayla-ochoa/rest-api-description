@@ -1,0 +1,91 @@
+$kind: http-request
+description: |-
+  You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id` with the workflow file name. For example, you could use `main.yaml`.
+
+  You must configure your GitHub Actions workflow to run when the [`workflow_dispatch` webhook](/developers/webhooks-and-events/webhook-events-and-payloads#workflow_dispatch) event occurs. The `inputs` are configured in the workflow file. For more information about how to configure the `workflow_dispatch` event in the workflow file, see "[Events that trigger workflows](/actions/reference/events-that-trigger-workflows#workflow_dispatch)."
+
+  OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/workflows/:workflow_id/dispatches"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: workflow_id
+    value: "5597"
+    description: The ID of the workflow. You can also pass the workflow file name as a string.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "ref": "topic-branch",
+      "inputs": {
+        "name": "Mona the Octocat",
+        "home": "San Francisco, CA"
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "The git reference for the workflow. The reference can be a branch or tag name."
+        },
+        "inputs": {
+          "type": "object",
+          "description": "Input keys and values configured in the workflow file. The maximum number of properties is 25. Any default properties configured in the workflow file will be used when `inputs` are omitted."
+        },
+        "return_run_details": {
+          "type": "boolean",
+          "description": "Whether the response should include the workflow run ID and URLs."
+        }
+      },
+      "required": [
+        "ref"
+      ]
+    }
+examples: ./.resources/Create a workflow dispatch event.resources/examples
+order: 1000

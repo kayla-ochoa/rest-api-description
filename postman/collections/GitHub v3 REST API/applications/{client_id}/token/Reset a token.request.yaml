@@ -1,0 +1,44 @@
+$kind: http-request
+description: OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid OAuth token without end-user involvement. Applications must save the "token" property in the response because changes take effect immediately. Invalid tokens will return `404 NOT FOUND`.
+url: "{{baseUrl}}/applications/:client_id/token"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: client_id
+    value: Iv1.8a61f9b3a7aba766
+    description: The client ID of the GitHub app.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "access_token": {
+          "type": "string",
+          "description": "The access_token of the OAuth or GitHub application."
+        }
+      },
+      "required": [
+        "access_token"
+      ]
+    }
+examples: ./.resources/Reset a token.resources/examples
+order: 3000

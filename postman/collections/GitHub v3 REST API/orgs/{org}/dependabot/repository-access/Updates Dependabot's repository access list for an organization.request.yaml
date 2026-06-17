@@ -1,0 +1,79 @@
+$kind: http-request
+description: |-
+  Updates repositories according to the list of repositories that organization admins have given Dependabot access to when they've updated dependencies.
+
+  > [!NOTE]
+  >    This operation supports both server-to-server and user-to-server access.
+  Unauthorized users will not see the existence of this endpoint.
+
+  **Example request body:**
+  ```json
+  {
+    "repository_ids_to_add": [123, 456],
+    "repository_ids_to_remove": [789]
+  }
+  ```
+url: "{{baseUrl}}/orgs/:org/dependabot/repository-access"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "repository_ids_to_add": [
+        123,
+        456
+      ],
+      "repository_ids_to_remove": [
+        789
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "example": {
+        "repository_ids_to_add": [
+          123,
+          456
+        ],
+        "repository_ids_to_remove": [
+          789
+        ]
+      },
+      "properties": {
+        "repository_ids_to_add": {
+          "type": "array",
+          "description": "List of repository IDs to add.",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "repository_ids_to_remove": {
+          "type": "array",
+          "description": "List of repository IDs to remove.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+examples: ./.resources/Updates Dependabot's repository access list for an organization.resources/examples
+order: 3000

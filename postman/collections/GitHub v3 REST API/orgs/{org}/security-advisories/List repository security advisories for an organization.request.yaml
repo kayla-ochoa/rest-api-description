@@ -1,0 +1,106 @@
+$kind: http-request
+description: |-
+  Lists repository security advisories for an organization.
+
+  The authenticated user must be an owner or security manager for the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` or `repository_advisories:write` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/security-advisories?direction=desc&sort=created&before=string&after=string&per_page=30&state=draft"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: direction
+    value: desc
+    description: The direction to sort the results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      }
+  - key: sort
+    value: created
+    description: The property to sort the results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "created",
+            "enum": [
+              "created",
+              "updated",
+              "published"
+            ]
+          }
+        }
+      }
+  - key: before
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: after
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: per_page
+    value: "30"
+    description: The number of advisories to return per page. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+  - key: state
+    value: draft
+    description: Filter by the state of the repository advisories. Only advisories of this state will be returned.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "triage",
+              "draft",
+              "published",
+              "closed"
+            ]
+          }
+        }
+      }
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List repository security advisories for an organization.resources/examples
+order: 1000

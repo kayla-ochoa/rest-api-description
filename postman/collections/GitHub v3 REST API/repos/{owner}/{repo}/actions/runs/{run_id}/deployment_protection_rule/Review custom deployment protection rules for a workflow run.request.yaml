@@ -1,0 +1,115 @@
+$kind: http-request
+description: |-
+  Approve or reject custom deployment protection rules provided by a GitHub App for a workflow run. For more information, see "[Using environments for deployment](https://docs.github.com/enterprise-cloud@latest/actions/deployment/targeting-different-environments/using-environments-for-deployment)."
+
+  > [!NOTE]
+  > GitHub Apps can only review their own custom deployment protection rules. To approve or reject pending deployments that are waiting for review from a specific person or team, see [`POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`](/rest/actions/workflow-runs#review-pending-deployments-for-a-workflow-run).
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/runs/:run_id/deployment_protection_rule"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: run_id
+    value: "5597"
+    description: The unique identifier of the workflow run.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "environment_name": "prod-eus",
+      "state": "approved",
+      "comment": "All health checks passed."
+    }
+  $type: |-
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "environment_name": {
+              "type": "string",
+              "description": "The name of the environment to approve or reject."
+            },
+            "comment": {
+              "type": "string",
+              "description": "Comment associated with the pending deployment protection rule. **Required when state is not provided.**"
+            }
+          },
+          "required": [
+            "environment_name",
+            "comment"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "environment_name": {
+              "type": "string",
+              "description": "The name of the environment to approve or reject."
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "rejected"
+              ],
+              "description": "Whether to approve or reject deployment to the specified environments."
+            },
+            "comment": {
+              "type": "string",
+              "description": "Optional comment to include with the review."
+            }
+          },
+          "required": [
+            "environment_name",
+            "state"
+          ]
+        }
+      ]
+    }
+examples: ./.resources/Review custom deployment protection rules for a workflow run.resources/examples
+order: 1000

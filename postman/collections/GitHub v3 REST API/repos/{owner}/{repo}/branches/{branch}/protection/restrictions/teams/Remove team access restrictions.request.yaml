@@ -1,0 +1,98 @@
+$kind: http-request
+description: |-
+  Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see [GitHub's products](https://docs.github.com/enterprise-cloud@latest/github/getting-started-with-github/githubs-products) in the GitHub Help documentation.
+
+  Removes the ability of a team to push to this branch. You can also remove push access for child teams.
+url: "{{baseUrl}}/repos/:owner/:repo/branches/:branch/protection/restrictions/teams"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: branch
+    value: string
+    description: The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use [the GraphQL API](https://docs.github.com/enterprise-cloud@latest/graphql).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "teams": [
+        "my-team"
+      ]
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "example": {
+            "teams": [
+              "my-team"
+            ]
+          },
+          "properties": {
+            "teams": {
+              "type": "array",
+              "description": "The slug values for teams",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "teams"
+          ]
+        },
+        {
+          "type": "array",
+          "description": "The slug values for teams",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    }
+examples: ./.resources/Remove team access restrictions.resources/examples
+order: 4000

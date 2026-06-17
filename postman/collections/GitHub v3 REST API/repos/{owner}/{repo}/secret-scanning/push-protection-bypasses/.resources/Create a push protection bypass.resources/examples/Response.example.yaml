@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/secret-scanning/push-protection-bypasses"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "will_fix_later",
+        "placeholder_id": "2k4dM4tseyC5lPIsjl5emX9sPNk"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "will_fix_later",
+        "expire_at": "2020-11-06T18:18:30Z",
+        "token_type": "mailchimp_api_key"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "false_positive",
+              "used_in_tests",
+              "will_fix_later"
+            ],
+            "description": "The reason for bypassing push protection."
+          },
+          "expire_at": {
+            "type": "string",
+            "description": "The time that the bypass will expire in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.",
+            "format": "date-time"
+          },
+          "token_type": {
+            "type": "string",
+            "description": "The token type this bypass is for."
+          }
+        }
+      }
+order: 1000

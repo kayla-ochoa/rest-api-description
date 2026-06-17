@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/dependabot/repository-access/default-level"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "default_level": "public"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

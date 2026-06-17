@@ -1,0 +1,19 @@
+$kind: http-example
+name: A header with no content is returned.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/org-properties/schema/:custom_property_name"
+  method: DELETE
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: custom_property_name
+      value: string
+      description: The custom property name
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

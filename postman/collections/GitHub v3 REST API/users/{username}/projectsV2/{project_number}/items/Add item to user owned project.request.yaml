@@ -1,0 +1,54 @@
+$kind: http-request
+description: Add an issue or pull request item to the specified user owned project.
+url: "{{baseUrl}}/users/:username/projectsV2/:project_number/items"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: project_number
+    value: "5597"
+    description: The project's number.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "type": "Issue",
+      "id": 3
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {},
+        {}
+      ]
+    }
+examples: ./.resources/Add item to user owned project.resources/examples
+order: 3000

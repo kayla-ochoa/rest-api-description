@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:username/projectsV2/:project_number/items?before=string&after=string&per_page=30&q=string&fields=string"
+  method: GET
+  queryParams:
+    - key: before
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: after
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: q
+      value: string
+      description: Search query to filter items, see [Filtering projects](https://docs.github.com/enterprise-cloud@latest/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects) for more information.
+    - key: fields
+      value: string
+      description: |-
+        Limit results to specific fields, by their IDs. If not specified, the title field will be returned.
+
+        Example: `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
+  pathVariables:
+    - key: project_number
+      value: "5597"
+      description: The project's number.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

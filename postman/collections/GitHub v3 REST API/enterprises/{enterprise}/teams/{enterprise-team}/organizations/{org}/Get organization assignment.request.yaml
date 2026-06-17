@@ -1,0 +1,54 @@
+$kind: http-request
+description: Check if an enterprise team is assigned to an organization
+url: "{{baseUrl}}/enterprises/:enterprise/teams/:enterprise-team/organizations/:org"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: enterprise-team
+    value: string
+    description: The slug version of the enterprise team name. You can also substitute this value with the enterprise team id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get organization assignment.resources/examples
+order: 1000

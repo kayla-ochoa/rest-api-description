@@ -1,0 +1,109 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/codeowners/errors?ref=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: ref
+      value: string
+      description: "A branch, tag or commit name used to determine which version of the CODEOWNERS file to use. Default: the repository's default branch (e.g. `main`)"
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "errors": [
+          {
+            "line": 3,
+            "column": 1,
+            "kind": "Invalid pattern",
+            "source": "***/*.rb @monalisa",
+            "suggestion": "Did you mean `**/*.rb`?",
+            "message": "Invalid pattern on line 3: Did you mean `**/*.rb`?\n\n  ***/*.rb @monalisa\n  ^",
+            "path": ".github/CODEOWNERS"
+          },
+          {
+            "line": 7,
+            "column": 7,
+            "kind": "Invalid owner",
+            "source": "*.txt docs@",
+            "suggestion": null,
+            "message": "Invalid owner on line 7:\n\n  *.txt docs@\n        ^",
+            "path": ".github/CODEOWNERS"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "A list of errors found in a repo's CODEOWNERS file",
+        "title": "CODEOWNERS errors",
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "integer",
+                  "example": 7,
+                  "description": "The line number where this errors occurs."
+                },
+                "column": {
+                  "type": "integer",
+                  "example": 3,
+                  "description": "The column number where this errors occurs."
+                },
+                "source": {
+                  "type": "string",
+                  "example": "* user",
+                  "description": "The contents of the line where the error occurs."
+                },
+                "kind": {
+                  "type": "string",
+                  "example": "Invalid owner",
+                  "description": "The type of error."
+                },
+                "suggestion": {
+                  "type": "string",
+                  "example": "The pattern `/` will never match anything, did you mean `*` instead?",
+                  "description": "Suggested action to fix the error. This will usually be `null`, but is provided for some common errors."
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Invalid owner on line 7:\n\n  * user\n    ^",
+                  "description": "A human-readable description of the error, combining information from multiple fields, laid out for display in a monospaced typeface (for example, a command-line setting)."
+                },
+                "path": {
+                  "type": "string",
+                  "example": ".github/CODEOWNERS",
+                  "description": "The path of the file where the error occured."
+                }
+              },
+              "required": [
+                "line",
+                "column",
+                "kind",
+                "message",
+                "path"
+              ]
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+order: 1000

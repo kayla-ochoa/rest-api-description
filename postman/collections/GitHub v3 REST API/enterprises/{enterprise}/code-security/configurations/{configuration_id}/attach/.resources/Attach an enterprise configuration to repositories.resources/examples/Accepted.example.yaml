@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/code-security/configurations/:configuration_id/attach"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: configuration_id
+      value: "5597"
+      description: The unique identifier of the code security configuration.
+  body:
+    type: json
+    content: |-
+      {
+        "scope": "all"
+      }
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "value": null
+      }
+    $type: |-
+      {
+        "type": "object"
+      }
+order: 1000

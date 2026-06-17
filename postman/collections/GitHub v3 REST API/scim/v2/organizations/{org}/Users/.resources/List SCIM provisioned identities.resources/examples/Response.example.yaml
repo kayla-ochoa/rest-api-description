@@ -1,0 +1,315 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/organizations/:org/Users?startIndex=5597&count=5597&filter=string"
+  method: GET
+  headers:
+    Accept: application/scim+json
+  queryParams:
+    - key: startIndex
+      value: "5597"
+      description: "Used for pagination: the index of the first result to return."
+    - key: count
+      value: "5597"
+      description: "Used for pagination: the number of results to return."
+    - key: filter
+      value: string
+      description: |-
+        Filters results using the equals query parameter operator (`eq`). You can filter results that are equal to `id`, `userName`, `emails`, and `externalId`. For example, to search for an identity with the `userName` Octocat, you would use this query:
+
+        `?filter=userName%20eq%20\"Octocat\"`.
+
+        To filter results for the identity with the email `octocat@github.com`, you would use this query:
+
+        `?filter=emails%20eq%20\"octocat@github.com\"`.
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/scim+json
+  body:
+    type: json
+    content: |-
+      {
+        "schemas": [
+          "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+        ],
+        "totalResults": 1,
+        "itemsPerPage": 1,
+        "startIndex": 1,
+        "Resources": [
+          {
+            "schemas": [
+              "urn:ietf:params:scim:schemas:core:2.0:User"
+            ],
+            "id": "5fc0c238-1112-11e8-8e45-920c87bdbd75",
+            "externalId": "00u1dhhb1fkIGP7RL1d8",
+            "userName": "octocat@github.com",
+            "displayName": "Mona Octocat",
+            "name": {
+              "givenName": "Mona",
+              "familyName": "Octocat",
+              "formatted": "Mona Octocat"
+            },
+            "emails": [
+              {
+                "value": "octocat@github.com",
+                "primary": true
+              }
+            ],
+            "active": true,
+            "meta": {
+              "resourceType": "User",
+              "created": "2018-02-13T15:05:24.000-08:00",
+              "lastModified": "2018-02-13T15:05:55.000-08:00",
+              "location": "https://api.github.com/scim/v2/organizations/octo-org/Users/5fc0c238-1112-11e8-8e45-920c87bdbd75"
+            }
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "SCIM User List",
+        "title": "SCIM User List",
+        "type": "object",
+        "properties": {
+          "schemas": {
+            "type": "array",
+            "description": "SCIM schema used.",
+            "items": {
+              "type": "string",
+              "example": "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+            }
+          },
+          "totalResults": {
+            "type": "integer",
+            "example": 3
+          },
+          "itemsPerPage": {
+            "type": "integer",
+            "example": 10
+          },
+          "startIndex": {
+            "type": "integer",
+            "example": 1
+          },
+          "Resources": {
+            "type": "array",
+            "items": {
+              "description": "SCIM /Users provisioning endpoints",
+              "title": "SCIM /Users",
+              "type": "object",
+              "properties": {
+                "schemas": {
+                  "type": "array",
+                  "description": "SCIM schema used.",
+                  "items": {
+                    "type": "string",
+                    "example": "urn:ietf:params:scim:schemas:core:2.0:User"
+                  }
+                },
+                "id": {
+                  "type": "string",
+                  "example": "1b78eada-9baa-11e6-9eb6-a431576d590e",
+                  "description": "Unique identifier of an external identity"
+                },
+                "externalId": {
+                  "type": "string",
+                  "example": "a7b0f98395",
+                  "description": "The ID of the User."
+                },
+                "userName": {
+                  "type": "string",
+                  "example": "someone@example.com",
+                  "description": "Configured by the admin. Could be an email, login, or username"
+                },
+                "displayName": {
+                  "type": "string",
+                  "example": "Jon Doe",
+                  "description": "The name of the user, suitable for display to end-users"
+                },
+                "name": {
+                  "type": "object",
+                  "example": {
+                    "givenName": "Jane",
+                    "familyName": "User"
+                  },
+                  "properties": {
+                    "givenName": {
+                      "type": "string"
+                    },
+                    "familyName": {
+                      "type": "string"
+                    },
+                    "formatted": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "emails": {
+                  "type": "array",
+                  "example": [
+                    {
+                      "value": "someone@example.com",
+                      "primary": true
+                    },
+                    {
+                      "value": "another@example.com",
+                      "primary": false
+                    }
+                  ],
+                  "description": "user emails",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "primary": {
+                        "type": "boolean"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "active": {
+                  "type": "boolean",
+                  "example": true,
+                  "description": "The active status of the User."
+                },
+                "meta": {
+                  "type": "object",
+                  "properties": {
+                    "resourceType": {
+                      "type": "string",
+                      "example": "User"
+                    },
+                    "created": {
+                      "type": "string",
+                      "example": "2019-01-24T22:45:36.000Z",
+                      "format": "date-time"
+                    },
+                    "lastModified": {
+                      "type": "string",
+                      "example": "2019-01-24T22:45:36.000Z",
+                      "format": "date-time"
+                    },
+                    "location": {
+                      "type": "string",
+                      "example": "https://api.github.com/scim/v2/organizations/myorg-123abc55141bfd8f/Users/c42772b5-2029-11e9-8543-9264a97dec8d",
+                      "format": "uri"
+                    }
+                  }
+                },
+                "organization_id": {
+                  "type": "integer",
+                  "description": "The ID of the organization."
+                },
+                "operations": {
+                  "type": "array",
+                  "example": [
+                    {
+                      "op": "replace",
+                      "value": {
+                        "active": false
+                      }
+                    }
+                  ],
+                  "description": "Set of operations to be performed",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ]
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "object"
+                          },
+                          {
+                            "type": "array",
+                            "items": {}
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "op"
+                    ]
+                  }
+                },
+                "groups": {
+                  "type": "array",
+                  "description": "associated groups",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "display": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "primary": {
+                        "type": "boolean"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "display": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "schemas",
+                "emails",
+                "active",
+                "meta"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schemas",
+          "totalResults",
+          "itemsPerPage",
+          "startIndex",
+          "Resources"
+        ]
+      }
+order: 1000

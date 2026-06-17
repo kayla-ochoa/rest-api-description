@@ -1,0 +1,24 @@
+$kind: http-request
+description: 'Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification in your notification inbox on GitHub Enterprise Cloud: https://github.com/notifications.'
+url: "{{baseUrl}}/notifications/threads/:thread_id"
+method: PATCH
+headers:
+  Accept: application/json
+pathVariables:
+  - key: thread_id
+    value: "5597"
+    description: The unique identifier of the notification thread. This corresponds to the value returned in the `id` field when you retrieve notifications (for example with the [`GET /notifications` operation](https://docs.github.com/enterprise-cloud@latest/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Mark a thread as read.resources/examples
+order: 3000

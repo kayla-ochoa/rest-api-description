@@ -1,0 +1,92 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/teams/:team_id/team-sync/group-mappings"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: team_id
+      value: "5597"
+      description: The unique identifier of the team.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "groups": [
+          {
+            "group_id": "123",
+            "group_name": "Octocat admins",
+            "group_description": "The people who configure your octoworld."
+          },
+          {
+            "group_id": "456",
+            "group_name": "Octocat docs members",
+            "group_description": "The people who make your octoworld come to life."
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "External Groups to be mapped to a team for membership",
+        "title": "GroupMapping",
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "example": [
+              {
+                "group_id": "111a1a11-aaa1-1aaa-11a1-a1a1a1a1a1aa",
+                "group_name": "saml-azuread-test",
+                "group_description": "A group of Developers working on AzureAD SAML SSO"
+              },
+              {
+                "group_id": "2bb2bb2b-bb22-22bb-2bb2-bb2bbb2bb2b2",
+                "group_name": "saml-azuread-test2",
+                "group_description": "Another group of Developers working on AzureAD SAML SSO"
+              }
+            ],
+            "description": "Array of groups to be mapped to this team",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group_id": {
+                  "type": "string",
+                  "example": "111a1a11-aaa1-1aaa-11a1-a1a1a1a1a1aa",
+                  "description": "The ID of the group"
+                },
+                "group_name": {
+                  "type": "string",
+                  "example": "saml-azuread-test",
+                  "description": "The name of the group"
+                },
+                "group_description": {
+                  "type": "string",
+                  "example": "A group of Developers working on AzureAD SAML SSO",
+                  "description": "a description of the group"
+                },
+                "status": {
+                  "type": "string",
+                  "example": "unsynced",
+                  "description": "synchronization status for this group mapping"
+                },
+                "synced_at": {
+                  "type": "string",
+                  "example": "2019-06-03 22:27:15:000 -700",
+                  "description": "the time of the last sync for this group-mapping"
+                }
+              },
+              "required": [
+                "group_id",
+                "group_name",
+                "group_description"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

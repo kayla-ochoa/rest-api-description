@@ -1,0 +1,24 @@
+$kind: http-request
+description: Gets artifact and log retention settings for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/artifact-and-log-retention"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get artifact and log retention settings for an enterprise.resources/examples
+order: 1000

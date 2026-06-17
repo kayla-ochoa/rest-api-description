@@ -1,0 +1,383 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/projectsV2/:project_number/fields?per_page=30&before=string&after=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: before
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: after
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: project_number
+      value: "5597"
+      description: The project's number.
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 12345,
+          "node_id": "PVTF_lADOABCD1234567890",
+          "name": "Priority",
+          "data_type": "single_select",
+          "project_url": "https://api.github.com/projects/67890",
+          "options": [
+            {
+              "id": "option_1",
+              "name": {
+                "html": "Low",
+                "raw": "Low"
+              },
+              "color": "GREEN",
+              "description": {
+                "html": "Low priority items",
+                "raw": "Low priority items"
+              }
+            },
+            {
+              "id": "option_2",
+              "name": {
+                "html": "Medium",
+                "raw": "Medium"
+              },
+              "color": "YELLOW",
+              "description": {
+                "html": "Medium priority items",
+                "raw": "Medium priority items"
+              }
+            },
+            {
+              "id": "option_3",
+              "name": {
+                "html": "High",
+                "raw": "High"
+              },
+              "color": "RED",
+              "description": {
+                "html": "High priority items",
+                "raw": "High priority items"
+              }
+            }
+          ],
+          "created_at": "2022-04-28T12:00:00Z",
+          "updated_at": "2022-04-28T12:00:00Z"
+        },
+        {
+          "id": 67891,
+          "node_id": "PVTF_lADOABCD9876543210",
+          "name": "Status",
+          "data_type": "single_select",
+          "project_url": "https://api.github.com/projects/67890",
+          "options": [
+            {
+              "id": "option_4",
+              "name": {
+                "html": "Todo",
+                "raw": "Todo"
+              },
+              "color": "GRAY",
+              "description": {
+                "html": "Items to be worked on",
+                "raw": "Items to be worked on"
+              }
+            },
+            {
+              "id": "option_5",
+              "name": {
+                "html": "In Progress",
+                "raw": "In Progress"
+              },
+              "color": "BLUE",
+              "description": {
+                "html": "Items currently being worked on",
+                "raw": "Items currently being worked on"
+              }
+            },
+            {
+              "id": "option_6",
+              "name": {
+                "html": "Done",
+                "raw": "Done"
+              },
+              "color": "GREEN",
+              "description": {
+                "html": "Completed items",
+                "raw": "Completed items"
+              }
+            }
+          ],
+          "created_at": "2022-04-29T10:30:00Z",
+          "updated_at": "2022-04-29T10:30:00Z"
+        },
+        {
+          "id": 24680,
+          "node_id": "PVTF_lADOABCD2468024680",
+          "name": "Team notes",
+          "data_type": "text",
+          "project_url": "https://api.github.com/projects/67890",
+          "created_at": "2022-05-15T08:00:00Z",
+          "updated_at": "2022-05-15T08:00:00Z"
+        },
+        {
+          "id": 13579,
+          "node_id": "PVTF_lADOABCD1357913579",
+          "name": "Story points",
+          "data_type": "number",
+          "project_url": "https://api.github.com/projects/67890",
+          "created_at": "2022-06-01T14:30:00Z",
+          "updated_at": "2022-06-01T14:30:00Z"
+        },
+        {
+          "id": 98765,
+          "node_id": "PVTF_lADOABCD9876598765",
+          "name": "Due date",
+          "data_type": "date",
+          "project_url": "https://api.github.com/projects/67890",
+          "created_at": "2022-06-10T09:15:00Z",
+          "updated_at": "2022-06-10T09:15:00Z"
+        },
+        {
+          "id": 11223,
+          "node_id": "PVTF_lADOABCD1122311223",
+          "name": "Sprint",
+          "data_type": "iteration",
+          "project_url": "https://api.github.com/projects/67890",
+          "configuration": {
+            "duration": 14,
+            "start_day": 1,
+            "iterations": [
+              {
+                "id": "iter_1",
+                "title": {
+                  "html": "Sprint 1",
+                  "raw": "Sprint 1"
+                },
+                "start_date": "2022-07-01",
+                "duration": 14
+              },
+              {
+                "id": "iter_2",
+                "title": {
+                  "html": "Sprint 2",
+                  "raw": "Sprint 2"
+                },
+                "start_date": "2022-07-15",
+                "duration": 14
+              }
+            ]
+          },
+          "created_at": "2022-06-20T16:45:00Z",
+          "updated_at": "2022-06-20T16:45:00Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A field inside a projects v2 project",
+          "title": "Projects v2 Field",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "The unique identifier of the field."
+            },
+            "issue_field_id": {
+              "type": "integer",
+              "description": "The ID of the issue field."
+            },
+            "node_id": {
+              "type": "string",
+              "description": "The node ID of the field."
+            },
+            "project_url": {
+              "type": "string",
+              "example": "https://api.github.com/projects/1",
+              "description": "The API URL of the project that contains the field."
+            },
+            "name": {
+              "type": "string",
+              "description": "The name of the field."
+            },
+            "data_type": {
+              "type": "string",
+              "enum": [
+                "assignees",
+                "linked_pull_requests",
+                "reviewers",
+                "labels",
+                "milestone",
+                "repository",
+                "title",
+                "text",
+                "single_select",
+                "number",
+                "date",
+                "iteration",
+                "issue_type",
+                "parent_issue",
+                "sub_issues_progress"
+              ],
+              "description": "The field's data type."
+            },
+            "options": {
+              "type": "array",
+              "description": "The options available for single select fields.",
+              "items": {
+                "description": "An option for a single select field",
+                "title": "Projects v2 Single Select Option",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The unique identifier of the option."
+                  },
+                  "name": {
+                    "type": "object",
+                    "description": "The display name of the option, in raw text and HTML formats.",
+                    "properties": {
+                      "raw": {
+                        "type": "string"
+                      },
+                      "html": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "raw",
+                      "html"
+                    ]
+                  },
+                  "description": {
+                    "type": "object",
+                    "description": "The description of the option, in raw text and HTML formats.",
+                    "properties": {
+                      "raw": {
+                        "type": "string"
+                      },
+                      "html": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "raw",
+                      "html"
+                    ]
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "The color associated with the option."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "description",
+                  "color"
+                ]
+              }
+            },
+            "configuration": {
+              "type": "object",
+              "description": "Configuration for iteration fields.",
+              "properties": {
+                "start_day": {
+                  "type": "integer",
+                  "description": "The day of the week when the iteration starts."
+                },
+                "duration": {
+                  "type": "integer",
+                  "description": "The duration of the iteration in days."
+                },
+                "iterations": {
+                  "type": "array",
+                  "items": {
+                    "description": "An iteration setting for an iteration field",
+                    "title": "Projects v2 Iteration Setting",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The unique identifier of the iteration setting."
+                      },
+                      "start_date": {
+                        "type": "string",
+                        "description": "The start date of the iteration.",
+                        "format": "date"
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "description": "The duration of the iteration in days."
+                      },
+                      "title": {
+                        "type": "object",
+                        "description": "The iteration title, in raw text and HTML formats.",
+                        "properties": {
+                          "raw": {
+                            "type": "string"
+                          },
+                          "html": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "raw",
+                          "html"
+                        ]
+                      },
+                      "completed": {
+                        "type": "boolean",
+                        "description": "Whether the iteration has been completed."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "start_date",
+                      "duration",
+                      "title",
+                      "completed"
+                    ]
+                  }
+                }
+              }
+            },
+            "created_at": {
+              "type": "string",
+              "example": "2022-04-28T12:00:00Z",
+              "description": "The time when the field was created.",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "example": "2022-04-28T12:00:00Z",
+              "description": "The time when the field was last updated.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "data_type",
+            "created_at",
+            "updated_at",
+            "project_url"
+          ]
+        }
+      }
+order: 1000

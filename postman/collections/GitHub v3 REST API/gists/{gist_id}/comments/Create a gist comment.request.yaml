@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  Creates a comment on a gist.
+
+  This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+
+  - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific media type.
+url: "{{baseUrl}}/gists/:gist_id/comments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: gist_id
+    value: string
+    description: The unique identifier of the gist.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "body": "This is a comment to a gist"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string",
+          "maxLength": 65535,
+          "example": "Body of the attachment",
+          "description": "The comment text."
+        }
+      },
+      "required": [
+        "body"
+      ]
+    }
+examples: ./.resources/Create a gist comment.resources/examples
+order: 3000

@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user must be the owner of the space or have admin access to the space.
+
+  Each collaborator entry specifies which user has access to the space and at what level (reader, writer, or admin). The space owner is excluded from this list.
+
+  Team collaborators are not supported for user-owned Copilot Spaces.
+
+  OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/collaborators"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List collaborators for a Copilot Space for a user.resources/examples
+order: 2000

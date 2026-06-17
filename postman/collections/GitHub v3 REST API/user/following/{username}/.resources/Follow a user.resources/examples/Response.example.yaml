@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/following/:username"
+  method: PUT
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

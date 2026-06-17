@@ -1,0 +1,101 @@
+$kind: http-example
+name: A list of custom deployment rule integrations available for this environment.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/environments/:environment_name/deployment_protection_rules/apps?page=1&per_page=30"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: environment_name
+      value: string
+      description: The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with `%2F`.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "total_count": 2
+        },
+        {
+          "available_custom_deployment_protection_rule_integrations": [
+            {
+              "id": 1,
+              "node_id": "GHT58kRlcGxveW1lbnRTdTY!bbcy",
+              "slug": "a-custom-app",
+              "integration_url": "https://api.github.com/apps/a-custom-app"
+            },
+            {
+              "id": 2,
+              "node_id": "UHVE67RlcGxveW1lbnRTdTY!jfeuy",
+              "slug": "another-custom-app",
+              "integration_url": "https://api.github.com/apps/another-custom-app"
+            }
+          ]
+        }
+      ]
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer",
+            "example": 35,
+            "description": "The total number of custom deployment protection rule integrations available for this environment."
+          },
+          "available_custom_deployment_protection_rule_integrations": {
+            "type": "array",
+            "items": {
+              "description": "A GitHub App that is providing a custom deployment protection rule.",
+              "title": "Custom deployment protection rule app",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 3515,
+                  "description": "The unique identifier of the deployment protection rule integration."
+                },
+                "slug": {
+                  "type": "string",
+                  "example": "my-custom-app",
+                  "description": "The slugified name of the deployment protection rule integration."
+                },
+                "integration_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/apps/custom-app-slug",
+                  "description": "The URL for the endpoint to get details about the app."
+                },
+                "node_id": {
+                  "type": "string",
+                  "example": "MDQ6R2F0ZTM1MTU=",
+                  "description": "The node ID for the deployment protection rule integration."
+                }
+              },
+              "required": [
+                "id",
+                "slug",
+                "integration_url",
+                "node_id"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

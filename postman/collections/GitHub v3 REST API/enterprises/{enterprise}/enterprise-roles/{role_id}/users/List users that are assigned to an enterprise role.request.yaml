@@ -1,0 +1,74 @@
+$kind: http-request
+description: |-
+  Lists enterprise members that are assigned to an enterprise role.
+
+  To use this endpoint, a user must be one of:
+
+    - An administrator for the enterprise.
+    - A user, or a user on a team, with the fine-grained permission `read_enterprise_custom_enterprise_role` in the enterprise.
+
+  OAuth app tokens and personal access tokens (classic) require the `enterprise:admin` scope to access this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/enterprise-roles/:role_id/users?per_page=30&page=1"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: role_id
+    value: "5597"
+    description: The unique identifier of the role.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List users that are assigned to an enterprise role.resources/examples
+order: 1000

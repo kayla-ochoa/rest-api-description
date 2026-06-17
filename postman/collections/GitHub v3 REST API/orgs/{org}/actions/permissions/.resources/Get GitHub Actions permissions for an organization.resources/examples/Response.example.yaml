@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/permissions"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enabled_repositories": "all",
+        "allowed_actions": "selected",
+        "selected_actions_url": "https://api.github.com/organizations/42/actions/permissions/selected-actions",
+        "sha_pinning_required": true
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "enabled_repositories": {
+            "type": "string",
+            "enum": [
+              "all",
+              "none",
+              "selected"
+            ],
+            "description": "The policy that controls the repositories in the organization that are allowed to run GitHub Actions."
+          },
+          "selected_repositories_url": {
+            "type": "string",
+            "description": "The API URL to use to get or set the selected repositories that are allowed to run GitHub Actions, when `enabled_repositories` is set to `selected`."
+          },
+          "allowed_actions": {
+            "type": "string",
+            "enum": [
+              "all",
+              "local_only",
+              "selected"
+            ],
+            "description": "The permissions policy that controls the actions and reusable workflows that are allowed to run."
+          },
+          "selected_actions_url": {
+            "type": "string",
+            "description": "The API URL to use to get or set the actions and reusable workflows that are allowed to run, when `allowed_actions` is set to `selected`."
+          },
+          "sha_pinning_required": {
+            "type": "boolean",
+            "description": "Whether actions must be pinned to a full-length commit SHA."
+          }
+        },
+        "required": [
+          "enabled_repositories"
+        ]
+      }
+order: 1000

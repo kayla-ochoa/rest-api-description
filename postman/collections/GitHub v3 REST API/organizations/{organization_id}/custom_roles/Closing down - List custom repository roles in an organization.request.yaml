@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Closing down notice:** This operation is closing down and will be removed in the future. Use the "[List custom repository roles](https://docs.github.com/enterprise-cloud@latest/rest/orgs/custom-roles#list-custom-repository-roles-in-an-organization)" endpoint instead.
+
+  List the custom repository roles available in this organization. For more information on custom repository roles, see "[About custom repository roles](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/about-custom-repository-roles)."
+
+  The authenticated user must be administrator of the organization or of a repository of the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` or `repo` scope to use this endpoint.
+url: "{{baseUrl}}/organizations/:organization_id/custom_roles"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: organization_id
+    value: string
+    description: The unique identifier of the organization.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Closing down - List custom repository roles in an organization.resources/examples
+order: 1000

@@ -1,0 +1,119 @@
+$kind: http-request
+description: |-
+  Updates an issue field for an organization.
+
+  You can find out more about issue fields in [Managing issue fields in an organization](https://docs.github.com/enterprise-cloud@latest/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+
+  To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
+  personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/issue-fields/:issue_field_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: issue_field_id
+    value: "5597"
+    description: The unique identifier of the issue field.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Priority",
+      "description": "Level of importance for the issue"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the issue field."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the issue field."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "organization_members_only",
+            "all"
+          ],
+          "description": "The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or `all` (visible to all users who can see issues). Only used when the visibility settings feature is enabled."
+        },
+        "options": {
+          "type": "array",
+          "description": "Options for select fields. Only applicable when updating single_select or multi_select fields. When provided, this array **replaces** the entire existing set of options rather than adding to or updating individual options. To retain or update an existing option, include it in the array with its `id`. Options sent without an `id` are treated as new options and may cause existing options to be deleted and recreated.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The id of an existing option to retain or update. Omit this when creating a new option."
+              },
+              "name": {
+                "type": "string",
+                "description": "Name of the option."
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the option."
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "gray",
+                  "blue",
+                  "green",
+                  "yellow",
+                  "orange",
+                  "red",
+                  "pink",
+                  "purple"
+                ],
+                "description": "Color for the option."
+              },
+              "priority": {
+                "type": "integer",
+                "description": "Priority of the option for ordering."
+              }
+            },
+            "required": [
+              "name",
+              "color",
+              "priority"
+            ]
+          }
+        }
+      }
+    }
+examples: ./.resources/Update issue field for an organization.resources/examples
+order: 1000

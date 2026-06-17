@@ -1,0 +1,63 @@
+$kind: http-request
+description: Create draft issue item for the specified user owned project.
+url: "{{baseUrl}}/user/:user_id/projectsV2/:project_number/drafts"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: user_id
+    value: string
+    description: The unique identifier of the user.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: project_number
+    value: "5597"
+    description: The project's number.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "title": "Sample Draft Issue Title"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the draft issue item to create in the project."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body content of the draft issue item to create in the project."
+        }
+      },
+      "required": [
+        "title"
+      ]
+    }
+examples: ./.resources/Create draft item for user owned project.resources/examples
+order: 1000

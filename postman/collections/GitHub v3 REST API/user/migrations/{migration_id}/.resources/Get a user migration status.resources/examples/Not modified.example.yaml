@@ -1,0 +1,17 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/migrations/:migration_id?exclude=string"
+  method: GET
+  queryParams:
+    exclude: string
+  pathVariables:
+    - key: migration_id
+      value: "5597"
+      description: The unique identifier of the migration.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

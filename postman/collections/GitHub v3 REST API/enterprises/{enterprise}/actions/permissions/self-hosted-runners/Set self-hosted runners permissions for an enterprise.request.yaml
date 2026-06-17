@@ -1,0 +1,44 @@
+$kind: http-request
+description: Sets the settings for whether organizations in the enterprise are allowed to manage self-hosted runners at the repository level.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/self-hosted-runners"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "disable_self_hosted_runners_for_all_orgs": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "disable_self_hosted_runners_for_all_orgs": {
+          "type": "boolean",
+          "description": "When true, repository-level runners will be disabled across all organizations in the enterprise"
+        }
+      },
+      "required": [
+        "disable_self_hosted_runners_for_all_orgs"
+      ]
+    }
+examples: ./.resources/Set self-hosted runners permissions for an enterprise.resources/examples
+order: 2000

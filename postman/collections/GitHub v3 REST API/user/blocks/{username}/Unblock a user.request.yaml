@@ -1,0 +1,24 @@
+$kind: http-request
+description: Unblocks the given user and returns a 204.
+url: "{{baseUrl}}/user/blocks/:username"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Unblock a user.resources/examples
+order: 3000

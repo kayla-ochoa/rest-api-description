@@ -1,0 +1,8 @@
+$kind: collection
+description: |-
+  GitHub's v3 REST API.
+
+  Contact Support:
+   Name: Support
+variables:
+  baseUrl: https://api.github.com

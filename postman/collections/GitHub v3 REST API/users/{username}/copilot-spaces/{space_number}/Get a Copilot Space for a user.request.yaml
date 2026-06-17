@@ -1,0 +1,45 @@
+$kind: http-request
+description: |-
+  Gets details about a specific Copilot Space owned by a user. The authenticated user must have read access to the Space.
+
+  Private user spaces require the authenticated user to be the owner of the space.
+  Public user spaces are accessible to any authenticated user.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a Copilot Space for a user.resources/examples
+order: 3000

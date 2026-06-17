@@ -1,0 +1,28 @@
+$kind: http-example
+name: Users are neither members nor collaborators of this organization.
+request:
+  url: "{{baseUrl}}/orgs/:org/codespaces/access"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "visibility": "selected_members",
+        "selected_usernames": [
+          "johnDoe",
+          "atomIO"
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 3000

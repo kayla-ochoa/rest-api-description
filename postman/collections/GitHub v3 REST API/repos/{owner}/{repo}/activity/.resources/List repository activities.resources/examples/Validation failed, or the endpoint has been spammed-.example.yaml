@@ -1,0 +1,89 @@
+$kind: http-example
+name: Validation failed, or the endpoint has been spammed.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/activity?direction=desc&per_page=30&before=string&after=string&ref=string&actor=string&time_period=quarter&activity_type=branch_deletion"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: direction
+      value: desc
+      description: The direction to sort the results by.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: before
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: after
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: ref
+      value: string
+      description: |-
+        The Git reference for the activities you want to list.
+
+        The `ref` for a branch can be formatted either as `refs/heads/BRANCH_NAME` or `BRANCH_NAME`, where `BRANCH_NAME` is the name of your branch.
+    - key: actor
+      value: string
+      description: The GitHub username to use to filter by the actor who performed the activity.
+    - key: time_period
+      value: quarter
+      description: |-
+        The time period to filter by.
+
+        For example, `day` will filter for activity that occurred in the past 24 hours, and `week` will filter for activity that occurred in the past 7 days (168 hours).
+    - key: activity_type
+      value: branch_deletion
+      description: |-
+        The activity type to filter by.
+
+        For example, you can choose to filter by "force_push", to see all force pushes to the repository.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Validation Error Simple",
+        "title": "Validation Error Simple",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "message",
+          "documentation_url"
+        ]
+      }
+order: 2000

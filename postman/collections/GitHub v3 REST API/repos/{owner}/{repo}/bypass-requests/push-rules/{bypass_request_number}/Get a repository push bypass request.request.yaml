@@ -1,0 +1,54 @@
+$kind: http-request
+description: Get information about a request to bypass push protection rules for a repository.
+url: "{{baseUrl}}/repos/:owner/:repo/bypass-requests/push-rules/:bypass_request_number"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: bypass_request_number
+    value: "1"
+    description: The number that identifies the bypass request within the context of the given repository.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a repository push bypass request.resources/examples
+order: 1000

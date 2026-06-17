@@ -1,0 +1,143 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/credential-authorizations?per_page=30&page=5597&login=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "5597"
+      description: Page token
+    - key: login
+      value: string
+      description: Limits the list of credentials authorizations for an organization to a specific login
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "login": "octocat",
+          "credential_id": 161195,
+          "credential_type": "personal access token",
+          "token_last_eight": "71c3fc11",
+          "credential_authorized_at": "2011-01-26T19:06:43Z",
+          "credential_accessed_at": "2011-01-26T19:06:43Z",
+          "authorized_credential_expires_at": "2011-02-25T19:06:43Z",
+          "scopes": [
+            "user",
+            "repo"
+          ]
+        },
+        {
+          "login": "hubot",
+          "credential_id": 161196,
+          "credential_type": "personal access token",
+          "token_last_eight": "Ae178B4a",
+          "credential_authorized_at": "2019-03-29T19:06:43Z",
+          "credential_accessed_at": "2011-01-26T19:06:43Z",
+          "authorized_credential_expires_at": "2019-04-28T19:06:43Z",
+          "scopes": [
+            "repo"
+          ]
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Credential Authorization",
+          "title": "Credential Authorization",
+          "type": "object",
+          "properties": {
+            "login": {
+              "type": "string",
+              "example": "monalisa",
+              "description": "User login that owns the underlying credential."
+            },
+            "credential_id": {
+              "type": "integer",
+              "example": 1,
+              "description": "Unique identifier for the authorization of the credential. Use this to revoke authorization of the underlying token or key."
+            },
+            "credential_type": {
+              "type": "string",
+              "example": "SSH Key",
+              "description": "Human-readable description of the credential type."
+            },
+            "token_last_eight": {
+              "type": "string",
+              "example": "12345678",
+              "description": "Last eight characters of the credential. Only included in responses with credential_type of personal access token."
+            },
+            "credential_authorized_at": {
+              "type": "string",
+              "example": "2011-01-26T19:06:43Z",
+              "description": "Date when the credential was authorized for use.",
+              "format": "date-time"
+            },
+            "scopes": {
+              "type": "array",
+              "example": [
+                "user",
+                "repo"
+              ],
+              "description": "List of oauth scopes the token has been granted.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "fingerprint": {
+              "type": "string",
+              "example": "jklmnop12345678",
+              "description": "Unique string to distinguish the credential. Only included in responses with credential_type of SSH Key."
+            },
+            "credential_accessed_at": {
+              "type": "string",
+              "example": "2011-01-26T19:06:43Z",
+              "description": "Date when the credential was last accessed. May be null if it was never accessed",
+              "format": "date-time"
+            },
+            "authorized_credential_id": {
+              "type": "integer",
+              "example": 12345678,
+              "description": "The ID of the underlying token that was authorized by the user. This will remain unchanged across authorizations of the token."
+            },
+            "authorized_credential_title": {
+              "type": "string",
+              "example": "my ssh key",
+              "description": "The title given to the ssh key. This will only be present when the credential is an ssh key."
+            },
+            "authorized_credential_note": {
+              "type": "string",
+              "example": "my token",
+              "description": "The note given to the token. This will only be present when the credential is a token."
+            },
+            "authorized_credential_expires_at": {
+              "type": "string",
+              "description": "The expiry for the token. This will only be present when the credential is a token.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "login",
+            "credential_id",
+            "credential_type",
+            "credential_authorized_at",
+            "credential_accessed_at",
+            "authorized_credential_id"
+          ]
+        }
+      }
+order: 1000

@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  You must be an organization owner or have the "Manage organization webhooks" permission to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
+  that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+url: "{{baseUrl}}/orgs/:org/hooks/:hook_id/pings"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: hook_id
+    value: "5597"
+    description: The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Ping an organization webhook.resources/examples
+order: 1000

@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/interaction-limits"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "limit": "collaborators_only",
+        "expiry": "one_month"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "limit": "collaborators_only",
+        "origin": "user",
+        "expires_at": "2018-08-17T04:18:39Z"
+      }
+    $type: |-
+      {
+        "description": "Interaction limit settings.",
+        "title": "Interaction Limits",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "enum": [
+              "existing_users",
+              "contributors_only",
+              "collaborators_only"
+            ],
+            "example": "collaborators_only",
+            "description": "The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in effect."
+          },
+          "origin": {
+            "type": "string",
+            "example": "repository"
+          },
+          "expires_at": {
+            "type": "string",
+            "example": "2018-08-17T04:18:39Z",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "limit",
+          "origin",
+          "expires_at"
+        ]
+      }
+order: 1000

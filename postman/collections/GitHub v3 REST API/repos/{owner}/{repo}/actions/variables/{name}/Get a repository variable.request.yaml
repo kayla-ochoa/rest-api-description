@@ -1,0 +1,59 @@
+$kind: http-request
+description: |-
+  Gets a specific variable in a repository.
+
+  The authenticated user must have collaborator access to the repository to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/variables/:name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: name
+    value: string
+    description: The name of the variable.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a repository variable.resources/examples
+order: 1000

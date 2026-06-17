@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/environments/:environment_name/deployment-branch-policies/:branch_policy_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: environment_name
+      value: string
+      description: The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with `%2F`.
+    - key: branch_policy_id
+      value: "5597"
+      description: The unique identifier of the branch policy.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 364662,
+        "node_id": "MDE2OkdhdGVCcmFuY2hQb2xpY3kzNjQ2NjI=",
+        "name": "release/*"
+      }
+    $type: |-
+      {
+        "description": "Details of a deployment branch or tag policy.",
+        "title": "Deployment branch policy",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 361471,
+            "description": "The unique identifier of the branch or tag policy."
+          },
+          "node_id": {
+            "type": "string",
+            "example": "MDE2OkdhdGVCcmFuY2hQb2xpY3kzNjE0NzE="
+          },
+          "name": {
+            "type": "string",
+            "example": "release/*",
+            "description": "The name pattern that branches or tags must match in order to deploy to the environment."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "branch",
+              "tag"
+            ],
+            "example": "branch",
+            "description": "Whether this rule targets a branch or tag."
+          }
+        }
+      }
+order: 1000

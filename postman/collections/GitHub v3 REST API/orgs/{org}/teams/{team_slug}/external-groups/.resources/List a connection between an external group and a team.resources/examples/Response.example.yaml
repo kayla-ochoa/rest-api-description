@@ -1,0 +1,85 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/teams/:team_slug/external-groups"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "groups": [
+          {
+            "group_id": "123",
+            "group_name": "Octocat admins",
+            "updated_at": "2021-01-24T11:31:04-06:00"
+          },
+          {
+            "group_id": "456",
+            "group_name": "Octocat docs members",
+            "updated_at": "2021-03-24T11:31:04-06:00"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "A list of external groups available to be connected to a team",
+        "title": "ExternalGroups",
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "example": [
+              {
+                "group_id": 1,
+                "group_name": "group-azuread-test",
+                "updated_at": "2021-01-03 22:27:15:000 -700"
+              },
+              {
+                "group_id": 2,
+                "group_name": "group-azuread-test2",
+                "updated_at": "2021-06-03 22:27:15:000 -700"
+              }
+            ],
+            "description": "An array of external groups available to be mapped to a team",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group_id": {
+                  "type": "integer",
+                  "example": 1,
+                  "description": "The internal ID of the group"
+                },
+                "group_name": {
+                  "type": "string",
+                  "example": "group-azuread-test",
+                  "description": "The display name of the group"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "example": "2019-06-03 22:27:15:000 -700",
+                  "description": "The time of the last update for this group"
+                }
+              },
+              "required": [
+                "group_id",
+                "group_name",
+                "updated_at"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

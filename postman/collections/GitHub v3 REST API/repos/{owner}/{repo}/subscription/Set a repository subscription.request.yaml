@@ -1,0 +1,61 @@
+$kind: http-request
+description: If you would like to watch a repository, set `subscribed` to `true`. If you would like to ignore notifications made within a repository, set `ignored` to `true`. If you would like to stop watching a repository, [delete the repository's subscription](https://docs.github.com/enterprise-cloud@latest/rest/activity/watching#delete-a-repository-subscription) completely.
+url: "{{baseUrl}}/repos/:owner/:repo/subscription"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "subscribed": true,
+      "ignored": false
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "subscribed": {
+          "type": "boolean",
+          "description": "Determines if notifications should be received from this repository."
+        },
+        "ignored": {
+          "type": "boolean",
+          "description": "Determines if all notifications should be blocked from this repository."
+        }
+      }
+    }
+examples: ./.resources/Set a repository subscription.resources/examples
+order: 2000

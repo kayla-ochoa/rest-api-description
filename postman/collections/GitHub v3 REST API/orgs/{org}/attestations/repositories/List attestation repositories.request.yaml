@@ -1,0 +1,55 @@
+$kind: http-request
+description: |-
+  List repositories owned by the provided organization that have created at least one attested artifact
+  Results will be sorted in ascending order by repository ID
+url: "{{baseUrl}}/orgs/:org/attestations/repositories?per_page=30&before=string&after=string&predicate_type=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: before
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: after
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: predicate_type
+    value: string
+    description: |-
+      Optional filter for fetching attestations with a given predicate type.
+      This option accepts `provenance`, `sbom`, `release`, or freeform text
+      for custom predicate types.
+    $type: string
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List attestation repositories.resources/examples
+order: 1000

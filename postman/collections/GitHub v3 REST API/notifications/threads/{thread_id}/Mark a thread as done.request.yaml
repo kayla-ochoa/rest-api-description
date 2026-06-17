@@ -1,0 +1,22 @@
+$kind: http-request
+description: 'Marks a thread as "done." Marking a thread as "done" is equivalent to marking a notification in your notification inbox on GitHub Enterprise Cloud as done: https://github.com/notifications.'
+url: "{{baseUrl}}/notifications/threads/:thread_id"
+method: DELETE
+pathVariables:
+  - key: thread_id
+    value: "5597"
+    description: The unique identifier of the notification thread. This corresponds to the value returned in the `id` field when you retrieve notifications (for example with the [`GET /notifications` operation](https://docs.github.com/enterprise-cloud@latest/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Mark a thread as done.resources/examples
+order: 4000

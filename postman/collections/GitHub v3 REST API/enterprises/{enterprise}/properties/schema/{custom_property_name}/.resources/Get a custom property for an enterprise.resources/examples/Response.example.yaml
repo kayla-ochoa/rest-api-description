@@ -1,0 +1,108 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/properties/schema/:custom_property_name"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: custom_property_name
+      value: string
+      description: The custom property name
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "property_name": "environment",
+        "url": "https://api.github.com/orgs/github/properties/schema/environment",
+        "source_type": "organization",
+        "value_type": "single_select",
+        "required": true,
+        "default_value": "production",
+        "description": "Prod or dev environment",
+        "allowed_values": [
+          "production",
+          "development"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Custom property defined on an organization",
+        "title": "Organization Custom Property",
+        "type": "object",
+        "properties": {
+          "property_name": {
+            "type": "string",
+            "description": "The name of the property"
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL that can be used to fetch, update, or delete info about this property via the API.",
+            "format": "uri"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "organization",
+              "enterprise"
+            ],
+            "example": "organization",
+            "description": "The source type of the property"
+          },
+          "value_type": {
+            "type": "string",
+            "enum": [
+              "string",
+              "single_select",
+              "multi_select",
+              "true_false",
+              "url"
+            ],
+            "example": "single_select",
+            "description": "The type of the value for the property"
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether the property is required."
+          },
+          "default_value": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "Short description of the property"
+          },
+          "allowed_values": {
+            "type": "array",
+            "description": "An ordered list of the allowed values of the property.\nThe property can have up to 200 allowed values.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "values_editable_by": {
+            "type": "string",
+            "enum": [
+              "org_actors",
+              "org_and_repo_actors"
+            ],
+            "example": "org_actors",
+            "description": "Who can edit the values of the property"
+          },
+          "require_explicit_values": {
+            "type": "boolean",
+            "description": "Whether setting properties values is mandatory"
+          }
+        },
+        "required": [
+          "property_name",
+          "value_type"
+        ]
+      }
+order: 1000

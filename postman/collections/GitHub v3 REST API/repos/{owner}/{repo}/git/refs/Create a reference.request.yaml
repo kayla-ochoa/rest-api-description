@@ -1,0 +1,65 @@
+$kind: http-request
+description: Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
+url: "{{baseUrl}}/repos/:owner/:repo/git/refs"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "ref": "refs/heads/featureA",
+      "sha": "aa218f56b14c9653891f9e74264a383fa43fefbd"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "The name of the fully qualified reference (ie: `refs/heads/master`). If it doesn't start with 'refs' and have at least two slashes, it will be rejected."
+        },
+        "sha": {
+          "type": "string",
+          "description": "The SHA1 value for this reference."
+        }
+      },
+      "required": [
+        "ref",
+        "sha"
+      ]
+    }
+examples: ./.resources/Create a reference.resources/examples
+order: 2000

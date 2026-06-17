@@ -1,0 +1,77 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/rulesets/rule-suites?ref=string&repository_name=string&time_period=day&actor_name=string&rule_suite_result=all&evaluate_status=all&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: ref
+      value: string
+      description: The name of the ref. Cannot contain wildcard characters. Optionally prefix with `refs/heads/` to limit to branches or `refs/tags/` to limit to tags. Omit the prefix to search across all refs. When specified, only rule evaluations triggered for this ref will be returned.
+    - key: repository_name
+      value: string
+      description: The name of the repository to filter on.
+    - key: time_period
+      value: day
+      description: |-
+        The time period to filter by.
+
+        For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for rule suites that occurred in the past 7 days (168 hours).
+    - key: actor_name
+      value: string
+      description: The handle for the GitHub user account to filter on. When specified, only rule evaluations triggered by this actor will be returned.
+    - key: rule_suite_result
+      value: all
+      description: The rule suite results to filter on. When specified, only suites with this result will be returned.
+    - key: evaluate_status
+      value: all
+      description: |-
+        The evaluate status to filter on. When specified, only rule suites resulting from rulesets with the specified evaluate status will be returned.
+          - `all` - all rule suites will be returned.
+          - `active` - only rule suites resulting from rulesets in active (non-evaluate) mode will be returned.
+          - `evaluate` - only rule suites resulting from rulesets in evaluate mode will be returned.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

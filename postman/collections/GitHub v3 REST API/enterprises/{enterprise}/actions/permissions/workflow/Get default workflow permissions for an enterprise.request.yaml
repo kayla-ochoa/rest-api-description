@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an enterprise,
+  as well as whether GitHub Actions can submit approving pull request reviews. For more information, see
+  "[Enforcing a policy for workflow permissions in your enterprise](https://docs.github.com/enterprise-cloud@latest/admin/policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise#enforcing-a-policy-for-workflow-permissions-in-your-enterprise)."
+
+  OAuth tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/workflow"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get default workflow permissions for an enterprise.resources/examples
+order: 1000

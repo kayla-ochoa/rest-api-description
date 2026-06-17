@@ -1,0 +1,57 @@
+$kind: http-request
+description: OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+url: "{{baseUrl}}/user/emails"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "emails": [
+        "octocat@github.com",
+        "mona@github.com"
+      ]
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {
+          "description": "Deletes one or more email addresses from your GitHub account. Must contain at least one email address. **Note:** Alternatively, you can pass a single email address or an `array` of emails addresses directly, but we recommend that you pass an object using the `emails` key.",
+          "type": "object",
+          "example": {
+            "emails": [
+              "octocat@github.com",
+              "mona@github.com"
+            ]
+          },
+          "properties": {
+            "emails": {
+              "type": "array",
+              "description": "Email addresses associated with the GitHub user account.",
+              "items": {
+                "type": "string",
+                "example": "username@example.com"
+              }
+            }
+          },
+          "required": [
+            "emails"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "example": "username@example.com"
+          },
+          "minItems": 1
+        },
+        {
+          "type": "string"
+        }
+      ]
+    }
+examples: ./.resources/Delete an email address for the authenticated user.resources/examples
+order: 3000

@@ -1,0 +1,83 @@
+$kind: http-request
+description: |-
+  Remove repository access from a GitHub App installed on an organization. You can remove up to 50 repositories at a time. You cannot remove repositories from an app installed on `all` repositories, nor can you remove the last repository for an app. If you attempt to do so, the API will return a 422 Unprocessable Entity error.
+
+  This API can only be called by a GitHub App installed on the enterprise that owns the organization.
+url: "{{baseUrl}}/enterprises/:enterprise/apps/organizations/:org/installations/:installation_id/repositories/remove"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: installation_id
+    value: "1"
+    description: The unique identifier of the installation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "repositories": [
+        "hello-world",
+        "hello-world-2"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "description": "The repository names to remove from the installation.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "repositories"
+      ]
+    }
+examples: ./.resources/Remove repository access from an organization installation.resources/examples
+order: 1000

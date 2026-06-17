@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/codespaces/machines?location=WestUs2&client_ip=string&ref=main"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: location
+      value: WestUs2
+      description: The location to check for available machines. Assigned by IP if not provided.
+    - key: client_ip
+      value: string
+      description: IP for location auto-detection when proxying a request
+    - key: ref
+      value: main
+      description: The branch or commit to check for prebuild availability and devcontainer restrictions.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

@@ -1,0 +1,121 @@
+$kind: http-request
+name: Create or update an organization custom property definition on an enterprise
+description: |-
+  Creates a new or updates an existing organization custom property definition that is defined on an enterprise.
+
+  Access requirements:
+  - Enterprise admins
+  - OAuth tokens and personal access tokens (classic) with the `admin:enterprise` scope
+  - Actors with the enterprise-level "manage enterprise custom properties for organizations" fine-grained permission
+url: "{{baseUrl}}/enterprises/:enterprise/org-properties/schema/:custom_property_name"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The custom property name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "value_type": "single_select",
+      "required": true,
+      "default_value": "production",
+      "description": "Prod or dev environment",
+      "allowed_values": [
+        "production",
+        "development"
+      ]
+    }
+  $type: |-
+    {
+      "description": "Payload for creating or updating an organization custom property definition on an enterprise.",
+      "title": "Organization Custom Property Payload",
+      "type": "object",
+      "properties": {
+        "value_type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "single_select",
+            "multi_select",
+            "true_false",
+            "url"
+          ],
+          "example": "single_select",
+          "description": "The type of the value for the property."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Whether the property is required."
+        },
+        "default_value": {
+          "description": "Default value of the property.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description of the property."
+        },
+        "allowed_values": {
+          "type": "array",
+          "description": "An ordered list of the allowed values of the property.\nThe property can have up to 200 allowed values.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "values_editable_by": {
+          "type": "string",
+          "enum": [
+            "enterprise_actors",
+            "enterprise_and_org_actors"
+          ],
+          "example": "enterprise_actors",
+          "description": "Who can edit the values of the property."
+        }
+      },
+      "required": [
+        "value_type"
+      ]
+    }
+examples: ./.resources/Create or update an organization custom property definition on a.resources/examples
+order: 2000

@@ -1,0 +1,51 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Users/:scim_user_id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: scim_user_id
+      value: string
+      description: The unique identifier of the SCIM user.
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "schemas": [
+          "urn:ietf:params:scim:schemas:core:2.0:User"
+        ],
+        "externalId": "E012345",
+        "active": true,
+        "userName": "E012345",
+        "name": {
+          "formatted": "Ms. Mona Lisa Octocat",
+          "familyName": "Octocat",
+          "givenName": "Mona",
+          "middleName": "Lisa"
+        },
+        "displayName": "Mona Lisa",
+        "emails": [
+          {
+            "value": "mlisa@example.com",
+            "type": "work",
+            "primary": true
+          }
+        ],
+        "roles": [
+          {
+            "value": "user",
+            "primary": false
+          }
+        ]
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 6000

@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Closing down notice:** The ability to fetch code security and analysis settings for an enterprise is closing down. Please use [code security configurations](https://docs.github.com/enterprise-cloud@latest/rest/code-security/configurations) instead. For more information, see the [changelog](https://github.blog/changelog/2024-09-27-upcoming-replacement-of-enterprise-code-security-enablement-ui-and-apis).
+
+  Gets code security and analysis settings for the specified enterprise.
+
+  The authenticated user must be an administrator of the enterprise in order to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/code_security_and_analysis"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get code security and analysis features for an enterprise.resources/examples
+order: 1000

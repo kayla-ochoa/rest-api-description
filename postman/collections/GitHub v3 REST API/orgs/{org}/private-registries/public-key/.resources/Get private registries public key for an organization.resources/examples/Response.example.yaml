@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/private-registries/public-key"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "key_id": "012345678912345678",
+        "key": "2Sg8iYjAxxmI2LvUXpJjkYrMxURPc8r+dB7TJyvv1234"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "key_id": {
+            "type": "string",
+            "example": "012345678912345678",
+            "description": "The identifier for the key."
+          },
+          "key": {
+            "type": "string",
+            "example": "2Sg8iYjAxxmI2LvUXpJjkYrMxURPc8r+dB7TJyvv1234",
+            "description": "The Base64 encoded public key."
+          }
+        },
+        "required": [
+          "key_id",
+          "key"
+        ]
+      }
+order: 1000

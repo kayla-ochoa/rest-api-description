@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Deletes the desired code security configuration from an organization.
+  Repositories attached to the configuration will retain their settings but will no longer be associated with
+  the configuration.
+
+  The authenticated user must be an administrator or security manager for the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/code-security/configurations/:configuration_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: configuration_id
+    value: "5597"
+    description: The unique identifier of the code security configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a code security configuration.resources/examples
+order: 6000

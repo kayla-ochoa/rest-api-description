@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/gists/:gist_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: gist_id
+      value: string
+      description: The unique identifier of the gist.
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "block": {
+          "reason": "string",
+          "created_at": "string",
+          "html_url": "string"
+        },
+        "message": "string",
+        "documentation_url": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "block": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "html_url": {
+                "type": "string"
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

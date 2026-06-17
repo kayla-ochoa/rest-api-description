@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Gets all custom properties defined for an enterprise.
+  Enterprise members can read these properties.
+url: "{{baseUrl}}/enterprises/:enterprise/properties/schema"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get custom properties for an enterprise.resources/examples
+order: 3000

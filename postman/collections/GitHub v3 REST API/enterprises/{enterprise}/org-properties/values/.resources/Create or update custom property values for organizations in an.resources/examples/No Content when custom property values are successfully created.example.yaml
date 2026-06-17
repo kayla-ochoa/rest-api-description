@@ -1,0 +1,41 @@
+$kind: http-example
+name: No Content when custom property values are successfully created or updated
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/org-properties/values"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "organization_logins": [
+          "acme",
+          "github"
+        ],
+        "properties": [
+          {
+            "property_name": "environment",
+            "value": "production"
+          },
+          {
+            "property_name": "service",
+            "value": "web"
+          },
+          {
+            "property_name": "team",
+            "value": "octocat"
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

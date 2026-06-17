@@ -1,0 +1,71 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/hosted-runners/images/custom/:image_definition_id/versions/:version"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: image_definition_id
+      value: "5597"
+      description: Image definition ID of custom image
+    - key: version
+      value: 1963221.31614.502
+      description: Version of a custom image
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "version": "1.0.0",
+        "size_gb": 75,
+        "state": "Ready",
+        "created_on": "2024-11-08T20:39:01Z"
+      }
+    $type: |-
+      {
+        "description": "Provides details of a hosted runner custom image version",
+        "title": "GitHub-hosted runner custom image version details.",
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.0.0",
+            "description": "The version of image."
+          },
+          "state": {
+            "type": "string",
+            "example": "Ready",
+            "description": "The state of image version."
+          },
+          "size_gb": {
+            "type": "integer",
+            "example": 30,
+            "description": "Image version size in GB."
+          },
+          "created_on": {
+            "type": "string",
+            "example": "2024-11-09T23:39:01Z",
+            "description": "The creation date time of the image version."
+          },
+          "state_details": {
+            "type": "string",
+            "example": "None",
+            "description": "The image version status details."
+          }
+        },
+        "required": [
+          "version",
+          "state",
+          "size_gb",
+          "created_on",
+          "state_details"
+        ]
+      }
+order: 1000

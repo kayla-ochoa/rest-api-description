@@ -1,0 +1,570 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/teams/:team_slug"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "new team name",
+        "description": "new team description",
+        "privacy": "closed",
+        "notification_setting": "notifications_enabled"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "node_id": "MDQ6VGVhbTE=",
+        "url": "https://api.github.com/teams/1",
+        "html_url": "https://github.com/orgs/github/teams/justice-league",
+        "name": "Justice League",
+        "slug": "justice-league",
+        "description": "A great team.",
+        "privacy": "closed",
+        "notification_setting": "notifications_enabled",
+        "permission": "admin",
+        "members_url": "https://api.github.com/teams/1/members{/member}",
+        "repositories_url": "https://api.github.com/teams/1/repos",
+        "parent": null,
+        "members_count": 3,
+        "repos_count": 10,
+        "created_at": "2017-07-14T16:53:42Z",
+        "updated_at": "2017-08-17T12:37:15Z",
+        "organization": {
+          "login": "github",
+          "id": 1,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjE=",
+          "url": "https://api.github.com/orgs/github",
+          "repos_url": "https://api.github.com/orgs/github/repos",
+          "events_url": "https://api.github.com/orgs/github/events",
+          "hooks_url": "https://api.github.com/orgs/github/hooks",
+          "issues_url": "https://api.github.com/orgs/github/issues",
+          "members_url": "https://api.github.com/orgs/github/members{/member}",
+          "public_members_url": "https://api.github.com/orgs/github/public_members{/member}",
+          "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+          "description": "A great organization",
+          "name": "github",
+          "company": "GitHub",
+          "blog": "https://github.com/blog",
+          "location": "San Francisco",
+          "email": "octocat@github.com",
+          "is_verified": true,
+          "has_organization_projects": true,
+          "has_repository_projects": true,
+          "public_repos": 2,
+          "public_gists": 1,
+          "followers": 20,
+          "following": 0,
+          "html_url": "https://github.com/octocat",
+          "created_at": "2008-01-14T04:33:35Z",
+          "updated_at": "2017-08-17T12:37:15Z",
+          "type": "Organization"
+        }
+      }
+    $type: |-
+      {
+        "description": "Groups of organization members that gives permissions on specified repositories.",
+        "title": "Full Team",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 42,
+            "description": "Unique identifier of the team"
+          },
+          "node_id": {
+            "type": "string",
+            "example": "MDQ6VGVhbTE="
+          },
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/organizations/1/team/1",
+            "description": "URL for the team",
+            "format": "uri"
+          },
+          "html_url": {
+            "type": "string",
+            "example": "https://github.com/orgs/rails/teams/core",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string",
+            "example": "Developers",
+            "description": "Name of the team"
+          },
+          "slug": {
+            "type": "string",
+            "example": "justice-league"
+          },
+          "description": {
+            "type": "string",
+            "example": "A great team."
+          },
+          "privacy": {
+            "type": "string",
+            "enum": [
+              "closed",
+              "secret"
+            ],
+            "example": "closed",
+            "description": "The level of privacy this team should have"
+          },
+          "notification_setting": {
+            "type": "string",
+            "enum": [
+              "notifications_enabled",
+              "notifications_disabled"
+            ],
+            "example": "notifications_enabled",
+            "description": "The notification setting the team has set"
+          },
+          "permission": {
+            "type": "string",
+            "example": "push",
+            "description": "Permission that the team will have for its repositories"
+          },
+          "members_url": {
+            "type": "string",
+            "example": "https://api.github.com/organizations/1/team/1/members{/member}"
+          },
+          "repositories_url": {
+            "type": "string",
+            "example": "https://api.github.com/organizations/1/team/1/repos",
+            "format": "uri"
+          },
+          "parent": {
+            "type": "object",
+            "title": "Team Simple",
+            "description": "Groups of organization members that gives permissions on specified repositories.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "description": "Unique identifier of the team"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VGVhbTE="
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/organizations/1/team/1",
+                "description": "URL for the team",
+                "format": "uri"
+              },
+              "members_url": {
+                "type": "string",
+                "example": "https://api.github.com/organizations/1/team/1/members{/member}"
+              },
+              "name": {
+                "type": "string",
+                "example": "Justice League",
+                "description": "Name of the team"
+              },
+              "description": {
+                "type": "string",
+                "example": "A great team.",
+                "description": "Description of the team"
+              },
+              "permission": {
+                "type": "string",
+                "example": "admin",
+                "description": "Permission that the team will have for its repositories"
+              },
+              "privacy": {
+                "type": "string",
+                "example": "closed",
+                "description": "The level of privacy this team should have"
+              },
+              "notification_setting": {
+                "type": "string",
+                "example": "notifications_enabled",
+                "description": "The notification setting the team has set"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/orgs/rails/teams/core",
+                "format": "uri"
+              },
+              "repositories_url": {
+                "type": "string",
+                "example": "https://api.github.com/organizations/1/team/1/repos",
+                "format": "uri"
+              },
+              "slug": {
+                "type": "string",
+                "example": "justice-league"
+              },
+              "ldap_dn": {
+                "type": "string",
+                "example": "uid=example,ou=users,dc=github,dc=com",
+                "description": "Distinguished Name (DN) that team maps to within LDAP environment"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "enterprise",
+                  "organization"
+                ],
+                "description": "The ownership type of the team"
+              },
+              "organization_id": {
+                "type": "integer",
+                "example": 37,
+                "description": "Unique identifier of the organization to which this team belongs"
+              },
+              "enterprise_id": {
+                "type": "integer",
+                "example": 42,
+                "description": "Unique identifier of the enterprise to which this team belongs"
+              }
+            },
+            "required": [
+              "id",
+              "node_id",
+              "url",
+              "members_url",
+              "name",
+              "description",
+              "permission",
+              "html_url",
+              "repositories_url",
+              "slug",
+              "type"
+            ]
+          },
+          "members_count": {
+            "type": "integer",
+            "example": 3
+          },
+          "repos_count": {
+            "type": "integer",
+            "example": 10
+          },
+          "created_at": {
+            "type": "string",
+            "example": "2017-07-14T16:53:42Z",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "example": "2017-08-17T12:37:15Z",
+            "format": "date-time"
+          },
+          "organization": {
+            "type": "object",
+            "title": "Team Organization",
+            "description": "Team Organization",
+            "properties": {
+              "login": {
+                "type": "string",
+                "example": "github"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDEyOk9yZ2FuaXphdGlvbjE="
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/orgs/github",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/orgs/github/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/orgs/github/events",
+                "format": "uri"
+              },
+              "hooks_url": {
+                "type": "string",
+                "example": "https://api.github.com/orgs/github/hooks"
+              },
+              "issues_url": {
+                "type": "string",
+                "example": "https://api.github.com/orgs/github/issues"
+              },
+              "members_url": {
+                "type": "string",
+                "example": "https://api.github.com/orgs/github/members{/member}"
+              },
+              "public_members_url": {
+                "type": "string",
+                "example": "https://api.github.com/orgs/github/public_members{/member}"
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif"
+              },
+              "description": {
+                "type": "string",
+                "example": "A great organization"
+              },
+              "name": {
+                "type": "string",
+                "example": "github"
+              },
+              "company": {
+                "type": "string",
+                "example": "GitHub"
+              },
+              "blog": {
+                "type": "string",
+                "example": "https://github.com/blog",
+                "format": "uri"
+              },
+              "location": {
+                "type": "string",
+                "example": "San Francisco"
+              },
+              "email": {
+                "type": "string",
+                "example": "octocat@github.com",
+                "format": "email"
+              },
+              "twitter_username": {
+                "type": "string",
+                "example": "github"
+              },
+              "is_verified": {
+                "type": "boolean",
+                "example": true
+              },
+              "has_organization_projects": {
+                "type": "boolean",
+                "example": true
+              },
+              "has_repository_projects": {
+                "type": "boolean",
+                "example": true
+              },
+              "public_repos": {
+                "type": "integer",
+                "example": 2
+              },
+              "public_gists": {
+                "type": "integer",
+                "example": 1
+              },
+              "followers": {
+                "type": "integer",
+                "example": 20
+              },
+              "following": {
+                "type": "integer",
+                "example": 0
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "created_at": {
+                "type": "string",
+                "example": "2008-01-14T04:33:35Z",
+                "format": "date-time"
+              },
+              "type": {
+                "type": "string",
+                "example": "Organization"
+              },
+              "total_private_repos": {
+                "type": "integer",
+                "example": 100
+              },
+              "owned_private_repos": {
+                "type": "integer",
+                "example": 100
+              },
+              "private_gists": {
+                "type": "integer",
+                "example": 81
+              },
+              "disk_usage": {
+                "type": "integer",
+                "example": 10000
+              },
+              "collaborators": {
+                "type": "integer",
+                "example": 8
+              },
+              "billing_email": {
+                "type": "string",
+                "example": "org@example.com",
+                "format": "email"
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "space": {
+                    "type": "integer"
+                  },
+                  "private_repos": {
+                    "type": "integer"
+                  },
+                  "filled_seats": {
+                    "type": "integer"
+                  },
+                  "seats": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "name",
+                  "space",
+                  "private_repos"
+                ]
+              },
+              "default_repository_permission": {
+                "type": "string"
+              },
+              "members_can_create_repositories": {
+                "type": "boolean",
+                "example": true
+              },
+              "two_factor_requirement_enabled": {
+                "type": "boolean",
+                "example": true
+              },
+              "members_allowed_repository_creation_type": {
+                "type": "string",
+                "example": "all"
+              },
+              "members_can_create_public_repositories": {
+                "type": "boolean",
+                "example": true
+              },
+              "members_can_create_private_repositories": {
+                "type": "boolean",
+                "example": true
+              },
+              "members_can_create_internal_repositories": {
+                "type": "boolean",
+                "example": true
+              },
+              "members_can_create_pages": {
+                "type": "boolean",
+                "example": true
+              },
+              "members_can_create_public_pages": {
+                "type": "boolean",
+                "example": true
+              },
+              "members_can_create_private_pages": {
+                "type": "boolean",
+                "example": true
+              },
+              "members_can_fork_private_repositories": {
+                "type": "boolean",
+                "example": false
+              },
+              "web_commit_signoff_required": {
+                "type": "boolean",
+                "example": false
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "archived_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "login",
+              "url",
+              "id",
+              "node_id",
+              "repos_url",
+              "events_url",
+              "hooks_url",
+              "issues_url",
+              "members_url",
+              "public_members_url",
+              "avatar_url",
+              "description",
+              "html_url",
+              "has_organization_projects",
+              "has_repository_projects",
+              "public_repos",
+              "public_gists",
+              "followers",
+              "following",
+              "type",
+              "created_at",
+              "updated_at",
+              "archived_at"
+            ]
+          },
+          "ldap_dn": {
+            "type": "string",
+            "example": "cn=Enterprise Ops,ou=teams,dc=github,dc=com",
+            "description": "The [distinguished name](https://www.ldap.com/ldap-dns-and-rdns) (DN) of the LDAP entry to map to a team."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "enterprise",
+              "organization"
+            ],
+            "description": "The ownership type of the team"
+          },
+          "organization_id": {
+            "type": "integer",
+            "example": 37,
+            "description": "Unique identifier of the organization to which this team belongs"
+          },
+          "enterprise_id": {
+            "type": "integer",
+            "example": 42,
+            "description": "Unique identifier of the enterprise to which this team belongs"
+          }
+        },
+        "required": [
+          "id",
+          "node_id",
+          "url",
+          "members_url",
+          "name",
+          "description",
+          "permission",
+          "html_url",
+          "repositories_url",
+          "slug",
+          "type",
+          "created_at",
+          "updated_at",
+          "members_count",
+          "repos_count",
+          "organization"
+        ]
+      }
+order: 1000

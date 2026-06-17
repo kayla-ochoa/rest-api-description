@@ -1,0 +1,112 @@
+$kind: http-example
+name: Validation failed, or the endpoint has been spammed.
+request:
+  url: "{{baseUrl}}/users/:username/hovercard?subject_type=organization&subject_id=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: subject_type
+      value: organization
+      description: Identifies which additional information you'd like to receive about the person's hovercard. Can be `organization`, `repository`, `issue`, `pull_request`. **Required** when using `subject_id`.
+    - key: subject_id
+      value: string
+      description: Uses the ID for the `subject_type` you specified. **Required** when using `subject_type`.
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 1529,
+            "value": 2248
+          },
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 6143,
+            "value": [
+              "string",
+              "string"
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "Validation Error",
+        "title": "Validation Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          }
+        },
+        "required": [
+          "message",
+          "documentation_url"
+        ]
+      }
+order: 3000

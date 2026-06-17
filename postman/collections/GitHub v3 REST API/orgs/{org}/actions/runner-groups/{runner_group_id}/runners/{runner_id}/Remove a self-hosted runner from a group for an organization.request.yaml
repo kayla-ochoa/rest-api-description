@@ -1,0 +1,55 @@
+$kind: http-request
+description: |-
+  Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the default group.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/runner-groups/:runner_group_id/runners/:runner_id"
+method: DELETE
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: runner_group_id
+    value: "5597"
+    description: Unique identifier of the self-hosted runner group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: runner_id
+    value: "5597"
+    description: Unique identifier of the self-hosted runner.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove a self-hosted runner from a group for an organization.resources/examples
+order: 2000

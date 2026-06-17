@@ -1,0 +1,512 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/deployments/:deployment_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: deployment_id
+      value: "5597"
+      description: deployment_id parameter
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://api.github.com/repos/octocat/example/deployments/1",
+        "id": 1,
+        "node_id": "MDEwOkRlcGxveW1lbnQx",
+        "sha": "a84d88e7554fc1fa21bcbc4efae3c782a70d2b9d",
+        "ref": "topic-branch",
+        "task": "deploy",
+        "payload": {},
+        "original_environment": "staging",
+        "environment": "production",
+        "description": "Deploy request from hubot",
+        "creator": {
+          "login": "octocat",
+          "id": 1,
+          "node_id": "MDQ6VXNlcjE=",
+          "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/octocat",
+          "html_url": "https://github.com/octocat",
+          "followers_url": "https://api.github.com/users/octocat/followers",
+          "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+          "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+          "organizations_url": "https://api.github.com/users/octocat/orgs",
+          "repos_url": "https://api.github.com/users/octocat/repos",
+          "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/octocat/received_events",
+          "type": "User",
+          "site_admin": false
+        },
+        "created_at": "2012-07-20T01:19:13Z",
+        "updated_at": "2012-07-20T01:19:13Z",
+        "statuses_url": "https://api.github.com/repos/octocat/example/deployments/1/statuses",
+        "repository_url": "https://api.github.com/repos/octocat/example",
+        "transient_environment": false,
+        "production_environment": true
+      }
+    $type: |-
+      {
+        "description": "A request for a specific ref(branch,sha,tag) to be deployed",
+        "title": "Deployment",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/repos/octocat/example/deployments/1",
+            "format": "uri"
+          },
+          "id": {
+            "type": "integer",
+            "example": 42,
+            "description": "Unique identifier of the deployment",
+            "format": "int64"
+          },
+          "node_id": {
+            "type": "string",
+            "example": "MDEwOkRlcGxveW1lbnQx"
+          },
+          "sha": {
+            "type": "string",
+            "example": "a84d88e7554fc1fa21bcbc4efae3c782a70d2b9d"
+          },
+          "ref": {
+            "type": "string",
+            "example": "topic-branch",
+            "description": "The ref to deploy. This can be a branch, tag, or sha."
+          },
+          "task": {
+            "type": "string",
+            "example": "deploy",
+            "description": "Parameter to specify a task to execute"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "original_environment": {
+            "type": "string",
+            "example": "staging"
+          },
+          "environment": {
+            "type": "string",
+            "example": "production",
+            "description": "Name for the target deployment environment."
+          },
+          "description": {
+            "type": "string",
+            "example": "Deploy request from hubot"
+          },
+          "creator": {
+            "type": "object",
+            "title": "Simple User",
+            "description": "A GitHub user.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "login": {
+                "type": "string",
+                "example": "octocat"
+              },
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "format": "int64"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6VXNlcjE="
+              },
+              "avatar_url": {
+                "type": "string",
+                "example": "https://github.com/images/error/octocat_happy.gif",
+                "format": "uri"
+              },
+              "gravatar_id": {
+                "type": "string",
+                "example": "41d064eb2195891e12d0413f63227ea7"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/octocat",
+                "format": "uri"
+              },
+              "followers_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/followers",
+                "format": "uri"
+              },
+              "following_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/following{/other_user}"
+              },
+              "gists_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+              },
+              "starred_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+              },
+              "subscriptions_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/subscriptions",
+                "format": "uri"
+              },
+              "organizations_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/orgs",
+                "format": "uri"
+              },
+              "repos_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/repos",
+                "format": "uri"
+              },
+              "events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/events{/privacy}"
+              },
+              "received_events_url": {
+                "type": "string",
+                "example": "https://api.github.com/users/octocat/received_events",
+                "format": "uri"
+              },
+              "type": {
+                "type": "string",
+                "example": "User"
+              },
+              "site_admin": {
+                "type": "boolean"
+              },
+              "starred_at": {
+                "type": "string",
+                "example": "\"2020-07-09T00:17:55Z\""
+              },
+              "user_view_type": {
+                "type": "string",
+                "example": "public"
+              }
+            },
+            "required": [
+              "avatar_url",
+              "events_url",
+              "followers_url",
+              "following_url",
+              "gists_url",
+              "gravatar_id",
+              "html_url",
+              "id",
+              "node_id",
+              "login",
+              "organizations_url",
+              "received_events_url",
+              "repos_url",
+              "site_admin",
+              "starred_url",
+              "subscriptions_url",
+              "type",
+              "url"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "example": "2012-07-20T01:19:13Z",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "example": "2012-07-20T01:19:13Z",
+            "format": "date-time"
+          },
+          "statuses_url": {
+            "type": "string",
+            "example": "https://api.github.com/repos/octocat/example/deployments/1/statuses",
+            "format": "uri"
+          },
+          "repository_url": {
+            "type": "string",
+            "example": "https://api.github.com/repos/octocat/example",
+            "format": "uri"
+          },
+          "transient_environment": {
+            "type": "boolean",
+            "example": true,
+            "description": "Specifies if the given environment is will no longer exist at some point in the future. Default: false."
+          },
+          "production_environment": {
+            "type": "boolean",
+            "example": true,
+            "description": "Specifies if the given environment is one that end-users directly interact with. Default: false."
+          },
+          "performed_via_github_app": {
+            "type": "object",
+            "title": "GitHub app",
+            "description": "GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 37,
+                "description": "Unique identifier of the GitHub app"
+              },
+              "slug": {
+                "type": "string",
+                "example": "probot-owners",
+                "description": "The slug name of the GitHub app"
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDExOkludGVncmF0aW9uMQ=="
+              },
+              "client_id": {
+                "type": "string",
+                "example": "\"Iv1.25b5d1e65ffc4022\""
+              },
+              "owner": {
+                "type": "object",
+                "title": "Simple User",
+                "description": "A GitHub user.",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "login": {
+                    "type": "string",
+                    "example": "octocat"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "example": 1,
+                    "format": "int64"
+                  },
+                  "node_id": {
+                    "type": "string",
+                    "example": "MDQ6VXNlcjE="
+                  },
+                  "avatar_url": {
+                    "type": "string",
+                    "example": "https://github.com/images/error/octocat_happy.gif",
+                    "format": "uri"
+                  },
+                  "gravatar_id": {
+                    "type": "string",
+                    "example": "41d064eb2195891e12d0413f63227ea7"
+                  },
+                  "url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat",
+                    "format": "uri"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "example": "https://github.com/octocat",
+                    "format": "uri"
+                  },
+                  "followers_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/followers",
+                    "format": "uri"
+                  },
+                  "following_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/following{/other_user}"
+                  },
+                  "gists_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                  },
+                  "starred_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                  },
+                  "subscriptions_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/subscriptions",
+                    "format": "uri"
+                  },
+                  "organizations_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/orgs",
+                    "format": "uri"
+                  },
+                  "repos_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/repos",
+                    "format": "uri"
+                  },
+                  "events_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/events{/privacy}"
+                  },
+                  "received_events_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/received_events",
+                    "format": "uri"
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "User"
+                  },
+                  "site_admin": {
+                    "type": "boolean"
+                  },
+                  "starred_at": {
+                    "type": "string",
+                    "example": "\"2020-07-09T00:17:55Z\""
+                  },
+                  "user_view_type": {
+                    "type": "string",
+                    "example": "public"
+                  }
+                },
+                "required": [
+                  "avatar_url",
+                  "events_url",
+                  "followers_url",
+                  "following_url",
+                  "gists_url",
+                  "gravatar_id",
+                  "html_url",
+                  "id",
+                  "node_id",
+                  "login",
+                  "organizations_url",
+                  "received_events_url",
+                  "repos_url",
+                  "site_admin",
+                  "starred_url",
+                  "subscriptions_url",
+                  "type",
+                  "url"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "example": "Probot Owners",
+                "description": "The name of the GitHub app"
+              },
+              "description": {
+                "type": "string",
+                "example": "The description of the app."
+              },
+              "external_url": {
+                "type": "string",
+                "example": "https://example.com",
+                "format": "uri"
+              },
+              "html_url": {
+                "type": "string",
+                "example": "https://github.com/apps/super-ci",
+                "format": "uri"
+              },
+              "created_at": {
+                "type": "string",
+                "example": "2017-07-08T16:18:44-04:00",
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "example": "2017-07-08T16:18:44-04:00",
+                "format": "date-time"
+              },
+              "permissions": {
+                "type": "object",
+                "example": {
+                  "issues": "read",
+                  "deployments": "write"
+                },
+                "description": "The set of permissions for the GitHub app",
+                "properties": {
+                  "issues": {
+                    "type": "string"
+                  },
+                  "checks": {
+                    "type": "string"
+                  },
+                  "metadata": {
+                    "type": "string"
+                  },
+                  "contents": {
+                    "type": "string"
+                  },
+                  "deployments": {
+                    "type": "string"
+                  }
+                }
+              },
+              "events": {
+                "type": "array",
+                "example": [
+                  "label",
+                  "deployment"
+                ],
+                "description": "The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta` events are not included because they are global events and not specific to an installation.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "installations_count": {
+                "type": "integer",
+                "example": 5,
+                "description": "The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself."
+              }
+            },
+            "required": [
+              "id",
+              "node_id",
+              "owner",
+              "name",
+              "description",
+              "external_url",
+              "html_url",
+              "created_at",
+              "updated_at",
+              "permissions",
+              "events"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "node_id",
+          "sha",
+          "ref",
+          "task",
+          "environment",
+          "creator",
+          "payload",
+          "description",
+          "statuses_url",
+          "repository_url",
+          "url",
+          "created_at",
+          "updated_at"
+        ]
+      }
+order: 1000

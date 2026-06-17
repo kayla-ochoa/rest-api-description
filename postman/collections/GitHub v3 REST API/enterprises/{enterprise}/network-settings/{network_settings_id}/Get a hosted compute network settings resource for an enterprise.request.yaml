@@ -1,0 +1,39 @@
+$kind: http-request
+description: Gets a hosted compute network settings resource configured for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/network-settings/:network_settings_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: network_settings_id
+    value: string
+    description: Unique identifier of the hosted compute network settings.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a hosted compute network settings resource for an enterprise.resources/examples
+order: 1000

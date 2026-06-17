@@ -1,0 +1,25 @@
+$kind: http-example
+name: Response if team has permission for the repository. This is the response when the repository media type hasn't been provded in the Accept header.
+request:
+  url: "{{baseUrl}}/orgs/:org/teams/:team_slug/repos/:owner/:repo"
+  method: GET
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 2000

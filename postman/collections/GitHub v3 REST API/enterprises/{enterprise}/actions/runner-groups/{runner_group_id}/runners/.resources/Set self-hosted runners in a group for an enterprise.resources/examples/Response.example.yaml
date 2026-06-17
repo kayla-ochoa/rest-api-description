@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/runner-groups/:runner_group_id/runners"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: runner_group_id
+      value: "5597"
+      description: Unique identifier of the self-hosted runner group.
+  body:
+    type: json
+    content: |-
+      {
+        "runners": [
+          9,
+          2
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

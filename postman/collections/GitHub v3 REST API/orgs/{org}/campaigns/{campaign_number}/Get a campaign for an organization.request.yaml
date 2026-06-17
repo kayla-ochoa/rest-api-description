@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Gets a campaign for an organization.
+
+  The authenticated user must be an owner or security manager for the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/campaigns/:campaign_number"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: campaign_number
+    value: "5597"
+    description: The campaign number.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a campaign for an organization.resources/examples
+order: 1000

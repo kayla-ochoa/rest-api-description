@@ -1,0 +1,263 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/rulesets?per_page=30&page=1&includes_parents=true&targets=branch,tag,push"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: includes_parents
+      value: "true"
+      description: Include rulesets configured at higher levels that apply to this repository
+    - key: targets
+      value: branch,tag,push
+      description: |
+        A comma-separated list of rule targets to filter by.
+        If provided, only rulesets that apply to the specified targets will be returned.
+        For example, `branch,tag,push`.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 42,
+          "name": "super cool ruleset",
+          "source_type": "Repository",
+          "source": "monalisa/my-repo",
+          "enforcement": "enabled",
+          "node_id": "RRS_lACkVXNlcgQB",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/monalisa/my-repo/rulesets/42"
+            },
+            "html": {
+              "href": "https://github.com/monalisa/my-repo/rules/42"
+            }
+          },
+          "created_at": "2023-07-15T08:43:03Z",
+          "updated_at": "2023-08-23T16:29:47Z"
+        },
+        {
+          "id": 314,
+          "name": "Another ruleset",
+          "source_type": "Repository",
+          "source": "monalisa/my-repo",
+          "enforcement": "enabled",
+          "node_id": "RRS_lACkVXNlcgQQ",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/monalisa/my-repo/rulesets/314"
+            },
+            "html": {
+              "href": "https://github.com/monalisa/my-repo/rules/314"
+            }
+          },
+          "created_at": "2023-08-15T08:43:03Z",
+          "updated_at": "2023-09-23T16:29:47Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A set of rules to apply when specified conditions are met.",
+          "title": "Repository ruleset",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "The ID of the ruleset"
+            },
+            "name": {
+              "type": "string",
+              "description": "The name of the ruleset"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "branch",
+                "tag",
+                "push",
+                "repository"
+              ],
+              "description": "The target of the ruleset"
+            },
+            "source_type": {
+              "type": "string",
+              "enum": [
+                "Repository",
+                "Organization",
+                "Enterprise"
+              ],
+              "description": "The type of the source of the ruleset"
+            },
+            "source": {
+              "type": "string",
+              "description": "The name of the source"
+            },
+            "enforcement": {
+              "type": "string",
+              "enum": [
+                "disabled",
+                "active",
+                "evaluate"
+              ],
+              "description": "The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page. `evaluate` is not available for the `repository` target."
+            },
+            "bypass_actors": {
+              "type": "array",
+              "description": "The actors that can bypass the rules in this ruleset",
+              "items": {
+                "description": "An actor that can bypass rules in a ruleset",
+                "title": "Repository Ruleset Bypass Actor",
+                "type": "object",
+                "properties": {
+                  "actor_id": {
+                    "type": "integer",
+                    "description": "The ID of the actor that can bypass a ruleset. Required for `Integration`, `RepositoryRole`, `Team`, and `User` actor types. If `actor_type` is `OrganizationAdmin`, `actor_id` is ignored. If `actor_type` is `DeployKey`, this should be null. If `actor_type` is `EnterpriseOwner`, `actor_id` is ignored. `OrganizationAdmin`, `EnterpriseOwner` and `EnterpriseRole` are not applicable for personal repositories."
+                  },
+                  "actor_type": {
+                    "type": "string",
+                    "enum": [
+                      "Integration",
+                      "OrganizationAdmin",
+                      "RepositoryRole",
+                      "Team",
+                      "DeployKey",
+                      "EnterpriseOwner",
+                      "EnterpriseRole",
+                      "User"
+                    ],
+                    "description": "The type of actor that can bypass a ruleset"
+                  },
+                  "bypass_mode": {
+                    "type": "string",
+                    "enum": [
+                      "always",
+                      "pull_request",
+                      "exempt"
+                    ],
+                    "description": "When the specified actor can bypass the ruleset. `pull_request` means that an actor can only bypass rules on pull requests. `pull_request` is not applicable for the `DeployKey` actor type. Also, `pull_request` is only applicable to branch rulesets. When `bypass_mode` is `exempt`, rules will not be run for that actor and a bypass audit entry will not be created."
+                  }
+                },
+                "required": [
+                  "actor_type"
+                ]
+              }
+            },
+            "current_user_can_bypass": {
+              "type": "string",
+              "enum": [
+                "always",
+                "pull_requests_only",
+                "never",
+                "exempt"
+              ],
+              "description": "The bypass type of the user making the API request for this ruleset. This field is only returned when\nquerying the repository-level endpoint."
+            },
+            "node_id": {
+              "type": "string"
+            },
+            "_links": {
+              "type": "object",
+              "properties": {
+                "self": {
+                  "type": "object",
+                  "properties": {
+                    "href": {
+                      "type": "string",
+                      "description": "The URL of the ruleset"
+                    }
+                  }
+                },
+                "html": {
+                  "type": "object",
+                  "properties": {
+                    "href": {
+                      "type": "string",
+                      "description": "The html URL of the ruleset"
+                    }
+                  }
+                }
+              }
+            },
+            "conditions": {
+              "type": "object",
+              "title": "Repository ruleset conditions for ref names",
+              "description": "Parameters for a repository ruleset ref name condition",
+              "properties": {
+                "ref_name": {
+                  "type": "object",
+                  "properties": {
+                    "include": {
+                      "type": "array",
+                      "description": "Array of ref names or patterns to include. One of these patterns must match for the condition to pass. Also accepts `~DEFAULT_BRANCH` to include the default branch or `~ALL` to include all branches.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "exclude": {
+                      "type": "array",
+                      "description": "Array of ref names or patterns to exclude. The condition will not pass if any of these patterns match.",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "description": "Only allow users with bypass permission to create matching refs.",
+                "title": "creation",
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "creation"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "source",
+            "enforcement"
+          ]
+        }
+      }
+order: 1000

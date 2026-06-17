@@ -1,0 +1,53 @@
+$kind: http-request
+description: |-
+  Publishes an unpublished codespace, creating a new repository and assigning it to the codespace.
+
+  The codespace's token is granted write permissions to the repository, allowing the user to push their changes.
+
+  This will fail for a codespace that is already published, meaning it has an associated repository.
+
+  OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+url: "{{baseUrl}}/user/codespaces/:codespace_name/publish"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: codespace_name
+    value: string
+    description: The name of the codespace.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "repository": "monalisa-octocat-hello-world-g4wpq6h95q",
+      "private": false
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "A name for the new repository."
+        },
+        "private": {
+          "type": "boolean",
+          "description": "Whether the new repository should be private."
+        }
+      }
+    }
+examples: ./.resources/Create a repository from an unpublished codespace.resources/examples
+order: 1000

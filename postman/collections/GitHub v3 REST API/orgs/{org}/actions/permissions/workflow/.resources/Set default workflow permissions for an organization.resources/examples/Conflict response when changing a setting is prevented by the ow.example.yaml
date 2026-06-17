@@ -1,0 +1,25 @@
+$kind: http-example
+name: Conflict response when changing a setting is prevented by the owning enterprise
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/permissions/workflow"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "default_workflow_permissions": "read",
+        "can_approve_pull_request_reviews": true
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 2000

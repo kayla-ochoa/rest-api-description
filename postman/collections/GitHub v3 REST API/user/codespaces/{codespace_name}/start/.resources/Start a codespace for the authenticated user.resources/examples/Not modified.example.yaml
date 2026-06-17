@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/codespaces/:codespace_name/start"
+  method: POST
+  pathVariables:
+    - key: codespace_name
+      value: string
+      description: The name of the codespace.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

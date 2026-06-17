@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the space.
+
+  **Warning:** This action is permanent and cannot be undone. Deleting a space will remove all associated resources and configurations.
+
+  OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a Copilot Space for a user.resources/examples
+order: 5000

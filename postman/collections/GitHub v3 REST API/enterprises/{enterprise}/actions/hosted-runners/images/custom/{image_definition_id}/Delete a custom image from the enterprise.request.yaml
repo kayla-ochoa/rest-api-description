@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  Delete a custom image from the enterprise.
+
+  OAuth tokens and personal access tokens (classic) need the `manage_runners:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/hosted-runners/images/custom/:image_definition_id"
+method: DELETE
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: image_definition_id
+    value: "5597"
+    description: Image definition ID of custom image
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a custom image from the enterprise.resources/examples
+order: 3000

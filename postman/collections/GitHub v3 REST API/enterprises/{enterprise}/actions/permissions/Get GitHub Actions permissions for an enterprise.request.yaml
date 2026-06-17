@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Gets the GitHub Actions permissions policy for organizations and allowed actions and reusable workflows in an enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get GitHub Actions permissions for an enterprise.resources/examples
+order: 8000

@@ -1,0 +1,89 @@
+$kind: http-request
+description: |-
+  Updates the `name` and `visibility` of a self-hosted runner group in an enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need the `manage_runners:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/runner-groups/:runner_group_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: runner_group_id
+    value: "5597"
+    description: Unique identifier of the self-hosted runner group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Expensive hardware runners",
+      "visibility": "selected"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the runner group."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "selected",
+            "all"
+          ],
+          "description": "Visibility of a runner group. You can select all organizations or select individual organizations."
+        },
+        "allows_public_repositories": {
+          "type": "boolean",
+          "description": "Whether the runner group can be used by `public` repositories."
+        },
+        "restricted_to_workflows": {
+          "type": "boolean",
+          "description": "If `true`, the runner group will be restricted to running only the workflows specified in the `selected_workflows` array."
+        },
+        "selected_workflows": {
+          "type": "array",
+          "description": "List of workflows the runner group should be allowed to run. This setting will be ignored unless `restricted_to_workflows` is set to `true`.",
+          "items": {
+            "type": "string",
+            "description": "Name of workflow the runner group should be allowed to run. Note that a ref, tag, or long SHA is required.",
+            "example": "octo-org/octo-repo/.github/workflows/deploy.yaml@main"
+          }
+        },
+        "network_configuration_id": {
+          "type": "string",
+          "description": "The identifier of a hosted compute network configuration."
+        }
+      }
+    }
+examples: ./.resources/Update a self-hosted runner group for an enterprise.resources/examples
+order: 4000

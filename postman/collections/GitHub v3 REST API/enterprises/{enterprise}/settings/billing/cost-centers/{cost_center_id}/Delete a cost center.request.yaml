@@ -1,0 +1,39 @@
+$kind: http-request
+description: Archieves a cost center by ID. The authenticated user must be an enterprise admin.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers/:cost_center_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: cost_center_id
+    value: string
+    description: The ID corresponding to the cost center.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a cost center.resources/examples
+order: 4000

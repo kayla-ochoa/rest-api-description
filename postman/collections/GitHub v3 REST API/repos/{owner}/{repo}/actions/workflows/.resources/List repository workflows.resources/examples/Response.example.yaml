@@ -1,0 +1,148 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/workflows?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 2,
+        "workflows": [
+          {
+            "id": 161335,
+            "node_id": "MDg6V29ya2Zsb3cxNjEzMzU=",
+            "name": "CI",
+            "path": ".github/workflows/blank.yaml",
+            "state": "active",
+            "created_at": "2020-01-08T23:48:37.000-08:00",
+            "updated_at": "2020-01-08T23:50:21.000-08:00",
+            "url": "https://api.github.com/repos/octo-org/octo-repo/actions/workflows/161335",
+            "html_url": "https://github.com/octo-org/octo-repo/blob/master/.github/workflows/161335",
+            "badge_url": "https://github.com/octo-org/octo-repo/workflows/CI/badge.svg"
+          },
+          {
+            "id": 269289,
+            "node_id": "MDE4OldvcmtmbG93IFNlY29uZGFyeTI2OTI4OQ==",
+            "name": "Linter",
+            "path": ".github/workflows/linter.yaml",
+            "state": "active",
+            "created_at": "2020-01-08T23:48:37.000-08:00",
+            "updated_at": "2020-01-08T23:50:21.000-08:00",
+            "url": "https://api.github.com/repos/octo-org/octo-repo/actions/workflows/269289",
+            "html_url": "https://github.com/octo-org/octo-repo/blob/master/.github/workflows/269289",
+            "badge_url": "https://github.com/octo-org/octo-repo/workflows/Linter/badge.svg"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "workflows": {
+            "type": "array",
+            "items": {
+              "description": "A GitHub Actions workflow",
+              "title": "Workflow",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 5
+                },
+                "node_id": {
+                  "type": "string",
+                  "example": "MDg6V29ya2Zsb3cxMg=="
+                },
+                "name": {
+                  "type": "string",
+                  "example": "CI"
+                },
+                "path": {
+                  "type": "string",
+                  "example": "ruby.yaml"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "deleted",
+                    "disabled_fork",
+                    "disabled_inactivity",
+                    "disabled_manually"
+                  ],
+                  "example": "active"
+                },
+                "created_at": {
+                  "type": "string",
+                  "example": "2019-12-06T14:20:20.000Z",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "example": "2019-12-06T14:20:20.000Z",
+                  "format": "date-time"
+                },
+                "url": {
+                  "type": "string",
+                  "example": "https://api.github.com/repos/actions/setup-ruby/workflows/5"
+                },
+                "html_url": {
+                  "type": "string",
+                  "example": "https://github.com/actions/setup-ruby/blob/master/.github/workflows/ruby.yaml"
+                },
+                "badge_url": {
+                  "type": "string",
+                  "example": "https://github.com/actions/setup-ruby/workflows/CI/badge.svg"
+                },
+                "deleted_at": {
+                  "type": "string",
+                  "example": "2019-12-06T14:20:20.000Z",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "node_id",
+                "name",
+                "path",
+                "state",
+                "url",
+                "html_url",
+                "badge_url",
+                "created_at",
+                "updated_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "workflows"
+        ]
+      }
+order: 1000

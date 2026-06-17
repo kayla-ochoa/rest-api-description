@@ -1,0 +1,6 @@
+$kind: http-request
+description: Removes any interaction restrictions from your public repositories.
+url: "{{baseUrl}}/user/interaction-limits"
+method: DELETE
+examples: ./.resources/Remove interaction restrictions from your public repositories.resources/examples
+order: 3000

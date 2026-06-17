@@ -1,0 +1,66 @@
+$kind: http-request
+description: |-
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Lists all Copilot seats currently being billed for across organizations or enterprise teams for an enterprise with a Copilot Business or Copilot Enterprise subscription.
+
+  Users with access through multiple organizations or enterprise teams will only be counted toward `total_seats` once.
+
+  For each organization or enterprise team which grants Copilot access to a user, a seat detail object will appear in the `seats` array.
+  Each seat object contains information about the assigned user's most recent Copilot activity. Users must have
+  telemetry enabled in their IDE for Copilot in the IDE activity to be reflected in `last_activity_at`. For more information about activity data,
+  see [Metrics data properties for GitHub Copilot](https://docs.github.com/enterprise-cloud@latest/copilot/reference/metrics-data).
+
+  Only enterprise owners and billing managers can view assigned Copilot seats across their child organizations or enterprise teams.
+
+  Personal access tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/copilot/billing/seats?page=1&per_page=50"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+  - key: per_page
+    value: "50"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 50
+          }
+        }
+      }
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List all Copilot seat assignments for an enterprise.resources/examples
+order: 1000

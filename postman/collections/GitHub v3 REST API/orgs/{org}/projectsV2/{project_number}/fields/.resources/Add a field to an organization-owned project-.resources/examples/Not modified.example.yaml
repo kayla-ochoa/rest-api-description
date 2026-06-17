@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/projectsV2/:project_number/fields"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: project_number
+      value: "5597"
+      description: The project's number.
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Team notes",
+        "data_type": "text"
+      }
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

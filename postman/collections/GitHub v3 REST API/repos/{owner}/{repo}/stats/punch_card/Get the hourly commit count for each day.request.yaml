@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Each array contains the day number, hour number, and number of commits:
+
+  *   `0-6`: Sunday - Saturday
+  *   `0-23`: Hour of day
+  *   Number of commits
+
+  For example, `[2, 14, 25]` indicates that there were 25 total commits, during the 2:00pm hour on Tuesdays. All times are based on the time zone of individual commits.
+url: "{{baseUrl}}/repos/:owner/:repo/stats/punch_card"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get the hourly commit count for each day.resources/examples
+order: 1000

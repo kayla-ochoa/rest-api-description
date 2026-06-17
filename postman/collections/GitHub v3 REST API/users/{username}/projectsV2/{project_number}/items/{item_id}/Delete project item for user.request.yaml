@@ -1,0 +1,54 @@
+$kind: http-request
+description: Delete a specific item from a user-owned project.
+url: "{{baseUrl}}/users/:username/projectsV2/:project_number/items/:item_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: project_number
+    value: "5597"
+    description: The project's number.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: item_id
+    value: "5597"
+    description: The unique identifier of the project item.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete project item for user.resources/examples
+order: 3000

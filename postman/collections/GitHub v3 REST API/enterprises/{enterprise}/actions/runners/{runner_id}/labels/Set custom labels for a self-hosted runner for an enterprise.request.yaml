@@ -1,0 +1,69 @@
+$kind: http-request
+description: |-
+  Remove all previous custom labels and set the new custom labels for a specific
+  self-hosted runner configured in an enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need the `manage_runners:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/runners/:runner_id/labels"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: runner_id
+    value: "5597"
+    description: Unique identifier of the self-hosted runner.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "labels": [
+        "gpu",
+        "accelerated"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "array",
+          "description": "The names of the custom labels to set for the runner. You can pass an empty array to remove all custom labels.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "labels"
+      ]
+    }
+examples: ./.resources/Set custom labels for a self-hosted runner for an enterprise.resources/examples
+order: 4000

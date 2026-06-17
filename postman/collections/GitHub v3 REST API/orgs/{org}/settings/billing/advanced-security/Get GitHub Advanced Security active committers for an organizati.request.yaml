@@ -1,0 +1,78 @@
+$kind: http-request
+name: Get GitHub Advanced Security active committers for an organization
+description: |-
+  Gets the GitHub Advanced Security active committers for an organization per repository.
+
+  Each distinct user login across all repositories is counted as a single Advanced Security seat, so the `total_advanced_security_committers` is not the sum of advanced_security_committers for each repository.
+
+  If this organization defers to an enterprise for billing, the `total_advanced_security_committers` returned from the organization API may include some users that are in more than one organization, so they will only consume a single Advanced Security seat at the enterprise level.
+
+  The total number of repositories with committer information is tracked by the `total_count` field.
+url: "{{baseUrl}}/orgs/:org/settings/billing/advanced-security?advanced_security_product=code_security&per_page=30&page=1"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: advanced_security_product
+    value: code_security
+    description: |
+      The security product to get GitHub Advanced Security active committers for.
+
+      For standalone Code Scanning or Secret Protection products, this parameter is required to specify which product you want committer information for. For other plans this parameter cannot be used.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "code_security",
+              "secret_protection"
+            ]
+          }
+        }
+      }
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get GitHub Advanced Security active committers for an organizati.resources/examples
+order: 1000

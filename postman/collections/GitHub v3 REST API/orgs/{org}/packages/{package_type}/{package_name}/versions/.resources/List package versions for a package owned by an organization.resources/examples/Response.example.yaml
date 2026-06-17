@@ -1,0 +1,175 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/packages/:package_type/:package_name/versions?page=1&per_page=30&state=active"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: state
+      value: active
+      description: The state of the package, either active or deleted.
+  pathVariables:
+    - key: package_type
+      value: maven
+      description: The type of supported package. Packages in GitHub's Gradle registry have the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the type `container`. You can use the type `docker` to find images that were pushed to GitHub's Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the Container registry.
+    - key: package_name
+      value: string
+      description: The name of the package.
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 245301,
+          "name": "1.0.4",
+          "url": "https://api.github.com/orgs/octo-org/packages/npm/hello-world-npm/versions/245301",
+          "package_html_url": "https://github.com/octo-org/hello-world-npm/packages/43752",
+          "created_at": "2019-11-05T22:49:04Z",
+          "updated_at": "2019-11-05T22:49:04Z",
+          "html_url": "https://github.com/octo-org/hello-world-npm/packages/43752?version=1.0.4",
+          "metadata": {
+            "package_type": "npm"
+          }
+        },
+        {
+          "id": 209672,
+          "name": "1.0.3",
+          "url": "https://api.github.com/orgs/octo-org/packages/npm/hello-world-npm/versions/209672",
+          "package_html_url": "https://github.com/octo-org/hello-world-npm/packages/43752",
+          "created_at": "2019-10-29T15:42:11Z",
+          "updated_at": "2019-10-29T15:42:12Z",
+          "html_url": "https://github.com/octo-org/hello-world-npm/packages/43752?version=1.0.3",
+          "metadata": {
+            "package_type": "npm"
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A version of a software package",
+          "title": "Package Version",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 1,
+              "description": "Unique identifier of the package version."
+            },
+            "name": {
+              "type": "string",
+              "example": "latest",
+              "description": "The name of the package version."
+            },
+            "url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github/packages/container/super-linter/versions/786068"
+            },
+            "package_html_url": {
+              "type": "string",
+              "example": "https://github.com/orgs/github/packages/container/package/super-linter"
+            },
+            "html_url": {
+              "type": "string",
+              "example": "https://github.com/orgs/github/packages/container/super-linter/786068"
+            },
+            "license": {
+              "type": "string",
+              "example": "MIT"
+            },
+            "description": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "string",
+              "example": "2011-04-10T20:09:31Z",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "example": "2014-03-03T18:58:10Z",
+              "format": "date-time"
+            },
+            "deleted_at": {
+              "type": "string",
+              "example": "2014-03-03T18:58:10Z",
+              "format": "date-time"
+            },
+            "metadata": {
+              "type": "object",
+              "title": "Package Version Metadata",
+              "properties": {
+                "package_type": {
+                  "type": "string",
+                  "enum": [
+                    "npm",
+                    "maven",
+                    "rubygems",
+                    "docker",
+                    "nuget",
+                    "container"
+                  ],
+                  "example": "docker"
+                },
+                "container": {
+                  "type": "object",
+                  "title": "Container Metadata",
+                  "properties": {
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "tags"
+                  ]
+                },
+                "docker": {
+                  "type": "object",
+                  "title": "Docker Metadata",
+                  "properties": {
+                    "tag": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "tags"
+                  ]
+                }
+              },
+              "required": [
+                "package_type"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "url",
+            "package_html_url",
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+order: 1000

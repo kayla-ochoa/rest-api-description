@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/migrations/:migration_id/repos/:repo_name/lock"
+  method: DELETE
+  pathVariables:
+    - key: migration_id
+      value: "5597"
+      description: The unique identifier of the migration.
+    - key: repo_name
+      value: string
+      description: repo_name parameter
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

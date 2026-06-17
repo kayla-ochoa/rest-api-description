@@ -1,0 +1,39 @@
+$kind: http-request
+description: Delete a ruleset for an organization.
+url: "{{baseUrl}}/orgs/:org/rulesets/:ruleset_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: ruleset_id
+    value: "5597"
+    description: The ID of the ruleset.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an organization repository ruleset.resources/examples
+order: 4000

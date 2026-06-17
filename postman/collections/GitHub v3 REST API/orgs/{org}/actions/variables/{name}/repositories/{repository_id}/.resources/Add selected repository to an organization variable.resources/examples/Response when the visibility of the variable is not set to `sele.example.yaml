@@ -1,0 +1,21 @@
+$kind: http-example
+name: Response when the visibility of the variable is not set to `selected`
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/variables/:name/repositories/:repository_id"
+  method: PUT
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: name
+      value: string
+      description: The name of the variable.
+    - key: repository_id
+      value: "5597"
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 2000

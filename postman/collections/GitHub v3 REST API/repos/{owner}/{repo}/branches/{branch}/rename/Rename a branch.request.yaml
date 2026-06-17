@@ -1,0 +1,82 @@
+$kind: http-request
+description: |-
+  Renames a branch in a repository.
+
+  > [!NOTE]
+  > Although the API responds immediately, the branch rename process might take some extra time to complete in the background. You won't be able to push to the old branch name while the rename process is in progress. For more information, see "[Renaming a branch](https://docs.github.com/enterprise-cloud@latest/github/administering-a-repository/renaming-a-branch)".
+
+  The authenticated user must have push access to the branch. If the branch is the default branch, the authenticated user must also have admin or owner permissions.
+
+  In order to rename the default branch, fine-grained access tokens also need the `administration:write` repository permission.
+url: "{{baseUrl}}/repos/:owner/:repo/branches/:branch/rename"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: branch
+    value: string
+    description: The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use [the GraphQL API](https://docs.github.com/enterprise-cloud@latest/graphql).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "new_name": "my_renamed_branch"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "new_name": {
+          "type": "string",
+          "description": "The new name of the branch."
+        }
+      },
+      "required": [
+        "new_name"
+      ]
+    }
+examples: ./.resources/Rename a branch.resources/examples
+order: 1000

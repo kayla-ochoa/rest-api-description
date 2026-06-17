@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Removes a repository from the list of selected repositories enabled for Copilot
+  cloud agent in an organization. This method can only be called when the
+  cloud agent repository policy is set to `selected`.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scopes to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/copilot/coding-agent/permissions/repositories/:repository_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repository_id
+    value: "5597"
+    description: The unique identifier of the repository.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Disable a repository for Copilot cloud agent in an organization.resources/examples
+order: 2000

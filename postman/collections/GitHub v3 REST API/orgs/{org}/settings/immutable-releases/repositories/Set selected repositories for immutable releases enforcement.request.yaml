@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  Replaces all repositories that have been selected for immutable releases enforcement in an organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to `selected`.
+
+  OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/settings/immutable-releases/repositories"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_repository_ids": [
+        64780797
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_repository_ids": {
+          "type": "array",
+          "description": "An array of repository ids for which immutable releases enforcement should be applied. You can only provide a list of repository ids when the `enforced_repositories` is set to `selected`. You can add and remove individual repositories using the [Enable a selected repository for immutable releases in an organization](https://docs.github.com/enterprise-cloud@latest/rest/orgs/orgs#enable-a-selected-repository-for-immutable-releases-in-an-organization) and [Disable a selected repository for immutable releases in an organization](https://docs.github.com/enterprise-cloud@latest/rest/orgs/orgs#disable-a-selected-repository-for-immutable-releases-in-an-organization) endpoints.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "selected_repository_ids"
+      ]
+    }
+examples: ./.resources/Set selected repositories for immutable releases enforcement.resources/examples
+order: 3000

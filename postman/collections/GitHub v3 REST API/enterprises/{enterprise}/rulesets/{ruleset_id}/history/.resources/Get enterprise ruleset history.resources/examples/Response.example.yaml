@@ -1,0 +1,91 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/rulesets/:ruleset_id/history?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: ruleset_id
+      value: "5597"
+      description: The ID of the ruleset.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "version_id": 3,
+          "actor": {
+            "id": 1,
+            "type": "User"
+          },
+          "updated_at": "2024-10-23T16:29:47Z"
+        },
+        {
+          "version_id": 2,
+          "actor": {
+            "id": 2,
+            "type": "User"
+          },
+          "updated_at": "2024-09-23T16:29:47Z"
+        },
+        {
+          "version_id": 1,
+          "actor": {
+            "id": 1,
+            "type": "User"
+          },
+          "updated_at": "2024-08-23T16:29:47Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "The historical version of a ruleset",
+          "title": "Ruleset version",
+          "type": "object",
+          "properties": {
+            "version_id": {
+              "type": "integer",
+              "description": "The ID of the previous version of the ruleset"
+            },
+            "actor": {
+              "type": "object",
+              "description": "The actor who updated the ruleset",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string"
+                }
+              }
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "version_id",
+            "actor",
+            "updated_at"
+          ]
+        }
+      }
+order: 1000

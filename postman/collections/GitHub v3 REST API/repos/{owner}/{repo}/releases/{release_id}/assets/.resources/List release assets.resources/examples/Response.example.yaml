@@ -1,0 +1,268 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/releases/:release_id/assets?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: release_id
+      value: "5597"
+      description: The unique identifier of the release.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "url": "https://api.github.com/repos/octocat/Hello-World/releases/assets/1",
+          "browser_download_url": "https://github.com/octocat/Hello-World/releases/download/v1.0.0/example.zip",
+          "id": 1,
+          "node_id": "MDEyOlJlbGVhc2VBc3NldDE=",
+          "name": "example.zip",
+          "label": "short description",
+          "state": "uploaded",
+          "content_type": "application/zip",
+          "size": 1024,
+          "digest": "sha256:2151b604e3429bff440b9fbc03eb3617bc2603cda96c95b9bb05277f9ddba255",
+          "download_count": 42,
+          "created_at": "2013-02-27T19:35:32Z",
+          "updated_at": "2013-02-27T19:35:32Z",
+          "uploader": {
+            "login": "octocat",
+            "id": 1,
+            "node_id": "MDQ6VXNlcjE=",
+            "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/octocat",
+            "html_url": "https://github.com/octocat",
+            "followers_url": "https://api.github.com/users/octocat/followers",
+            "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+            "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+            "organizations_url": "https://api.github.com/users/octocat/orgs",
+            "repos_url": "https://api.github.com/users/octocat/repos",
+            "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/octocat/received_events",
+            "type": "User",
+            "site_admin": false
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Data related to a release.",
+          "title": "Release Asset",
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "browser_download_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "node_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "example": "Team Environment",
+              "description": "The file name of the asset."
+            },
+            "label": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "uploaded",
+                "open"
+              ],
+              "description": "State of the release asset."
+            },
+            "content_type": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer"
+            },
+            "digest": {
+              "type": "string"
+            },
+            "download_count": {
+              "type": "integer"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "uploader": {
+              "type": "object",
+              "title": "Simple User",
+              "description": "A GitHub user.",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "login": {
+                  "type": "string",
+                  "example": "octocat"
+                },
+                "id": {
+                  "type": "integer",
+                  "example": 1,
+                  "format": "int64"
+                },
+                "node_id": {
+                  "type": "string",
+                  "example": "MDQ6VXNlcjE="
+                },
+                "avatar_url": {
+                  "type": "string",
+                  "example": "https://github.com/images/error/octocat_happy.gif",
+                  "format": "uri"
+                },
+                "gravatar_id": {
+                  "type": "string",
+                  "example": "41d064eb2195891e12d0413f63227ea7"
+                },
+                "url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat",
+                  "format": "uri"
+                },
+                "html_url": {
+                  "type": "string",
+                  "example": "https://github.com/octocat",
+                  "format": "uri"
+                },
+                "followers_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/followers",
+                  "format": "uri"
+                },
+                "following_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/following{/other_user}"
+                },
+                "gists_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                },
+                "starred_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                },
+                "subscriptions_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/subscriptions",
+                  "format": "uri"
+                },
+                "organizations_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/orgs",
+                  "format": "uri"
+                },
+                "repos_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/repos",
+                  "format": "uri"
+                },
+                "events_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/events{/privacy}"
+                },
+                "received_events_url": {
+                  "type": "string",
+                  "example": "https://api.github.com/users/octocat/received_events",
+                  "format": "uri"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "User"
+                },
+                "site_admin": {
+                  "type": "boolean"
+                },
+                "starred_at": {
+                  "type": "string",
+                  "example": "\"2020-07-09T00:17:55Z\""
+                },
+                "user_view_type": {
+                  "type": "string",
+                  "example": "public"
+                }
+              },
+              "required": [
+                "avatar_url",
+                "events_url",
+                "followers_url",
+                "following_url",
+                "gists_url",
+                "gravatar_id",
+                "html_url",
+                "id",
+                "node_id",
+                "login",
+                "organizations_url",
+                "received_events_url",
+                "repos_url",
+                "site_admin",
+                "starred_url",
+                "subscriptions_url",
+                "type",
+                "url"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "content_type",
+            "size",
+            "digest",
+            "state",
+            "url",
+            "node_id",
+            "download_count",
+            "label",
+            "uploader",
+            "browser_download_url",
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+order: 1000

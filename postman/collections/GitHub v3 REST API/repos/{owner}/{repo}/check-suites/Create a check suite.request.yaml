@@ -1,0 +1,65 @@
+$kind: http-request
+description: |-
+  Creates a check suite manually. By default, check suites are automatically created when you create a [check run](https://docs.github.com/enterprise-cloud@latest/rest/checks/runs). You only need to use this endpoint for manually creating check suites when you've disabled automatic creation using "[Update repository preferences for check suites](https://docs.github.com/enterprise-cloud@latest/rest/checks/suites#update-repository-preferences-for-check-suites)".
+
+  > [!NOTE]
+  > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value for `head_branch`.
+
+  OAuth apps and personal access tokens (classic) cannot use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/check-suites"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "head_sha": "d6fde92930d4715a2b49857d24b940956b26d2d3"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "head_sha": {
+          "type": "string",
+          "description": "The sha of the head commit."
+        }
+      },
+      "required": [
+        "head_sha"
+      ]
+    }
+examples: ./.resources/Create a check suite.resources/examples
+order: 3000

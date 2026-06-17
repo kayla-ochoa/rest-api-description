@@ -1,0 +1,80 @@
+$kind: http-request
+description: |-
+  Creates a new check run for a specific commit in a repository.
+
+  To create a check run, you must use a GitHub App. OAuth apps and authenticated users are not able to create a check suite.
+
+  In a check suite, GitHub limits the number of check runs with the same name to 1000. Once these check runs exceed 1000, GitHub will start to automatically delete older check runs.
+
+  > [!NOTE]
+  > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
+url: "{{baseUrl}}/repos/:owner/:repo/check-runs"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "mighty_readme",
+      "head_sha": "ce587453ced02b1526dfb4cb910479d431683101",
+      "status": "in_progress",
+      "external_id": "42",
+      "started_at": "2018-05-04T01:14:52Z",
+      "output": {
+        "title": "Mighty Readme report",
+        "summary": "",
+        "text": ""
+      }
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "required": [
+            "status",
+            "conclusion"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    }
+examples: ./.resources/Create a check run.resources/examples
+order: 2000

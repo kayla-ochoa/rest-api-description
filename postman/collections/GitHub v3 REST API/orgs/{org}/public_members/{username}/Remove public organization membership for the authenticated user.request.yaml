@@ -1,0 +1,37 @@
+$kind: http-request
+description: Removes the public membership for the authenticated user from the specified organization, unless public visibility is enforced by default.
+url: "{{baseUrl}}/orgs/:org/public_members/:username"
+method: DELETE
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove public organization membership for the authenticated user.resources/examples
+order: 3000

@@ -1,0 +1,8 @@
+$kind: http-request
+description: List all templates available to pass as an option when [creating a repository](https://docs.github.com/enterprise-cloud@latest/rest/repos/repos#create-a-repository-for-the-authenticated-user).
+url: "{{baseUrl}}/gitignore/templates"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get all gitignore templates.resources/examples
+order: 2000

@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an app's access to your account's resources, then we recommend the "[Suspend an app installation](https://docs.github.com/enterprise-cloud@latest/rest/apps/apps#suspend-an-app-installation)" endpoint.
+
+  You must use a [JWT](https://docs.github.com/enterprise-cloud@latest/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+url: "{{baseUrl}}/app/installations/:installation_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: installation_id
+    value: "1"
+    description: The unique identifier of the installation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an installation for the authenticated app.resources/examples
+order: 4000

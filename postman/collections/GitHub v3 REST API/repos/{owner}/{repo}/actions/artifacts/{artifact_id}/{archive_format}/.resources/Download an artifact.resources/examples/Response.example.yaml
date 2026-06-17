@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/artifacts/:artifact_id/:archive_format"
+  method: GET
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: artifact_id
+      value: "5597"
+      description: The unique identifier of the artifact.
+    - key: archive_format
+      value: string
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    Location: ""
+  body:
+    type: text
+    content: ""
+order: 1000

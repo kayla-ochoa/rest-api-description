@@ -1,0 +1,50 @@
+$kind: http-example
+name: Validation failed, or the endpoint has been spammed.
+request:
+  url: "{{baseUrl}}/app-manifests/:code/conversions"
+  method: POST
+  headers:
+    Accept: application/json
+  pathVariables:
+    code: string
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Validation Error Simple",
+        "title": "Validation Error Simple",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "message",
+          "documentation_url"
+        ]
+      }
+order: 3000

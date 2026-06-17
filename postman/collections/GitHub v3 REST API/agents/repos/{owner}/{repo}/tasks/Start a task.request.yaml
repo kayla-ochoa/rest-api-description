@@ -1,0 +1,95 @@
+$kind: http-request
+description: |
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Starts a new Copilot cloud agent task for a repository.
+
+  This endpoint is only available to users with a Copilot Business or Copilot Enterprise subscription.
+
+  **Fine-grained access tokens for "Start a task"**
+
+  This endpoint works with the following fine-grained token types:
+
+  * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+  * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+  The fine-grained token must have the following permission set:
+
+  * "Agent tasks" repository permissions (read and write)
+
+  GitHub App installation access tokens are not supported for this endpoint.
+url: "{{baseUrl}}/agents/repos/:owner/:repo/tasks"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "prompt": "Fix the login button on the homepage",
+      "base_ref": "main"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "description": "The user's prompt for the agent"
+        },
+        "model": {
+          "type": "string",
+          "description": "The model to use for this task. The allowed models may change over time and depend on the user's GitHub Copilot plan and organization policies. Currently supported values: `claude-sonnet-4.6`, `claude-opus-4.6`, `gpt-5.2-codex`, `gpt-5.3-codex`, `gpt-5.4`, `claude-sonnet-4.5`, `claude-opus-4.5`"
+        },
+        "create_pull_request": {
+          "type": "boolean",
+          "description": "Whether to create a PR."
+        },
+        "base_ref": {
+          "type": "string",
+          "description": "Base ref for new branch/PR"
+        },
+        "head_ref": {
+          "type": "string",
+          "description": "Head ref for existing branch/PR. If provided with `base_ref`, the agent looks up open PR context for `head_ref` targeting `base_ref` and commits to `head_ref` instead of creating a new branch."
+        }
+      },
+      "required": [
+        "prompt"
+      ]
+    }
+examples: ./.resources/Start a task.resources/examples
+order: 3000

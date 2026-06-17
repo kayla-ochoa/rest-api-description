@@ -1,0 +1,249 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/audit-log?phrase=string&include=web&after=string&before=string&order=asc&page=1&per_page=30"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: phrase
+      value: string
+      description: A search phrase. For more information, see [Searching the audit log](https://docs.github.com/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/searching-the-audit-log-for-your-enterprise#searching-the-audit-log).
+    - key: include
+      value: web
+      description: |-
+        The event types to include:
+
+        - `web` - returns web (non-Git) events.
+        - `git` - returns Git events.
+        - `all` - returns both web and Git events.
+
+        The default is `web`.
+    - key: after
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.
+    - key: before
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor.
+    - key: order
+      value: asc
+      description: |-
+        The order of audit log events. To list newest events first, specify `desc`. To list oldest events first, specify `asc`.
+
+        The default is `desc`.
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "@timestamp": 1606929874512,
+          "action": "team.add_member",
+          "actor": "octocat",
+          "created_at": 1606929874512,
+          "_document_id": "xJJFlFOhQ6b-5vaAFy9Rjw",
+          "org": "octo-corp",
+          "team": "octo-corp/example-team",
+          "user": "monalisa"
+        },
+        {
+          "@timestamp": 1606507117008,
+          "action": "org.create",
+          "actor": "octocat",
+          "created_at": 1606507117008,
+          "_document_id": "Vqvg6kZ4MYqwWRKFDzlMoQ",
+          "org": "octocat-test-org"
+        },
+        {
+          "@timestamp": 1605719148837,
+          "action": "repo.destroy",
+          "actor": "monalisa",
+          "created_at": 1605719148837,
+          "_document_id": "LwW2vpJZCDS-WUmo9Z-ifw",
+          "org": "mona-org",
+          "repo": "mona-org/mona-test-repo",
+          "visibility": "private"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@timestamp": {
+              "type": "integer",
+              "description": "The time the audit log event occurred, given as a [Unix timestamp](http://en.wikipedia.org/wiki/Unix_time)."
+            },
+            "action": {
+              "type": "string",
+              "description": "The name of the action that was performed, for example `user.login` or `repo.create`."
+            },
+            "active": {
+              "type": "boolean"
+            },
+            "active_was": {
+              "type": "boolean"
+            },
+            "actor": {
+              "type": "string",
+              "description": "The actor who performed the action."
+            },
+            "actor_id": {
+              "type": "integer",
+              "description": "The id of the actor who performed the action."
+            },
+            "actor_location": {
+              "type": "object",
+              "properties": {
+                "country_name": {
+                  "type": "string"
+                }
+              }
+            },
+            "data": {
+              "type": "object"
+            },
+            "org_id": {
+              "type": "integer"
+            },
+            "user_id": {
+              "type": "integer"
+            },
+            "business_id": {
+              "type": "integer"
+            },
+            "blocked_user": {
+              "type": "string",
+              "description": "The username of the account being blocked."
+            },
+            "business": {
+              "type": "string"
+            },
+            "config": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "config_was": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "content_type": {
+              "type": "string"
+            },
+            "operation_type": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "integer",
+              "description": "The time the audit log event was recorded, given as a [Unix timestamp](http://en.wikipedia.org/wiki/Unix_time)."
+            },
+            "deploy_key_fingerprint": {
+              "type": "string"
+            },
+            "_document_id": {
+              "type": "string",
+              "description": "A unique identifier for an audit event."
+            },
+            "emoji": {
+              "type": "string"
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "events_were": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "explanation": {
+              "type": "string"
+            },
+            "fingerprint": {
+              "type": "string"
+            },
+            "hook_id": {
+              "type": "integer"
+            },
+            "limited_availability": {
+              "type": "boolean"
+            },
+            "message": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "old_user": {
+              "type": "string"
+            },
+            "openssh_public_key": {
+              "type": "string"
+            },
+            "org": {
+              "type": "string"
+            },
+            "previous_visibility": {
+              "type": "string"
+            },
+            "read_only": {
+              "type": "boolean"
+            },
+            "repo": {
+              "type": "string",
+              "description": "The name of the repository."
+            },
+            "repository": {
+              "type": "string",
+              "description": "The name of the repository."
+            },
+            "repository_public": {
+              "type": "boolean"
+            },
+            "target_login": {
+              "type": "string"
+            },
+            "team": {
+              "type": "string"
+            },
+            "transport_protocol": {
+              "type": "integer",
+              "description": "The type of protocol (for example, HTTP or SSH) used to transfer Git data."
+            },
+            "transport_protocol_name": {
+              "type": "string",
+              "description": "A human readable name for the protocol (for example, HTTP or SSH) used to transfer Git data."
+            },
+            "user": {
+              "type": "string",
+              "description": "The user that was affected by the action performed (if available)."
+            },
+            "visibility": {
+              "type": "string",
+              "description": "The repository visibility, for example `public` or `private`."
+            }
+          }
+        }
+      }
+order: 1000

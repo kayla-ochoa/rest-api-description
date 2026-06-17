@@ -1,0 +1,154 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/concurrency_groups/:concurrency_group_name?ahead_of_run=1953&ahead_of_job=1953"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: ahead_of_run
+      value: "1953"
+      description: |-
+        Filter to items ahead of this workflow run ID in the queue, plus the run itself.
+        Matches workflow-level concurrency and reusable-workflow leases held on behalf of
+        the run. Mutually exclusive with `ahead_of_job`.
+    - key: ahead_of_job
+      value: "1953"
+      description: |-
+        Filter to items ahead of this job ID in the queue, plus the job itself.
+        Matches job-level concurrency and reusable-workflow leases on the job's
+        ancestor paths. Mutually exclusive with `ahead_of_run`.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: concurrency_group_name
+      value: string
+      description: The name of the concurrency group.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "group_name": "deploy-prod",
+        "group_url": "https://api.github.com/repos/octocat/Hello-World/actions/concurrency_groups/deploy-prod",
+        "total_count": 3,
+        "group_members": [
+          {
+            "run_id": 30433642,
+            "run_name": "Deploy to production",
+            "run_url": "https://api.github.com/repos/octocat/Hello-World/actions/runs/30433642",
+            "run_html_url": "https://github.com/octocat/Hello-World/actions/runs/30433642",
+            "status": "in_progress"
+          },
+          {
+            "run_id": 30433643,
+            "run_name": "Deploy to production",
+            "run_url": "https://api.github.com/repos/octocat/Hello-World/actions/runs/30433643",
+            "run_html_url": "https://github.com/octocat/Hello-World/actions/runs/30433643",
+            "status": "pending"
+          },
+          {
+            "run_id": 30433644,
+            "run_name": "Deploy hotfix",
+            "run_url": "https://api.github.com/repos/octocat/Hello-World/actions/runs/30433644",
+            "run_html_url": "https://github.com/octocat/Hello-World/actions/runs/30433644",
+            "job_id": 798245260,
+            "job_name": "deploy",
+            "job_url": "https://api.github.com/repos/octocat/Hello-World/actions/jobs/798245260",
+            "job_html_url": "https://github.com/octocat/Hello-World/actions/runs/30433644/job/798245260",
+            "status": "pending"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "A concurrency group with the workflow runs and jobs that are either currently holding\nor waiting for the concurrency group lease.",
+        "title": "Concurrency Group",
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "The name of the concurrency group."
+          },
+          "group_url": {
+            "type": "string",
+            "description": "API URL for this concurrency group.",
+            "format": "uri"
+          },
+          "total_count": {
+            "type": "integer"
+          },
+          "group_members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "run_id": {
+                  "type": "integer",
+                  "description": "The ID of the workflow run."
+                },
+                "run_name": {
+                  "type": "string",
+                  "description": "The name of the workflow run."
+                },
+                "run_url": {
+                  "type": "string",
+                  "description": "API URL for the workflow run.",
+                  "format": "uri"
+                },
+                "run_html_url": {
+                  "type": "string",
+                  "description": "Web URL for the workflow run.",
+                  "format": "uri"
+                },
+                "job_id": {
+                  "type": "integer",
+                  "description": "The ID of the job, when the item represents a job-level or reusable-workflow-level lease."
+                },
+                "job_name": {
+                  "type": "string",
+                  "description": "The display name of the job, when the item represents a job-level or reusable-workflow-level lease."
+                },
+                "job_url": {
+                  "type": "string",
+                  "description": "API URL for the job.",
+                  "format": "uri"
+                },
+                "job_html_url": {
+                  "type": "string",
+                  "description": "Web URL for the job.",
+                  "format": "uri"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "in_progress",
+                    "pending"
+                  ]
+                }
+              },
+              "required": [
+                "run_id",
+                "run_name",
+                "run_url",
+                "run_html_url",
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "group_name",
+          "group_url",
+          "total_count",
+          "group_members"
+        ]
+      }
+order: 1000

@@ -1,0 +1,39 @@
+$kind: http-request
+description: Delete a ruleset for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/rulesets/:ruleset_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: ruleset_id
+    value: "5597"
+    description: The ID of the ruleset.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an enterprise repository ruleset.resources/examples
+order: 4000

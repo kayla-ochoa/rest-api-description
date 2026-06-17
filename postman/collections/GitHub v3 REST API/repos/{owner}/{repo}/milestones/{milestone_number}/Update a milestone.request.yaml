@@ -1,0 +1,90 @@
+$kind: http-request
+url: "{{baseUrl}}/repos/:owner/:repo/milestones/:milestone_number"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: milestone_number
+    value: "5597"
+    description: The number that identifies the milestone.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "title": "v1.0",
+      "state": "open",
+      "description": "Tracking milestone for version 1.0",
+      "due_on": "2012-10-09T23:39:01Z"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the milestone."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "description": "The state of the milestone. Either `open` or `closed`."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the milestone."
+        },
+        "due_on": {
+          "type": "string",
+          "description": "The milestone due date. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+          "format": "date-time"
+        }
+      }
+    }
+examples: ./.resources/Update a milestone.resources/examples
+order: 3000

@@ -1,0 +1,59 @@
+$kind: http-request
+name: Fetch a software bill of materials (SBOM) for a repository.
+description: |-
+  Fetches a previously generated software bill of materials (SBOM) for a repository.
+  When the SBOM is ready, the response is a 302 redirect to a temporary download URL for the SBOM in SPDX JSON format.
+  The generated SBOM report may be retained for up to one week from the original request.
+  The temporary download URL returned by this endpoint expires separately, and its expiry is set when the fetch request is made.
+url: "{{baseUrl}}/repos/:owner/:repo/dependency-graph/sbom/fetch-report/:sbom_uuid"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: sbom_uuid
+    value: string
+    description: The unique identifier of the SBOM export.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Fetch a software bill of materials (SBOM) for a repository-.resources/examples
+order: 1000

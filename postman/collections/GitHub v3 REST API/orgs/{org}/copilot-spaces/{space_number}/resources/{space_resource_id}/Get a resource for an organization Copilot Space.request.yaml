@@ -1,0 +1,60 @@
+$kind: http-request
+description: |-
+  Gets a specific resource attached to a Copilot Space owned by an organization.
+  The authenticated user must have appropriate permissions to view the space.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+
+  Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns the space. They must also have been granted access to every repository referenced by resources in the space.
+url: "{{baseUrl}}/orgs/:org/copilot-spaces/:space_number/resources/:space_resource_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_resource_id
+    value: "5597"
+    description: The unique identifier of the resource.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a resource for an organization Copilot Space.resources/examples
+order: 1000

@@ -1,0 +1,8 @@
+$kind: http-request
+description: Get all supported GitHub Enterprise Cloud API versions.
+url: "{{baseUrl}}/versions"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get all API versions.resources/examples
+order: 1000

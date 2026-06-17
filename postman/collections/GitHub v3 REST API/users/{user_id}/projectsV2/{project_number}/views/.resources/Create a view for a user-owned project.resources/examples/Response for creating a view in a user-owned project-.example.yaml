@@ -1,0 +1,334 @@
+$kind: http-example
+name: Response for creating a view in a user-owned project.
+request:
+  url: "{{baseUrl}}/users/:user_id/projectsV2/:project_number/views"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: user_id
+      value: string
+      description: The unique identifier of the user.
+    - key: project_number
+      value: "5597"
+      description: The project's number.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "All Issues",
+        "layout": "table",
+        "filter": "is:issue",
+        "visible_fields": [
+          123,
+          456,
+          789
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "value": {
+          "id": 1,
+          "number": 1,
+          "name": "Sprint Board",
+          "layout": "board",
+          "node_id": "PVTV_lADOANN5s84ACbL0zgBueEI",
+          "project_url": "https://api.github.com/orgs/octocat/projectsV2/1",
+          "html_url": "https://github.com/orgs/octocat/projects/1/views/1",
+          "creator": {
+            "login": "octocat",
+            "id": 1,
+            "node_id": "MDQ6VXNlcjE=",
+            "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/octocat",
+            "html_url": "https://github.com/octocat",
+            "followers_url": "https://api.github.com/users/octocat/followers",
+            "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+            "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+            "organizations_url": "https://api.github.com/users/octocat/orgs",
+            "repos_url": "https://api.github.com/users/octocat/repos",
+            "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/octocat/received_events",
+            "type": "User",
+            "site_admin": false
+          },
+          "created_at": "2022-04-28T12:00:00Z",
+          "updated_at": "2022-04-28T12:00:00Z",
+          "filter": "is:issue is:open",
+          "visible_fields": [
+            123,
+            456,
+            789
+          ],
+          "sort_by": [
+            [
+              123,
+              "asc"
+            ],
+            [
+              456,
+              "desc"
+            ]
+          ],
+          "group_by": [
+            123
+          ],
+          "vertical_group_by": [
+            456
+          ]
+        }
+      }
+    $type: |-
+      {
+        "description": "A view inside a projects v2 project",
+        "title": "Projects v2 View",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The unique identifier of the view."
+          },
+          "number": {
+            "type": "integer",
+            "description": "The number of the view within the project."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the view."
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "table",
+              "board",
+              "roadmap"
+            ],
+            "description": "The layout of the view."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "The node ID of the view."
+          },
+          "project_url": {
+            "type": "string",
+            "example": "https://api.github.com/orgs/octocat/projectsV2/1",
+            "description": "The API URL of the project that contains the view."
+          },
+          "html_url": {
+            "type": "string",
+            "example": "https://github.com/orgs/octocat/projects/1/views/1",
+            "description": "The web URL of the view.",
+            "format": "uri"
+          },
+          "creator": {
+            "allOf": [
+              {
+                "description": "A GitHub user.",
+                "title": "Simple User",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "login": {
+                    "type": "string",
+                    "example": "octocat"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "example": 1,
+                    "format": "int64"
+                  },
+                  "node_id": {
+                    "type": "string",
+                    "example": "MDQ6VXNlcjE="
+                  },
+                  "avatar_url": {
+                    "type": "string",
+                    "example": "https://github.com/images/error/octocat_happy.gif",
+                    "format": "uri"
+                  },
+                  "gravatar_id": {
+                    "type": "string",
+                    "example": "41d064eb2195891e12d0413f63227ea7"
+                  },
+                  "url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat",
+                    "format": "uri"
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "example": "https://github.com/octocat",
+                    "format": "uri"
+                  },
+                  "followers_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/followers",
+                    "format": "uri"
+                  },
+                  "following_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/following{/other_user}"
+                  },
+                  "gists_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                  },
+                  "starred_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                  },
+                  "subscriptions_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/subscriptions",
+                    "format": "uri"
+                  },
+                  "organizations_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/orgs",
+                    "format": "uri"
+                  },
+                  "repos_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/repos",
+                    "format": "uri"
+                  },
+                  "events_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/events{/privacy}"
+                  },
+                  "received_events_url": {
+                    "type": "string",
+                    "example": "https://api.github.com/users/octocat/received_events",
+                    "format": "uri"
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "User"
+                  },
+                  "site_admin": {
+                    "type": "boolean"
+                  },
+                  "starred_at": {
+                    "type": "string",
+                    "example": "\"2020-07-09T00:17:55Z\""
+                  },
+                  "user_view_type": {
+                    "type": "string",
+                    "example": "public"
+                  }
+                },
+                "required": [
+                  "avatar_url",
+                  "events_url",
+                  "followers_url",
+                  "following_url",
+                  "gists_url",
+                  "gravatar_id",
+                  "html_url",
+                  "id",
+                  "node_id",
+                  "login",
+                  "organizations_url",
+                  "received_events_url",
+                  "repos_url",
+                  "site_admin",
+                  "starred_url",
+                  "subscriptions_url",
+                  "type",
+                  "url"
+                ]
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "example": "2022-04-28T12:00:00Z",
+            "description": "The time when the view was created.",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "example": "2022-04-28T12:00:00Z",
+            "description": "The time when the view was last updated.",
+            "format": "date-time"
+          },
+          "filter": {
+            "type": "string",
+            "example": "is:issue is:open",
+            "description": "The filter query for the view."
+          },
+          "visible_fields": {
+            "type": "array",
+            "description": "The list of field IDs that are visible in the view.",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "sort_by": {
+            "type": "array",
+            "description": "The sorting configuration for the view. Each element is a tuple of [field_id, direction] where direction is \"asc\" or \"desc\".",
+            "items": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "group_by": {
+            "type": "array",
+            "description": "The list of field IDs used for horizontal grouping.",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "vertical_group_by": {
+            "type": "array",
+            "description": "The list of field IDs used for vertical grouping (board layout).",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "name",
+          "layout",
+          "node_id",
+          "project_url",
+          "html_url",
+          "creator",
+          "created_at",
+          "updated_at",
+          "visible_fields",
+          "sort_by",
+          "group_by",
+          "vertical_group_by"
+        ]
+      }
+order: 1000

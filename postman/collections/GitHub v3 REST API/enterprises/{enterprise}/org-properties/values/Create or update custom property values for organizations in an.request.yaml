@@ -1,0 +1,96 @@
+$kind: http-request
+name: Create or update custom property values for organizations in an enterprise
+description: |-
+  Create or update custom property values for organizations in an enterprise.
+
+  To remove a custom property value from an organization, set the property value to `null`.
+
+  Access requirements:
+  - Enterprise admins
+  - OAuth tokens and personal access tokens (classic) with the `admin:enterprise` scope
+  - Actors with the enterprise-level "edit enterprise custom properties for organizations" fine-grained permission or above
+url: "{{baseUrl}}/enterprises/:enterprise/org-properties/values"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "organization_logins": [
+        "acme",
+        "github"
+      ],
+      "properties": [
+        {
+          "property_name": "environment",
+          "value": "production"
+        },
+        {
+          "property_name": "service",
+          "value": "web"
+        },
+        {
+          "property_name": "team",
+          "value": "octocat"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "organization_logins": {
+          "type": "array",
+          "description": "The names of organizations that the custom property values will be applied to.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "properties": {
+          "type": "array",
+          "description": "List of custom property names and associated values to apply to the organizations.",
+          "items": {
+            "description": "Custom property name and associated value",
+            "title": "Custom Property Value",
+            "type": "object",
+            "properties": {
+              "property_name": {
+                "type": "string",
+                "description": "The name of the property"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "property_name",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "organization_logins",
+        "properties"
+      ]
+    }
+examples: ./.resources/Create or update custom property values for organizations in an.resources/examples
+order: 2000

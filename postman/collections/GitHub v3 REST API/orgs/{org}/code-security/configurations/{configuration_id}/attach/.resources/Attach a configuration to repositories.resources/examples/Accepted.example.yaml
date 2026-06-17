@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/code-security/configurations/:configuration_id/attach"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: configuration_id
+      value: "5597"
+      description: The unique identifier of the code security configuration.
+  body:
+    type: json
+    content: |-
+      {
+        "scope": "selected",
+        "selected_repository_ids": [
+          32,
+          91
+        ]
+      }
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "value": null
+      }
+    $type: |-
+      {
+        "type": "object"
+      }
+order: 1000

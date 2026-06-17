@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Lists all resources attached to a specific Copilot Space owned by a user.
+  The authenticated user must have appropriate permissions to view the space.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/resources"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List resources for a Copilot Space for a user.resources/examples
+order: 2000

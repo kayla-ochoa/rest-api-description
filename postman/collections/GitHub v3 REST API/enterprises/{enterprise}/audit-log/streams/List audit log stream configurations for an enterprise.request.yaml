@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Lists the configured audit log streaming configurations for an enterprise.
+  This only lists configured streams for supported providers.
+
+  When using this endpoint, you must encrypt the credentials following the same encryption steps as outlined in the guide on encrypting secrets. See "[Encrypting secrets for the REST API](/rest/guides/encrypting-secrets-for-the-rest-api)."
+url: "{{baseUrl}}/enterprises/:enterprise/audit-log/streams"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List audit log stream configurations for an enterprise.resources/examples
+order: 2000

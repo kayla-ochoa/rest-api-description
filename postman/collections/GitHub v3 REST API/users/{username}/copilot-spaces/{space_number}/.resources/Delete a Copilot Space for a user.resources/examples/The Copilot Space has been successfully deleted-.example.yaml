@@ -1,0 +1,19 @@
+$kind: http-example
+name: The Copilot Space has been successfully deleted.
+request:
+  url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number"
+  method: DELETE
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+    - key: space_number
+      value: "5597"
+      description: The unique identifier of the Copilot Space.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

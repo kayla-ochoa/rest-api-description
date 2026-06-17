@@ -1,0 +1,87 @@
+$kind: http-request
+description: List all notifications for the current user, sorted by most recently updated.
+url: "{{baseUrl}}/notifications?all=false&participating=false&since=1983-09-25T03:38:29.269Z&before=1983-09-25T03:38:29.269Z&page=1&per_page=50"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: all
+    value: "false"
+    description: If `true`, show notifications marked as read.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+  - key: participating
+    value: "false"
+    description: If `true`, only shows notifications in which the user is directly participating or mentioned.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+  - key: since
+    value: 1983-09-25T03:38:29.269Z
+    description: "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+  - key: before
+    value: 1983-09-25T03:38:29.269Z
+    description: "Only show notifications updated before the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+  - key: per_page
+    value: "50"
+    description: The number of results per page (max 50). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 50
+          }
+        }
+      }
+examples: ./.resources/List notifications for the authenticated user.resources/examples
+order: 2000

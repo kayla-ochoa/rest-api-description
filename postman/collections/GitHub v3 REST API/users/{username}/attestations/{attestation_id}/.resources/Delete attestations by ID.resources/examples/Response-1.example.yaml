@@ -1,0 +1,19 @@
+$kind: http-example
+name: Response
+request:
+  url: "{{baseUrl}}/users/:username/attestations/:attestation_id"
+  method: DELETE
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+    - key: attestation_id
+      value: "5597"
+      description: Attestation ID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 2000

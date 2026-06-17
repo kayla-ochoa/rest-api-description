@@ -1,0 +1,77 @@
+$kind: http-request
+description: |-
+  Gets all budgets for an enterprise. The authenticated user must be an enterprise admin or billing manager.
+  Each page returns up to 100 budgets.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/budgets?page=1&per_page=10&scope=organization&user=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "1"
+    description: The page number of results to fetch.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+  - key: per_page
+    value: "10"
+    description: The number of results per page (max 100).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      }
+  - key: scope
+    value: organization
+    description: Filter budgets by scope type.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "enterprise",
+              "organization",
+              "repository",
+              "cost_center",
+              "multi_user_customer",
+              "user"
+            ]
+          }
+        }
+      }
+  - key: user
+    value: string
+    description: Filter consumed amount details for budgets by the specified user login.
+    $type: string
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get all budgets.resources/examples
+order: 2000

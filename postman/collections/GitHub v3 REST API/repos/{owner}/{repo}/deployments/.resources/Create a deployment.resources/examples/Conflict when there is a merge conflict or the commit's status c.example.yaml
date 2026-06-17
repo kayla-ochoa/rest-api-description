@@ -1,0 +1,29 @@
+$kind: http-example
+name: Conflict when there is a merge conflict or the commit's status checks failed
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/deployments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "ref": "topic-branch",
+        "payload": "{ \"deploy\": \"migrate\" }",
+        "description": "Deploy request from hubot"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 3000

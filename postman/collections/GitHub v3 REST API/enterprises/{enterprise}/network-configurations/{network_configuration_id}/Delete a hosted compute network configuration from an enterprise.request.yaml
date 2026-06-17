@@ -1,0 +1,37 @@
+$kind: http-request
+description: Deletes a hosted compute network configuration from an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/network-configurations/:network_configuration_id"
+method: DELETE
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: network_configuration_id
+    value: string
+    description: Unique identifier of the hosted compute network configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a hosted compute network configuration from an enterprise.resources/examples
+order: 3000

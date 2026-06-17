@@ -1,0 +1,54 @@
+$kind: http-request
+description: Get a version of an organization ruleset.
+url: "{{baseUrl}}/orgs/:org/rulesets/:ruleset_id/history/:version_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: ruleset_id
+    value: "5597"
+    description: The ID of the ruleset.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: version_id
+    value: "5597"
+    description: The ID of the version
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get organization ruleset version.resources/examples
+order: 1000

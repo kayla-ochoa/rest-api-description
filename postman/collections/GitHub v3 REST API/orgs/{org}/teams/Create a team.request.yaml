@@ -1,0 +1,97 @@
+$kind: http-request
+description: |-
+  To create a team, the authenticated user must be a member or owner of `{org}`. By default, organization members can create teams. Organization owners can limit team creation to organization owners. For more information, see "[Setting team creation permissions](https://docs.github.com/enterprise-cloud@latest/articles/setting-team-creation-permissions-in-your-organization)."
+
+  When you create a new team, you automatically become a team maintainer without explicitly adding yourself to the optional array of `maintainers`. For more information, see "[About teams](https://docs.github.com/enterprise-cloud@latest/github/setting-up-and-managing-organizations-and-teams/about-teams)".
+url: "{{baseUrl}}/orgs/:org/teams"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Justice League",
+      "description": "A great team",
+      "permission": "push",
+      "notification_setting": "notifications_enabled",
+      "privacy": "closed"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the team."
+        },
+        "description": {
+          "type": "string",
+          "description": "The description of the team."
+        },
+        "maintainers": {
+          "type": "array",
+          "description": "List GitHub usernames for organization members who will become team maintainers.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repo_names": {
+          "type": "array",
+          "description": "The full name (e.g., \"organization-name/repository-name\") of repositories to add the team to.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "privacy": {
+          "type": "string",
+          "enum": [
+            "secret",
+            "closed"
+          ],
+          "description": "The level of privacy this team should have. The options are:  \n**For a non-nested team:**  \n * `secret` - only visible to organization owners and members of this team.  \n * `closed` - visible to all members of this organization.  \nDefault: `secret`  \n**For a parent or child team:**  \n * `closed` - visible to all members of this organization.  \nDefault for child team: `closed`"
+        },
+        "notification_setting": {
+          "type": "string",
+          "enum": [
+            "notifications_enabled",
+            "notifications_disabled"
+          ],
+          "description": "The notification setting the team has chosen. The options are:  \n * `notifications_enabled` - team members receive notifications when the team is @mentioned.  \n * `notifications_disabled` - no one receives notifications.  \nDefault: `notifications_enabled`"
+        },
+        "permission": {
+          "type": "string",
+          "enum": [
+            "pull",
+            "push"
+          ],
+          "description": "**Closing down notice**. The permission that new repositories will be added to the team with when none is specified."
+        },
+        "parent_team_id": {
+          "type": "integer",
+          "description": "The ID of a team to set as the parent team."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+examples: ./.resources/Create a team.resources/examples
+order: 3000

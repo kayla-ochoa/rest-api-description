@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/organizations/:org/actions/cache/retention-limit"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "max_cache_retention_days": 80
+      }
+    $type: |-
+      {
+        "description": "GitHub Actions cache retention policy for an organization.",
+        "title": "Actions cache retention limit for an organization",
+        "type": "object",
+        "properties": {
+          "max_cache_retention_days": {
+            "type": "integer",
+            "example": 14,
+            "description": "For repositories in this organization, the maximum duration, in days, for which caches in a repository may be retained."
+          }
+        }
+      }
+order: 1000

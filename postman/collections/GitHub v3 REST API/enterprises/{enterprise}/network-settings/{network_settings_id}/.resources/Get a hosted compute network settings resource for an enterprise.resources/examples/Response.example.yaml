@@ -1,0 +1,69 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/network-settings/:network_settings_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: network_settings_id
+      value: string
+      description: Unique identifier of the hosted compute network settings.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "id": "220F78DACB92BBFBC5E6F22DE1CCF52309D",
+        "network_configuration_id": "934E208B3EE0BD60CF5F752C426BFB53562",
+        "name": "my_network_settings",
+        "subnet_id": "/subscriptions/14839728-3ad9-43ab-bd2b-fa6ad0f75e2a/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-vnet/subnets/my-subnet",
+        "region": "eastus"
+      }
+    $type: |-
+      {
+        "description": "A hosted compute network settings resource.",
+        "title": "Hosted compute network settings resource",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "220F78DACB92BBFBC5E6F22DE1CCF52309D",
+            "description": "The unique identifier of the network settings resource."
+          },
+          "network_configuration_id": {
+            "type": "string",
+            "example": "934E208B3EE0BD60CF5F752C426BFB53562",
+            "description": "The identifier of the network configuration that is using this settings resource."
+          },
+          "name": {
+            "type": "string",
+            "example": "my-network-settings",
+            "description": "The name of the network settings resource."
+          },
+          "subnet_id": {
+            "type": "string",
+            "example": "/subscriptions/14839728-3ad9-43ab-bd2b-fa6ad0f75e2a/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-vnet/subnets/my-subnet",
+            "description": "The subnet this network settings resource is configured for."
+          },
+          "region": {
+            "type": "string",
+            "example": "eastus",
+            "description": "The location of the subnet this network settings resource is configured for."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "subnet_id",
+          "region"
+        ]
+      }
+order: 1000

@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Gets a code security configuration available in an enterprise.
+
+  The authenticated user must be an administrator of the enterprise in order to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/code-security/configurations/:configuration_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: configuration_id
+    value: "5597"
+    description: The unique identifier of the code security configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Retrieve a code security configuration of an enterprise.resources/examples
+order: 4000

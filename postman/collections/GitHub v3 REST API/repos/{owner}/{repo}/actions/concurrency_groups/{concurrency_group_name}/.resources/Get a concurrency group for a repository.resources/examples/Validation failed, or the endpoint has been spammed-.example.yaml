@@ -1,0 +1,124 @@
+$kind: http-example
+name: Validation failed, or the endpoint has been spammed.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/concurrency_groups/:concurrency_group_name?ahead_of_run=1953&ahead_of_job=1953"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: ahead_of_run
+      value: "1953"
+      description: |-
+        Filter to items ahead of this workflow run ID in the queue, plus the run itself.
+        Matches workflow-level concurrency and reusable-workflow leases held on behalf of
+        the run. Mutually exclusive with `ahead_of_job`.
+    - key: ahead_of_job
+      value: "1953"
+      description: |-
+        Filter to items ahead of this job ID in the queue, plus the job itself.
+        Matches job-level concurrency and reusable-workflow leases on the job's
+        ancestor paths. Mutually exclusive with `ahead_of_run`.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: concurrency_group_name
+      value: string
+      description: The name of the concurrency group.
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 1529,
+            "value": 2248
+          },
+          {
+            "code": "string",
+            "resource": "string",
+            "field": "string",
+            "message": "string",
+            "index": 6143,
+            "value": [
+              "string",
+              "string"
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "Validation Error",
+        "title": "Validation Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          }
+        },
+        "required": [
+          "message",
+          "documentation_url"
+        ]
+      }
+order: 3000

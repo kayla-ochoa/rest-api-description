@@ -1,0 +1,63 @@
+$kind: http-request
+description: |-
+  Sets the actions that are allowed in an organization. To use this endpoint, the organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see "[Set GitHub Actions permissions for an organization](#set-github-actions-permissions-for-an-organization)."
+
+  If the organization belongs to an enterprise that has `selected` actions set at the enterprise level, then you cannot override any of the enterprise's allowed actions settings.
+
+  To use the `patterns_allowed` setting for private repositories, the organization must belong to an enterprise. If the organization does not belong to an enterprise, then the `patterns_allowed` setting only applies to public repositories in the organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/permissions/selected-actions"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "github_owned_allowed": true,
+      "verified_allowed": false,
+      "patterns_allowed": [
+        "monalisa/octocat@*",
+        "docker/*"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "github_owned_allowed": {
+          "type": "boolean",
+          "description": "Whether GitHub-owned actions are allowed. For example, this includes the actions in the `actions` organization."
+        },
+        "verified_allowed": {
+          "type": "boolean",
+          "description": "Whether actions from GitHub Marketplace verified creators are allowed. Set to `true` to allow all actions by GitHub Marketplace verified creators."
+        },
+        "patterns_allowed": {
+          "type": "array",
+          "description": "Specifies a list of string-matching patterns to allow specific action(s) and reusable workflow(s). Wildcards, tags, and SHAs are allowed. For example, `monalisa/octocat@*`, `monalisa/octocat@v2`, `monalisa/*`.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+examples: ./.resources/Set allowed actions for an organization.resources/examples
+order: 2000

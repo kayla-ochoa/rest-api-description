@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/repository_invitations/:invitation_id"
+  method: DELETE
+  pathVariables:
+    - key: invitation_id
+      value: "5597"
+      description: The unique identifier of the invitation.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

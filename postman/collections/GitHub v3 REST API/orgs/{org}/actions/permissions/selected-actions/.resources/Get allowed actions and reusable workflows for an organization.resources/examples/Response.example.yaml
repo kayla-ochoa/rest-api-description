@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/permissions/selected-actions"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "github_owned_allowed": true,
+        "verified_allowed": false,
+        "patterns_allowed": [
+          "monalisa/octocat@*",
+          "docker/*"
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "github_owned_allowed": {
+            "type": "boolean",
+            "description": "Whether GitHub-owned actions are allowed. For example, this includes the actions in the `actions` organization."
+          },
+          "verified_allowed": {
+            "type": "boolean",
+            "description": "Whether actions from GitHub Marketplace verified creators are allowed. Set to `true` to allow all actions by GitHub Marketplace verified creators."
+          },
+          "patterns_allowed": {
+            "type": "array",
+            "description": "Specifies a list of string-matching patterns to allow specific action(s) and reusable workflow(s). Wildcards, tags, and SHAs are allowed. For example, `monalisa/octocat@*`, `monalisa/octocat@v2`, `monalisa/*`.",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+order: 1000

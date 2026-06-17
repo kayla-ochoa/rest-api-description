@@ -1,0 +1,330 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/meta"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "verifiable_password_authentication": true,
+        "ssh_key_fingerprints": {
+          "SHA256_RSA": 1234567890,
+          "SHA256_DSA": 1234567890,
+          "SHA256_ECDSA": 1234567890,
+          "SHA256_ED25519": 1234567890
+        },
+        "ssh_keys": [
+          "ssh-ed25519 ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "ecdsa-sha2-nistp256 ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "ssh-rsa ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        ],
+        "hooks": [
+          "192.0.2.1"
+        ],
+        "github_enterprise_importer": [
+          "192.0.2.1"
+        ],
+        "web": [
+          "192.0.2.1"
+        ],
+        "api": [
+          "192.0.2.1"
+        ],
+        "git": [
+          "192.0.2.1"
+        ],
+        "packages": [
+          "192.0.2.1"
+        ],
+        "pages": [
+          "192.0.2.1"
+        ],
+        "importer": [
+          "192.0.2.1"
+        ],
+        "actions": [
+          "192.0.2.1"
+        ],
+        "actions_macos": [
+          "192.0.2.1"
+        ],
+        "dependabot": [
+          "192.0.2.1"
+        ],
+        "copilot": [
+          "192.0.2.1"
+        ],
+        "domains": {
+          "website": [
+            "*.example.com"
+          ],
+          "codespaces": [
+            "*.example.com"
+          ],
+          "copilot": [
+            "*.example.com"
+          ],
+          "packages": [
+            "*.example.com"
+          ]
+        }
+      }
+    $type: |-
+      {
+        "description": "Api Overview",
+        "title": "Api Overview",
+        "type": "object",
+        "properties": {
+          "verifiable_password_authentication": {
+            "type": "boolean",
+            "example": true
+          },
+          "ssh_key_fingerprints": {
+            "type": "object",
+            "properties": {
+              "SHA256_RSA": {
+                "type": "string"
+              },
+              "SHA256_DSA": {
+                "type": "string"
+              },
+              "SHA256_ECDSA": {
+                "type": "string"
+              },
+              "SHA256_ED25519": {
+                "type": "string"
+              }
+            }
+          },
+          "ssh_keys": {
+            "type": "array",
+            "example": [
+              "ssh-ed25519 ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "hooks": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "github_enterprise_importer": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "web": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "api": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "git": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "packages": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "pages": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "importer": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions_macos": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "codespaces": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependabot": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "copilot": {
+            "type": "array",
+            "example": [
+              "192.0.2.1"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "domains": {
+            "type": "object",
+            "properties": {
+              "website": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": [
+                    "example.com"
+                  ]
+                }
+              },
+              "codespaces": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": [
+                    "example.com"
+                  ]
+                }
+              },
+              "copilot": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": [
+                    "example.com"
+                  ]
+                }
+              },
+              "packages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": [
+                    "example.com"
+                  ]
+                }
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": [
+                    "example.com"
+                  ]
+                }
+              },
+              "actions_inbound": {
+                "type": "object",
+                "properties": {
+                  "full_domains": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": [
+                        "example.com"
+                      ]
+                    }
+                  },
+                  "wildcard_domains": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": [
+                        "example.com"
+                      ]
+                    }
+                  }
+                }
+              },
+              "artifact_attestations": {
+                "type": "object",
+                "properties": {
+                  "trust_domain": {
+                    "type": "string",
+                    "example": [
+                      "example"
+                    ]
+                  },
+                  "services": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": [
+                        "example.com"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "verifiable_password_authentication"
+        ]
+      }
+order: 1000

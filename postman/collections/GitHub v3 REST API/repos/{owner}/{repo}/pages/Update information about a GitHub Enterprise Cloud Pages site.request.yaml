@@ -1,0 +1,65 @@
+$kind: http-request
+description: |-
+  Updates information for a GitHub Enterprise Cloud Pages site. For more information, see "[About GitHub Pages](/github/working-with-github-pages/about-github-pages).
+
+  The authenticated user must be a repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/pages"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "cname": "octocatblog.com",
+      "source": {
+        "branch": "main",
+        "path": "/"
+      }
+    }
+  $type: |-
+    {
+      "anyOf": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    }
+examples: ./.resources/Update information about a GitHub Enterprise Cloud Pages site.resources/examples
+order: 6000

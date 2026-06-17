@@ -1,0 +1,54 @@
+$kind: http-request
+description: |-
+  Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an enterprise, and sets
+  whether GitHub Actions can submit approving pull request reviews. For more information, see
+  "[Enforcing a policy for workflow permissions in your enterprise](https://docs.github.com/enterprise-cloud@latest/admin/policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise#enforcing-a-policy-for-workflow-permissions-in-your-enterprise)."
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/workflow"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "default_workflow_permissions": "read",
+      "can_approve_pull_request_reviews": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "default_workflow_permissions": {
+          "type": "string",
+          "enum": [
+            "read",
+            "write"
+          ],
+          "description": "The default workflow permissions granted to the GITHUB_TOKEN when running workflows."
+        },
+        "can_approve_pull_request_reviews": {
+          "type": "boolean",
+          "description": "Whether GitHub Actions can approve pull requests. Enabling this can be a security risk."
+        }
+      }
+    }
+examples: ./.resources/Set default workflow permissions for an enterprise.resources/examples
+order: 2000

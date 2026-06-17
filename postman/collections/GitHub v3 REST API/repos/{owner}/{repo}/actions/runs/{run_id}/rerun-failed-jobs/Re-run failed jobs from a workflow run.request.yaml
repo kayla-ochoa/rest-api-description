@@ -1,0 +1,74 @@
+$kind: http-request
+description: |-
+  Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id` of the workflow run.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/runs/:run_id/rerun-failed-jobs"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: run_id
+    value: "5597"
+    description: The unique identifier of the workflow run.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "value": null
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "enable_debug_logging": {
+          "type": "boolean",
+          "description": "Whether to enable debug logging for the re-run."
+        }
+      }
+    }
+examples: ./.resources/Re-run failed jobs from a workflow run.resources/examples
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: Gets the settings for whether workflows from fork pull requests can run on private repositories in an organization.
+url: "{{baseUrl}}/orgs/:org/actions/permissions/fork-pr-workflows-private-repos"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get private repo fork PR workflow settings for an organization.resources/examples
+order: 1000

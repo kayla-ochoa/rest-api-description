@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Lists the secret scanning pattern configurations for an organization.
+
+  Personal access tokens (classic) need the `read:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/secret-scanning/pattern-configurations"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List organization pattern configurations.resources/examples
+order: 1000

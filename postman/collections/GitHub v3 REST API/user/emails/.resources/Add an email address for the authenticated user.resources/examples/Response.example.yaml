@@ -1,0 +1,80 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/emails"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "emails": [
+          "octocat@github.com",
+          "mona@github.com",
+          "octocat@octocat.org"
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "email": "octocat@octocat.org",
+          "primary": false,
+          "verified": false,
+          "visibility": "public"
+        },
+        {
+          "email": "octocat@github.com",
+          "primary": false,
+          "verified": false,
+          "visibility": null
+        },
+        {
+          "email": "mona@github.com",
+          "primary": false,
+          "verified": false,
+          "visibility": null
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Email",
+          "title": "Email",
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "example": "octocat@github.com",
+              "format": "email"
+            },
+            "primary": {
+              "type": "boolean",
+              "example": true
+            },
+            "verified": {
+              "type": "boolean",
+              "example": true
+            },
+            "visibility": {
+              "type": "string",
+              "example": "public"
+            }
+          },
+          "required": [
+            "email",
+            "primary",
+            "verified",
+            "visibility"
+          ]
+        }
+      }
+order: 1000

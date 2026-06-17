@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/secret-scanning/pattern-configurations"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "pattern_config_version": "0ujsswThIGTUYm2K8FjOOfXtY1K",
+        "provider_pattern_settings": [
+          {
+            "token_type": "GITHUB_PERSONAL_ACCESS_TOKEN",
+            "push_protection_setting": "enabled"
+          }
+        ],
+        "custom_pattern_settings": [
+          {
+            "token_type": "cp_2",
+            "custom_pattern_version": "0ujsswThIGTUYm2K8FjOOfXtY1K",
+            "push_protection_setting": "enabled"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "pattern_config_version": "0ujsswThIGTUYm2K8FjOOfXtY1K"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "pattern_config_version": {
+            "type": "string",
+            "description": "The updated pattern configuration version."
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,61 @@
+$kind: http-request
+description: |-
+  Allows you to add a new gist with one or more files.
+
+  > [!NOTE]
+  > Don't name your files "gistfile" with a numerical suffix. This is the format of the automatic naming scheme that Gist uses internally.
+url: "{{baseUrl}}/gists"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "description": "Example of a gist",
+      "public": false,
+      "files": {
+        "README.md": {
+          "content": "Hello World"
+        }
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "example": "Example Ruby script",
+          "description": "Description of the gist"
+        },
+        "files": {
+          "type": "object",
+          "example": {
+            "hello.rb": {
+              "content": "puts \"Hello, World!\""
+            }
+          },
+          "description": "Names and content for the files that make up the gist"
+        },
+        "public": {
+          "oneOf": [
+            {
+              "type": "boolean",
+              "description": "Flag indicating whether the gist is public",
+              "example": true
+            },
+            {
+              "type": "string",
+              "example": "true"
+            }
+          ]
+        }
+      },
+      "required": [
+        "files"
+      ]
+    }
+examples: ./.resources/Create a gist.resources/examples
+order: 5000

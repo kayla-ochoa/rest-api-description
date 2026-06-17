@@ -1,0 +1,185 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/app/hook/deliveries/:delivery_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    delivery_id: "5597"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 12345678,
+        "guid": "0b989ba4-242f-11e5-81e1-c7b6966d2516",
+        "delivered_at": "2019-06-03T00:57:16Z",
+        "redelivery": false,
+        "duration": 0.27,
+        "status": "OK",
+        "status_code": 200,
+        "event": "issues",
+        "action": "opened",
+        "installation_id": 123,
+        "repository_id": 456,
+        "url": "https://www.example.com",
+        "throttled_at": "2019-06-03T00:57:16Z",
+        "request": {
+          "headers": {
+            "X-GitHub-Delivery": "0b989ba4-242f-11e5-81e1-c7b6966d2516",
+            "X-Hub-Signature-256": "sha256=6dcb09b5b57875f334f61aebed695e2e4193db5e",
+            "Accept": "*/*",
+            "X-GitHub-Hook-ID": "42",
+            "User-Agent": "GitHub-Hookshot/b8c71d8",
+            "X-GitHub-Event": "issues",
+            "X-GitHub-Hook-Installation-Target-ID": "123",
+            "X-GitHub-Hook-Installation-Target-Type": "repository",
+            "content-type": "application/json",
+            "X-Hub-Signature": "sha1=a84d88e7554fc1fa21bcbc4efae3c782a70d2b9d"
+          },
+          "payload": {
+            "action": "opened",
+            "issue": {
+              "body": "foo"
+            },
+            "repository": {
+              "id": 123
+            }
+          }
+        },
+        "response": {
+          "headers": {
+            "Content-Type": "text/html;charset=utf-8"
+          },
+          "payload": "ok"
+        }
+      }
+    $type: |-
+      {
+        "description": "Delivery made by a webhook.",
+        "title": "Webhook delivery",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 42,
+            "description": "Unique identifier of the delivery."
+          },
+          "guid": {
+            "type": "string",
+            "example": "58474f00-b361-11eb-836d-0e4f3503ccbe",
+            "description": "Unique identifier for the event (shared with all deliveries for all webhooks that subscribe to this event)."
+          },
+          "delivered_at": {
+            "type": "string",
+            "example": "2021-05-12T20:33:44Z",
+            "description": "Time when the delivery was delivered.",
+            "format": "date-time"
+          },
+          "redelivery": {
+            "type": "boolean",
+            "example": false,
+            "description": "Whether the delivery is a redelivery."
+          },
+          "duration": {
+            "type": "number",
+            "example": 0.03,
+            "description": "Time spent delivering."
+          },
+          "status": {
+            "type": "string",
+            "example": "failed to connect",
+            "description": "Description of the status of the attempted delivery"
+          },
+          "status_code": {
+            "type": "integer",
+            "example": 502,
+            "description": "Status code received when delivery was made."
+          },
+          "event": {
+            "type": "string",
+            "example": "issues",
+            "description": "The event that triggered the delivery."
+          },
+          "action": {
+            "type": "string",
+            "example": "opened",
+            "description": "The type of activity for the event that triggered the delivery."
+          },
+          "installation_id": {
+            "type": "integer",
+            "example": 123,
+            "description": "The id of the GitHub App installation associated with this event."
+          },
+          "repository_id": {
+            "type": "integer",
+            "example": 123,
+            "description": "The id of the repository associated with this event."
+          },
+          "throttled_at": {
+            "type": "string",
+            "example": "2021-05-12T20:33:44Z",
+            "description": "Time when the webhook delivery was throttled.",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "example": "https://www.example.com",
+            "description": "The URL target of the delivery."
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "object",
+                "description": "The request headers sent with the webhook delivery."
+              },
+              "payload": {
+                "type": "object",
+                "description": "The webhook payload."
+              }
+            },
+            "required": [
+              "headers",
+              "payload"
+            ]
+          },
+          "response": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "object",
+                "description": "The response headers received when the delivery was made."
+              },
+              "payload": {
+                "type": "string",
+                "description": "The response payload received."
+              }
+            },
+            "required": [
+              "headers",
+              "payload"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "guid",
+          "delivered_at",
+          "redelivery",
+          "duration",
+          "status",
+          "status_code",
+          "event",
+          "action",
+          "installation_id",
+          "repository_id",
+          "request",
+          "response"
+        ]
+      }
+order: 1000

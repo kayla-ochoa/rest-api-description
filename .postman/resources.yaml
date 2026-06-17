@@ -1,0 +1,12 @@
+workspace:
+  id: 510ad11f-6280-419b-916d-04a4881ebca7
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/GitHub v3 REST API: 52841263-68f81548-b61f-41f4-ab56-f66af75335ed
+  specs: {}
+
+localResources:
+  specs: []

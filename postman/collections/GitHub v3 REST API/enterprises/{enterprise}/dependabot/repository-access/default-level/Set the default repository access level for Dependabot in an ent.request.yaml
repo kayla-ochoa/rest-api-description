@@ -1,0 +1,55 @@
+$kind: http-request
+name: Set the default repository access level for Dependabot in an enterprise
+description: |-
+  Sets the default level of repository access Dependabot will have while performing an update across organizations in the enterprise. Available values are:
+  - 'public' - Dependabot will only have access to public repositories, unless access is explicitly granted to non-public repositories.
+  - 'internal' - Dependabot will only have access to public and internal repositories, unless access is explicitly granted to private repositories.
+
+  The authenticated user must be an enterprise owner to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/dependabot/repository-access/default-level"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "default_level": "public"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "default_level": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal"
+          ],
+          "example": "internal",
+          "description": "The default repository access level for Dependabot updates."
+        }
+      },
+      "required": [
+        "default_level"
+      ]
+    }
+examples: ./.resources/Set the default repository access level for Dependabot in an ent.resources/examples
+order: 1000

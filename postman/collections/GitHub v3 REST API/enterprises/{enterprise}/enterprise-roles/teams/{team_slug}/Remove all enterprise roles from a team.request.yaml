@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  Removes all assigned enterprise roles from a team in an enterprise.
+
+  > [!WARNING]
+  > This API is not available for Copilot Business for non-GHE.
+
+  To use this endpoint, the authenticated user must be one of:
+
+    - An administrator for the enterprise.
+    - A user, or a user on a team, with the fine-grained permission `write_enterprise_custom_enterprise_role` in the enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/enterprise-roles/teams/:team_slug"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: team_slug
+    value: string
+    description: The slug of the enterprise team name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove all enterprise roles from a team.resources/examples
+order: 2000

@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/code-scanning/alerts/:alert_number/autofix/commits"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: alert_number
+      value: "3336"
+      description: The number that identifies an alert. You can find this at the end of the URL for a code scanning alert within GitHub, and in the `number` field in the response from the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+  body:
+    type: json
+    content: |-
+      {
+        "target_ref": "refs/heads/fix-bug",
+        "message": "Let's fix this 🪲!"
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 5000

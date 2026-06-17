@@ -1,0 +1,71 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/teams/:team_slug/memberships/:username"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+  body:
+    type: json
+    content: |-
+      {
+        "role": "maintainer"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://api.github.com/teams/1/memberships/octocat",
+        "role": "member",
+        "state": "pending"
+      }
+    $type: |-
+      {
+        "description": "Team Membership",
+        "title": "Team Membership",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "maintainer"
+            ],
+            "example": "member",
+            "description": "The role of the user in the team."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "pending"
+            ],
+            "description": "The state of the user's membership in the team."
+          }
+        },
+        "required": [
+          "role",
+          "state",
+          "url"
+        ]
+      }
+order: 1000

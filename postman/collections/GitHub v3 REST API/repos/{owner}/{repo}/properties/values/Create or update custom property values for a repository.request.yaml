@@ -1,0 +1,94 @@
+$kind: http-request
+description: |-
+  Create new or update existing custom property values for a repository.
+  Using a value of `null` for a custom property will remove or 'unset' the property value from the repository.
+
+  Repository admins and other users with the repository-level "edit custom property values" fine-grained permission can use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/properties/values"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "properties": [
+        {
+          "property_name": "environment",
+          "value": "production"
+        },
+        {
+          "property_name": "service",
+          "value": "web"
+        },
+        {
+          "property_name": "team",
+          "value": "octocat"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "properties": {
+          "type": "array",
+          "description": "A list of custom property names and associated values to apply to the repositories.",
+          "items": {
+            "description": "Custom property name and associated value",
+            "title": "Custom Property Value",
+            "type": "object",
+            "properties": {
+              "property_name": {
+                "type": "string",
+                "description": "The name of the property"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "property_name",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "properties"
+      ]
+    }
+examples: ./.resources/Create or update custom property values for a repository.resources/examples
+order: 2000

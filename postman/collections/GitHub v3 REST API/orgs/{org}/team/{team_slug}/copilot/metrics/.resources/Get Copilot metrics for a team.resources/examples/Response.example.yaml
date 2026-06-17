@@ -1,0 +1,478 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/team/:team_slug/copilot/metrics?since=string&until=string&page=1&per_page=100"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: since
+      value: string
+      description: Show usage metrics since this date. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDTHH:MM:SSZ`). Maximum value is 100 days ago.
+    - key: until
+      value: string
+      description: Show usage metrics until this date. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDTHH:MM:SSZ`) and should not preceed the `since` date if it is passed.
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "100"
+      description: The number of days of metrics to display per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "date": "2024-06-24",
+          "total_active_users": 24,
+          "total_engaged_users": 20,
+          "copilot_ide_code_completions": {
+            "total_engaged_users": 20,
+            "languages": [
+              {
+                "name": "python",
+                "total_engaged_users": 10
+              },
+              {
+                "name": "ruby",
+                "total_engaged_users": 10
+              }
+            ],
+            "editors": [
+              {
+                "name": "vscode",
+                "total_engaged_users": 13,
+                "models": [
+                  {
+                    "name": "default",
+                    "is_custom_model": false,
+                    "custom_model_training_date": null,
+                    "total_engaged_users": 13,
+                    "languages": [
+                      {
+                        "name": "python",
+                        "total_engaged_users": 6,
+                        "total_code_suggestions": 249,
+                        "total_code_acceptances": 123,
+                        "total_code_lines_suggested": 225,
+                        "total_code_lines_accepted": 135
+                      },
+                      {
+                        "name": "ruby",
+                        "total_engaged_users": 7,
+                        "total_code_suggestions": 496,
+                        "total_code_acceptances": 253,
+                        "total_code_lines_suggested": 520,
+                        "total_code_lines_accepted": 270
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "neovim",
+                "total_engaged_users": 7,
+                "models": [
+                  {
+                    "name": "a-custom-model",
+                    "is_custom_model": true,
+                    "custom_model_training_date": "2024-02-01",
+                    "languages": [
+                      {
+                        "name": "typescript",
+                        "total_engaged_users": 3,
+                        "total_code_suggestions": 112,
+                        "total_code_acceptances": 56,
+                        "total_code_lines_suggested": 143,
+                        "total_code_lines_accepted": 61
+                      },
+                      {
+                        "name": "go",
+                        "total_engaged_users": 4,
+                        "total_code_suggestions": 132,
+                        "total_code_acceptances": 67,
+                        "total_code_lines_suggested": 154,
+                        "total_code_lines_accepted": 72
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "copilot_ide_chat": {
+            "total_engaged_users": 13,
+            "editors": [
+              {
+                "name": "vscode",
+                "total_engaged_users": 13,
+                "models": [
+                  {
+                    "name": "default",
+                    "is_custom_model": false,
+                    "custom_model_training_date": null,
+                    "total_engaged_users": 12,
+                    "total_chats": 45,
+                    "total_chat_insertion_events": 12,
+                    "total_chat_copy_events": 16
+                  },
+                  {
+                    "name": "a-custom-model",
+                    "is_custom_model": true,
+                    "custom_model_training_date": "2024-02-01",
+                    "total_engaged_users": 1,
+                    "total_chats": 10,
+                    "total_chat_insertion_events": 11,
+                    "total_chat_copy_events": 3
+                  }
+                ]
+              }
+            ]
+          },
+          "copilot_dotcom_chat": {
+            "total_engaged_users": 14,
+            "models": [
+              {
+                "name": "default",
+                "is_custom_model": false,
+                "custom_model_training_date": null,
+                "total_engaged_users": 14,
+                "total_chats": 38
+              }
+            ]
+          },
+          "copilot_dotcom_pull_requests": {
+            "total_engaged_users": 12,
+            "repositories": [
+              {
+                "name": "demo/repo1",
+                "total_engaged_users": 8,
+                "models": [
+                  {
+                    "name": "default",
+                    "is_custom_model": false,
+                    "custom_model_training_date": null,
+                    "total_pr_summaries_created": 6,
+                    "total_engaged_users": 8
+                  }
+                ]
+              },
+              {
+                "name": "demo/repo2",
+                "total_engaged_users": 4,
+                "models": [
+                  {
+                    "name": "a-custom-model",
+                    "is_custom_model": true,
+                    "custom_model_training_date": "2024-02-01",
+                    "total_pr_summaries_created": 10,
+                    "total_engaged_users": 4
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Copilot usage metrics for a given day.",
+          "title": "Copilot Usage Metrics",
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "The date for which the usage metrics are aggregated, in `YYYY-MM-DD` format.",
+              "format": "date"
+            },
+            "total_active_users": {
+              "type": "integer",
+              "description": "The total number of Copilot users with activity belonging to any Copilot feature, globally, for the given day. Includes passive activity such as receiving a code suggestion, as well as engagement activity such as accepting a code suggestion or prompting chat. Does not include authentication events. Is not limited to the individual features detailed on the endpoint."
+            },
+            "total_engaged_users": {
+              "type": "integer",
+              "description": "The total number of Copilot users who engaged with any Copilot feature, for the given day. Examples include but are not limited to accepting a code suggestion, prompting Copilot chat, or triggering a PR Summary. Does not include authentication events. Is not limited to the individual features detailed on the endpoint."
+            },
+            "copilot_ide_code_completions": {
+              "type": "object",
+              "description": "Usage metrics for Copilot editor code completions in the IDE.",
+              "properties": {
+                "total_engaged_users": {
+                  "type": "integer",
+                  "description": "Number of users who accepted at least one Copilot code suggestion, across all active editors. Includes both full and partial acceptances."
+                },
+                "languages": {
+                  "type": "array",
+                  "description": "Code completion metrics for active languages.",
+                  "items": {
+                    "description": "Usage metrics for a given language for the given editor for Copilot code completions.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Name of the language used for Copilot code completion suggestions."
+                      },
+                      "total_engaged_users": {
+                        "type": "integer",
+                        "description": "Number of users who accepted at least one Copilot code completion suggestion for the given language. Includes both full and partial acceptances."
+                      }
+                    }
+                  }
+                },
+                "editors": {
+                  "type": "array",
+                  "items": {
+                    "description": "Copilot code completion metrics for active editors.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Name of the given editor."
+                      },
+                      "total_engaged_users": {
+                        "type": "integer",
+                        "description": "Number of users who accepted at least one Copilot code completion suggestion for the given editor. Includes both full and partial acceptances."
+                      },
+                      "models": {
+                        "type": "array",
+                        "description": "List of model metrics for custom models and the default model.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the model used for Copilot code completion suggestions. If the default model is used will appear as 'default'."
+                            },
+                            "is_custom_model": {
+                              "type": "boolean",
+                              "description": "Indicates whether a model is custom or default."
+                            },
+                            "custom_model_training_date": {
+                              "type": "string",
+                              "description": "The training date for the custom model."
+                            },
+                            "total_engaged_users": {
+                              "type": "integer",
+                              "description": "Number of users who accepted at least one Copilot code completion suggestion for the given editor, for the given language and model. Includes both full and partial acceptances."
+                            },
+                            "languages": {
+                              "type": "array",
+                              "description": "Code completion metrics for active languages, for the given editor.",
+                              "items": {
+                                "description": "Usage metrics for a given language for the given editor for Copilot code completions.",
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "description": "Name of the language used for Copilot code completion suggestions, for the given editor."
+                                  },
+                                  "total_engaged_users": {
+                                    "type": "integer",
+                                    "description": "Number of users who accepted at least one Copilot code completion suggestion for the given editor, for the given language. Includes both full and partial acceptances."
+                                  },
+                                  "total_code_suggestions": {
+                                    "type": "integer",
+                                    "description": "The number of Copilot code suggestions generated for the given editor, for the given language."
+                                  },
+                                  "total_code_acceptances": {
+                                    "type": "integer",
+                                    "description": "The number of Copilot code suggestions accepted for the given editor, for the given language. Includes both full and partial acceptances."
+                                  },
+                                  "total_code_lines_suggested": {
+                                    "type": "integer",
+                                    "description": "The number of lines of code suggested by Copilot code completions for the given editor, for the given language."
+                                  },
+                                  "total_code_lines_accepted": {
+                                    "type": "integer",
+                                    "description": "The number of lines of code accepted from Copilot code suggestions for the given editor, for the given language."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "copilot_ide_chat": {
+              "type": "object",
+              "description": "Usage metrics for Copilot Chat in the IDE.",
+              "properties": {
+                "total_engaged_users": {
+                  "type": "integer",
+                  "description": "Total number of users who prompted Copilot Chat in the IDE."
+                },
+                "editors": {
+                  "type": "array",
+                  "items": {
+                    "description": "Copilot Chat metrics, for active editors.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Name of the given editor."
+                      },
+                      "total_engaged_users": {
+                        "type": "integer",
+                        "description": "The number of users who prompted Copilot Chat in the specified editor."
+                      },
+                      "models": {
+                        "type": "array",
+                        "description": "List of model metrics for custom models and the default model.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the model used for Copilot Chat. If the default model is used will appear as 'default'."
+                            },
+                            "is_custom_model": {
+                              "type": "boolean",
+                              "description": "Indicates whether a model is custom or default."
+                            },
+                            "custom_model_training_date": {
+                              "type": "string",
+                              "description": "The training date for the custom model."
+                            },
+                            "total_engaged_users": {
+                              "type": "integer",
+                              "description": "The number of users who prompted Copilot Chat in the given editor and model."
+                            },
+                            "total_chats": {
+                              "type": "integer",
+                              "description": "The total number of chats initiated by users in the given editor and model."
+                            },
+                            "total_chat_insertion_events": {
+                              "type": "integer",
+                              "description": "The number of times users accepted a code suggestion from Copilot Chat using the 'Insert Code' UI element, for the given editor."
+                            },
+                            "total_chat_copy_events": {
+                              "type": "integer",
+                              "description": "The number of times users copied a code suggestion from Copilot Chat using the keyboard, or the 'Copy' UI element, for the given editor."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "copilot_dotcom_chat": {
+              "type": "object",
+              "description": "Usage metrics for Copilot Chat in GitHub.com",
+              "properties": {
+                "total_engaged_users": {
+                  "type": "integer",
+                  "description": "Total number of users who prompted Copilot Chat on github.com at least once."
+                },
+                "models": {
+                  "type": "array",
+                  "description": "List of model metrics for a custom models and the default model.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Name of the model used for Copilot Chat. If the default model is used will appear as 'default'."
+                      },
+                      "is_custom_model": {
+                        "type": "boolean",
+                        "description": "Indicates whether a model is custom or default."
+                      },
+                      "custom_model_training_date": {
+                        "type": "string",
+                        "description": "The training date for the custom model (if applicable)."
+                      },
+                      "total_engaged_users": {
+                        "type": "integer",
+                        "description": "Total number of users who prompted Copilot Chat on github.com at least once for each model."
+                      },
+                      "total_chats": {
+                        "type": "integer",
+                        "description": "Total number of chats initiated by users on github.com."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "copilot_dotcom_pull_requests": {
+              "type": "object",
+              "description": "Usage metrics for Copilot for pull requests.",
+              "properties": {
+                "total_engaged_users": {
+                  "type": "integer",
+                  "description": "The number of users who used Copilot for Pull Requests on github.com to generate a pull request summary at least once."
+                },
+                "repositories": {
+                  "type": "array",
+                  "description": "Repositories in which users used Copilot for Pull Requests to generate pull request summaries",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Repository name"
+                      },
+                      "total_engaged_users": {
+                        "type": "integer",
+                        "description": "The number of users who generated pull request summaries using Copilot for Pull Requests in the given repository."
+                      },
+                      "models": {
+                        "type": "array",
+                        "description": "List of model metrics for custom models and the default model.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the model used for Copilot pull request summaries. If the default model is used will appear as 'default'."
+                            },
+                            "is_custom_model": {
+                              "type": "boolean",
+                              "description": "Indicates whether a model is custom or default."
+                            },
+                            "custom_model_training_date": {
+                              "type": "string",
+                              "description": "The training date for the custom model."
+                            },
+                            "total_pr_summaries_created": {
+                              "type": "integer",
+                              "description": "The number of pull request summaries generated using Copilot for Pull Requests in the given repository."
+                            },
+                            "total_engaged_users": {
+                              "type": "integer",
+                              "description": "The number of users who generated pull request summaries using Copilot for Pull Requests in the given repository and model."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "date"
+          ]
+        }
+      }
+order: 1000

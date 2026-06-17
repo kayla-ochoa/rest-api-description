@@ -1,0 +1,49 @@
+$kind: http-example
+name: Response
+request:
+  url: "{{baseUrl}}/users/:username/attestations/:subject_digest?per_page=30&before=string&after=string&predicate_type=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: before
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: after
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: predicate_type
+      value: string
+      description: |-
+        Optional filter for fetching attestations with a given predicate type.
+        This option accepts `provenance`, `sbom`, `release`, or freeform text
+        for custom predicate types.
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+    - key: subject_digest
+      value: string
+      description: Subject Digest
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "value": null
+      }
+    $type: |-
+      {
+        "description": "An object without any properties.",
+        "title": "Empty Object",
+        "type": "object",
+        "properties": {}
+      }
+order: 2000

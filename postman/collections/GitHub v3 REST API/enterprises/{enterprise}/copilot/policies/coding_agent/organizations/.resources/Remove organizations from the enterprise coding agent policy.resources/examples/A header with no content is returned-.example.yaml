@@ -1,0 +1,36 @@
+$kind: http-example
+name: A header with no content is returned.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/policies/coding_agent/organizations"
+  method: DELETE
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "organizations": [
+          "my-org-1",
+          "my-org-2"
+        ],
+        "custom_properties": [
+          {
+            "property_name": "department",
+            "values": [
+              "engineering",
+              "security"
+            ]
+          }
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,39 @@
+$kind: http-request
+description: Fetches the URL to a migration archive.
+url: "{{baseUrl}}/orgs/:org/migrations/:migration_id/archive"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: migration_id
+    value: "5597"
+    description: The unique identifier of the migration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Download an organization migration archive.resources/examples
+order: 1000

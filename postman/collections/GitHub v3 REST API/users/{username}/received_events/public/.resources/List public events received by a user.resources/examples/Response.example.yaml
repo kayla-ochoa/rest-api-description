@@ -1,0 +1,233 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:username/received_events/public?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "22249084964",
+          "type": "PushEvent",
+          "actor": {
+            "id": 583231,
+            "login": "octocat",
+            "display_login": "octocat",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/octocat",
+            "avatar_url": "https://avatars.githubusercontent.com/u/583231?v=4"
+          },
+          "repo": {
+            "id": 1296269,
+            "name": "octocat/Hello-World",
+            "url": "https://api.github.com/repos/octocat/Hello-World"
+          },
+          "payload": {
+            "repository_id": 1296269,
+            "push_id": 10115855396,
+            "ref": "refs/heads/master",
+            "head": "7a8f3ac80e2ad2f6842cb86f576d4bfe2c03e300",
+            "before": "883efe034920928c47fe18598c01249d1a9fdabd"
+          },
+          "public": true,
+          "created_at": "2022-06-09T12:47:28Z"
+        },
+        {
+          "id": "22196946742",
+          "type": "CreateEvent",
+          "actor": {
+            "id": 583231,
+            "login": "octocat",
+            "display_login": "octocat",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/octocat",
+            "avatar_url": "https://avatars.githubusercontent.com/u/583231?v=4"
+          },
+          "repo": {
+            "id": 1296269,
+            "name": "octocat/Hello-World",
+            "url": "https://api.github.com/repos/octocat/Hello-World"
+          },
+          "payload": {
+            "ref": "master",
+            "ref_type": "repository",
+            "full_ref": "refs/heads/master",
+            "master_branch": "master",
+            "description": null,
+            "pusher_type": "user"
+          },
+          "public": false,
+          "created_at": "2022-06-07T07:50:26Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Event",
+          "title": "Event",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "actor": {
+              "type": "object",
+              "title": "Actor",
+              "description": "Actor",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "login": {
+                  "type": "string"
+                },
+                "display_login": {
+                  "type": "string"
+                },
+                "gravatar_id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "avatar_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "id",
+                "login",
+                "gravatar_id",
+                "url",
+                "avatar_url"
+              ]
+            },
+            "repo": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "url"
+              ]
+            },
+            "org": {
+              "type": "object",
+              "title": "Actor",
+              "description": "Actor",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "login": {
+                  "type": "string"
+                },
+                "display_login": {
+                  "type": "string"
+                },
+                "gravatar_id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "avatar_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "id",
+                "login",
+                "gravatar_id",
+                "url",
+                "avatar_url"
+              ]
+            },
+            "payload": {
+              "type": "object",
+              "title": "CreateEvent",
+              "properties": {
+                "ref": {
+                  "type": "string"
+                },
+                "ref_type": {
+                  "type": "string"
+                },
+                "full_ref": {
+                  "type": "string"
+                },
+                "master_branch": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "pusher_type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ref",
+                "ref_type",
+                "full_ref",
+                "master_branch",
+                "pusher_type"
+              ]
+            },
+            "public": {
+              "type": "boolean"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "actor",
+            "repo",
+            "payload",
+            "public",
+            "created_at"
+          ]
+        }
+      }
+order: 1000

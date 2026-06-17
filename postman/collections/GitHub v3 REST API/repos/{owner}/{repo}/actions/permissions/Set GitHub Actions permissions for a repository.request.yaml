@@ -1,0 +1,78 @@
+$kind: http-request
+description: |-
+  Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions in the repository.
+
+  If the repository belongs to an organization or enterprise that has set restrictive permissions at the organization or enterprise levels, such as `allowed_actions` to `selected` actions, then you cannot override them for the repository.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/permissions"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "enabled": true,
+      "allowed_actions": "selected",
+      "sha_pinning_required": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether GitHub Actions is enabled on the repository."
+        },
+        "allowed_actions": {
+          "type": "string",
+          "enum": [
+            "all",
+            "local_only",
+            "selected"
+          ],
+          "description": "The permissions policy that controls the actions and reusable workflows that are allowed to run."
+        },
+        "sha_pinning_required": {
+          "type": "boolean",
+          "description": "Whether actions must be pinned to a full-length commit SHA."
+        }
+      },
+      "required": [
+        "enabled"
+      ]
+    }
+examples: ./.resources/Set GitHub Actions permissions for a repository.resources/examples
+order: 8000

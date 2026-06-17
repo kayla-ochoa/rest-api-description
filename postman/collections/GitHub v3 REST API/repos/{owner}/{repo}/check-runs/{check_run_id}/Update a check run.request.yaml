@@ -1,0 +1,118 @@
+$kind: http-request
+description: |-
+  Updates a check run for a specific commit in a repository.
+
+  > [!NOTE]
+  > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
+
+  OAuth apps and personal access tokens (classic) cannot use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/check-runs/:check_run_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: check_run_id
+    value: "5597"
+    description: The unique identifier of the check run.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "mighty_readme",
+      "started_at": "2018-05-04T01:14:52Z",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2018-05-04T01:14:52Z",
+      "output": {
+        "title": "Mighty Readme report",
+        "summary": "There are 0 failures, 2 warnings, and 1 notices.",
+        "text": "You may have some misspelled words on lines 2 and 4. You also may want to add a section in your README about how to install your app.",
+        "annotations": [
+          {
+            "path": "README.md",
+            "annotation_level": "warning",
+            "title": "Spell Checker",
+            "message": "Check your spelling for 'banaas'.",
+            "raw_details": "Do you mean 'bananas' or 'banana'?",
+            "start_line": 2,
+            "end_line": 2
+          },
+          {
+            "path": "README.md",
+            "annotation_level": "warning",
+            "title": "Spell Checker",
+            "message": "Check your spelling for 'aples'",
+            "raw_details": "Do you mean 'apples' or 'Naples'",
+            "start_line": 4,
+            "end_line": 4
+          }
+        ],
+        "images": [
+          {
+            "alt": "Super bananas",
+            "image_url": "http://example.com/images/42"
+          }
+        ]
+      }
+    }
+  $type: |-
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "required": [
+            "conclusion"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    }
+examples: ./.resources/Update a check run.resources/examples
+order: 4000

@@ -1,0 +1,163 @@
+$kind: http-request
+description: |-
+  Lists Dependabot alerts for repositories that are owned by the specified enterprise.
+
+  The authenticated user must be a member of the enterprise to use this endpoint.
+
+  Alerts are only returned for organizations in the enterprise for which you are an organization owner or a security manager. For more information about security managers, see "[Managing security managers in your organization](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/dependabot/alerts?classification=string&state=string&severity=string&ecosystem=string&package=string&epss_percentage=string&has=string&assignee=string&scope=runtime&sort=created&direction=desc&before=string&after=string&per_page=30"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: classification
+    value: string
+    description: |-
+      A comma-separated list of vulnerability classifications. If specified, only alerts for vulnerabilities with these classifications will be returned.
+
+      Can be: `malware`, `general`
+    $type: string
+  - key: state
+    value: string
+    description: |-
+      A comma-separated list of states. If specified, only alerts with these states will be returned.
+
+      Can be: `auto_dismissed`, `dismissed`, `fixed`, `open`
+    $type: string
+  - key: severity
+    value: string
+    description: |-
+      A comma-separated list of severities. If specified, only alerts with these severities will be returned.
+
+      Can be: `low`, `medium`, `high`, `critical`
+    $type: string
+  - key: ecosystem
+    value: string
+    description: |-
+      A comma-separated list of ecosystems. If specified, only alerts for these ecosystems will be returned.
+
+      Can be: `composer`, `go`, `maven`, `npm`, `nuget`, `pip`, `pub`, `rubygems`, `rust`
+    $type: string
+  - key: package
+    value: string
+    description: A comma-separated list of package names. If specified, only alerts for these packages will be returned.
+    $type: string
+  - key: epss_percentage
+    value: string
+    description: |-
+      CVE Exploit Prediction Scoring System (EPSS) percentage. Can be specified as:
+      - An exact number (`n`)
+      - Comparators such as `>n`, `<n`, `>=n`, `<=n`
+      - A range like `n..n`, where `n` is a number from 0.0 to 1.0
+
+      Filters the list of alerts based on EPSS percentages. If specified, only alerts with the provided EPSS percentages will be returned.
+    $type: string
+  - key: has
+    value: string
+    description: |-
+      Filters the list of alerts based on whether the alert has the given value. If specified, only alerts meeting this criterion will be returned.
+      Multiple `has` filters can be passed to filter for alerts that have all of the values. Currently, only `patch` is supported.
+    $type: string
+  - key: assignee
+    value: string
+    description: |-
+      Filter alerts by assignees.
+      Provide a comma-separated list of user handles (e.g., `octocat` or `octocat,hubot`) to return alerts assigned to any of the specified users.
+      Use `*` to list alerts with at least one assignee or `none` to list alerts with no assignees.
+    $type: string
+  - key: scope
+    value: runtime
+    description: The scope of the vulnerable dependency. If specified, only alerts with this scope will be returned.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "development",
+              "runtime"
+            ]
+          }
+        }
+      }
+  - key: sort
+    value: created
+    description: |-
+      The property by which to sort the results.
+      `created` means when the alert was created.
+      `updated` means when the alert's state last changed.
+      `epss_percentage` sorts alerts by the Exploit Prediction Scoring System (EPSS) percentage.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "created",
+            "enum": [
+              "created",
+              "updated",
+              "epss_percentage"
+            ]
+          }
+        }
+      }
+  - key: direction
+    value: desc
+    description: The direction to sort the results by.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      }
+  - key: before
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: after
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: string
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List Dependabot alerts for an enterprise.resources/examples
+order: 1000

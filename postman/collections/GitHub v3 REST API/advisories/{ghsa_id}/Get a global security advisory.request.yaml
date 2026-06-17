@@ -1,0 +1,24 @@
+$kind: http-request
+description: Gets a global security advisory using its GitHub Security Advisory (GHSA) identifier.
+url: "{{baseUrl}}/advisories/:ghsa_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: ghsa_id
+    value: string
+    description: The GHSA (GitHub Security Advisory) identifier of the advisory.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a global security advisory.resources/examples
+order: 1000

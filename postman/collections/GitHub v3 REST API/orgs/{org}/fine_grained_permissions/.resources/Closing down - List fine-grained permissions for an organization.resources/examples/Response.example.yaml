@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/fine_grained_permissions"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "name": "add_assignee",
+          "description": "Assign or remove a user"
+        },
+        {
+          "name": "remove_assignee",
+          "description": "Remove an assigned user"
+        },
+        {
+          "name": "add_label",
+          "description": "Add or remove a label"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A fine-grained permission that protects repository resources.",
+          "title": "Repository Fine-Grained Permission",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "description"
+          ]
+        }
+      }
+order: 1000

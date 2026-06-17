@@ -1,0 +1,8 @@
+$kind: http-request
+description: Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
+url: "{{baseUrl}}/user/interaction-limits"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get interaction restrictions for your public repositories.resources/examples
+order: 1000

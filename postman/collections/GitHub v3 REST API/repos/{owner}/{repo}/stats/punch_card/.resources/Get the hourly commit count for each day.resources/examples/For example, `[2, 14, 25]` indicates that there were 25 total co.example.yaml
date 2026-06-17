@@ -1,0 +1,52 @@
+$kind: http-example
+name: For example, `[2, 14, 25]` indicates that there were 25 total commits, during the 2:00pm hour on Tuesdays. All times are based on the time zone of individual commits.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/stats/punch_card"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          1,
+          43
+        ],
+        [
+          0,
+          2,
+          21
+        ]
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "description": "Code Frequency Stat",
+          "title": "Code Frequency Stat",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+order: 1000

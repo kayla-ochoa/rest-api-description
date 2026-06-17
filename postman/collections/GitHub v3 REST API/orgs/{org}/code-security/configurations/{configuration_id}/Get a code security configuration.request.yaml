@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Gets a code security configuration available in an organization.
+
+  The authenticated user must be an administrator or security manager for the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/code-security/configurations/:configuration_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: configuration_id
+    value: "5597"
+    description: The unique identifier of the code security configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a code security configuration.resources/examples
+order: 4000

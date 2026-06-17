@@ -1,0 +1,59 @@
+$kind: http-request
+description: Updates an existing cost center name.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers/:cost_center_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: cost_center_id
+    value: string
+    description: The unique identifier of the cost center
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "New Cost Center Name"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The new name for the cost center"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+examples: ./.resources/Update a cost center name.resources/examples
+order: 3000

@@ -1,0 +1,77 @@
+$kind: http-request
+description: |-
+  Creates an organization agent variable that you can reference in a GitHub Actions workflow.
+
+  Authenticated users must have collaborator access to a repository to create, update, or read variables.
+
+  OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/agents/variables"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "USERNAME",
+      "value": "octocat",
+      "visibility": "selected",
+      "selected_repository_ids": [
+        1296269,
+        1296280
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the variable."
+        },
+        "value": {
+          "type": "string",
+          "description": "The value of the variable."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "all",
+            "private",
+            "selected"
+          ],
+          "description": "The type of repositories in the organization that can access the variable. `selected` means only the repositories specified by `selected_repository_ids` can access the variable."
+        },
+        "selected_repository_ids": {
+          "type": "array",
+          "description": "An array of repository ids that can access the organization variable. You can only provide a list of repository ids when the `visibility` is set to `selected`.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "visibility"
+      ]
+    }
+examples: ./.resources/Create an organization variable.resources/examples
+order: 3000

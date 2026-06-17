@@ -1,0 +1,56 @@
+$kind: http-request
+description: |-
+  Codespaces for the specified users will no longer be billed to the organization.
+
+  To use this endpoint, the access settings for the organization must be set to `selected_members`.
+  For information on how to change this setting, see "[Manage access control for organization codespaces](https://docs.github.com/enterprise-cloud@latest/rest/codespaces/organizations#manage-access-control-for-organization-codespaces)."
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/codespaces/access/selected_users"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_usernames": [
+        "johnDoe",
+        "atomIO"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_usernames": {
+          "type": "array",
+          "description": "The usernames of the organization members and outside collaborators whose codespaces should not be billed to the organization.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "selected_usernames"
+      ]
+    }
+examples: ./.resources/Remove users from Codespaces access for an organization.resources/examples
+order: 2000

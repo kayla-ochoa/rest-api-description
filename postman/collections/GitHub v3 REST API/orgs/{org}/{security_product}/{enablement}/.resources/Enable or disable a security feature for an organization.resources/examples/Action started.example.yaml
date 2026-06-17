@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/:security_product/:enablement"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: security_product
+      value: secret_scanning_push_protection
+      description: The security feature to enable or disable.
+    - key: enablement
+      value: enable_all
+      description: |-
+        The action to take.
+
+        `enable_all` means to enable the specified security feature for all repositories in the organization.
+        `disable_all` means to disable the specified security feature for all repositories in the organization.
+  body:
+    type: json
+    content: |-
+      {
+        "value": null
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

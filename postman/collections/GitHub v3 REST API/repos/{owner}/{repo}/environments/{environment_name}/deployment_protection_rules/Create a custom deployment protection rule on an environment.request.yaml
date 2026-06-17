@@ -1,0 +1,78 @@
+$kind: http-request
+description: |-
+  Enable a custom deployment protection rule for an environment.
+
+  The authenticated user must have admin or owner permissions to the repository to use this endpoint.
+
+  For more information about the app that is providing this custom deployment rule, see the [documentation for the `GET /apps/{app_slug}` endpoint](https://docs.github.com/enterprise-cloud@latest/rest/apps/apps#get-an-app), as well as the [guide to creating custom deployment protection rules](https://docs.github.com/enterprise-cloud@latest/actions/managing-workflow-runs-and-deployments/managing-deployments/creating-custom-deployment-protection-rules).
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/environments/:environment_name/deployment_protection_rules"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: environment_name
+    value: string
+    description: The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with `%2F`.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "integration_id": 5
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "integration_id": {
+          "type": "integer",
+          "description": "The ID of the custom app that will be enabled on the environment."
+        }
+      }
+    }
+examples: ./.resources/Create a custom deployment protection rule on an environment.resources/examples
+order: 4000

@@ -1,0 +1,162 @@
+$kind: http-request
+description: |-
+  List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example, you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using parameters, see [Parameters](https://docs.github.com/enterprise-cloud@latest/rest/guides/getting-started-with-the-rest-api#parameters).
+
+  Anyone with read access to the repository can use this endpoint
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+
+  This endpoint will return up to 1,000 results for each search when using the following parameters: `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/workflows/:workflow_id/runs?actor=string&branch=string&event=string&status=cancelled&per_page=30&page=1&created=1983-09-25T03:38:29.269Z&exclude_pull_requests=false&check_suite_id=5597&head_sha=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: actor
+    value: string
+    description: Returns someone's workflow runs. Use the login for the user who created the `push` associated with the check suite or workflow run.
+    $type: string
+  - key: branch
+    value: string
+    description: Returns workflow runs associated with a branch. Use the name of the branch of the `push`.
+    $type: string
+  - key: event
+    value: string
+    description: Returns workflow run triggered by the event you specify. For example, `push`, `pull_request` or `issue`. For more information, see "[Events that trigger workflows](https://docs.github.com/enterprise-cloud@latest/actions/automating-your-workflow-with-github-actions/events-that-trigger-workflows)."
+    $type: string
+  - key: status
+    value: cancelled
+    description: Returns workflow runs with the check run `status` or `conclusion` that you specify. For example, a conclusion can be `success` or a status can be `in_progress`. Only GitHub Actions can set a status of `waiting`, `pending`, or `requested`.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "action_required",
+              "cancelled",
+              "failure",
+              "neutral",
+              "skipped",
+              "stale",
+              "success",
+              "timed_out",
+              "in_progress",
+              "queued",
+              "requested",
+              "waiting",
+              "pending"
+            ]
+          }
+        }
+      }
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+  - key: created
+    value: 1983-09-25T03:38:29.269Z
+    description: Returns workflow runs created within the given date-time range. For more information on the syntax, see "[Understanding the search syntax](https://docs.github.com/enterprise-cloud@latest/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+  - key: exclude_pull_requests
+    value: "false"
+    description: If `true` pull requests are omitted from the response (empty array).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+  - key: check_suite_id
+    value: "5597"
+    description: Returns workflow runs with the `check_suite_id` that you specify.
+    $type: integer
+  - key: head_sha
+    value: string
+    description: Only returns workflow runs that are associated with the specified `head_sha`.
+    $type: string
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: workflow_id
+    value: "5597"
+    description: The ID of the workflow. You can also pass the workflow file name as a string.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List workflow runs for a workflow.resources/examples
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/app/hook/deliveries/:delivery_id/attempts"
+  method: POST
+  headers:
+    Accept: application/json
+  pathVariables:
+    delivery_id: "5597"
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "value": null
+      }
+    $type: |-
+      {
+        "type": "object"
+      }
+order: 1000

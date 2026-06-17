@@ -1,0 +1,28 @@
+$kind: http-request
+name: Get list of conflicting packages during Docker migration for organization
+description: |-
+  Lists all packages that are in a specific organization, are readable by the requesting user, and that encountered a conflict during a Docker migration.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/docker/conflicts"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get list of conflicting packages during Docker migration for org.resources/examples
+order: 1000

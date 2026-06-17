@@ -1,0 +1,83 @@
+$kind: http-request
+description: You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
+url: "{{baseUrl}}/repos/:owner/:repo/issues/:issue_number/sub_issues/priority"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: issue_number
+    value: "5597"
+    description: The number that identifies the issue.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "sub_issue_id": 6,
+      "after_id": 5
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "sub_issue_id": {
+          "type": "integer",
+          "description": "The id of the sub-issue to reprioritize"
+        },
+        "after_id": {
+          "type": "integer",
+          "description": "The id of the sub-issue to be prioritized after (either positional argument after OR before should be specified)."
+        },
+        "before_id": {
+          "type": "integer",
+          "description": "The id of the sub-issue to be prioritized before (either positional argument after OR before should be specified)."
+        }
+      },
+      "required": [
+        "sub_issue_id"
+      ]
+    }
+examples: ./.resources/Reprioritize sub-issue.resources/examples
+order: 1000

@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Returns a token that you can pass to the `config` script. The token expires after one hour.
+
+  Example using registration token:
+
+  Configure your self-hosted runner, replacing `TOKEN` with the registration token provided by this endpoint.
+
+  ```
+  ./config.sh --url https://github.com/enterprises/octo-enterprise --token TOKEN
+  ```
+
+  OAuth app tokens and personal access tokens (classic) need the `manage_runners:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/runners/registration-token"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Create a registration token for an enterprise.resources/examples
+order: 1000

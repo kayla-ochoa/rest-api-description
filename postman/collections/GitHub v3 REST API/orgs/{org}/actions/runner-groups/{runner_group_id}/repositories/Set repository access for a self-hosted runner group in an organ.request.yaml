@@ -1,0 +1,69 @@
+$kind: http-request
+name: Set repository access for a self-hosted runner group in an organization
+description: |-
+  Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/runner-groups/:runner_group_id/repositories"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: runner_group_id
+    value: "5597"
+    description: Unique identifier of the self-hosted runner group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_repository_ids": [
+        32,
+        91
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_repository_ids": {
+          "type": "array",
+          "description": "List of repository IDs that can access the runner group.",
+          "items": {
+            "type": "integer",
+            "description": "Unique identifier of the repository."
+          }
+        }
+      },
+      "required": [
+        "selected_repository_ids"
+      ]
+    }
+examples: ./.resources/Set repository access for a self-hosted runner group in an organ.resources/examples
+order: 3000

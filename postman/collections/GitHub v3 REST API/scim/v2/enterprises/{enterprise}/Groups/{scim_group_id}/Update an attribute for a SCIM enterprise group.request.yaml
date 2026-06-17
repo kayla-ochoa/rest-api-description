@@ -1,0 +1,107 @@
+$kind: http-request
+description: |-
+  Update a provisioned group’s individual attributes.
+
+  To modify a group's values, you'll need to use a specific Operations JSON format which must include at least one of the following operations: add, remove, or replace. For examples and more information on this SCIM format, consult the [SCIM specification](https://tools.ietf.org/html/rfc7644#section-3.5.2). The update function can also be used to add group memberships.
+
+  You can submit group memberships individually or in batches for improved efficiency.
+
+  > [!NOTE]
+  > Memberships are referenced via a local user id. Ensure users are created before referencing them here.
+url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Groups/:scim_group_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/scim+json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_group_id
+    value: 7fce0092-d52e-4f76-b727-3955bd72c939
+    description: A unique identifier of the SCIM group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "7fce0092-d52e-4f76-b727-3955bd72c939"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+      ],
+      "Operations": [
+        {
+          "op": "replace",
+          "path": "displayName",
+          "value": "Employees"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "Operations": {
+          "type": "array",
+          "description": "patch operations list",
+          "items": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "add",
+                  "replace",
+                  "remove"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "description": "Corresponding 'value' of that field specified by 'path'"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          }
+        },
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "Operations",
+        "schemas"
+      ]
+    }
+examples: ./.resources/Update an attribute for a SCIM enterprise group.resources/examples
+order: 3000

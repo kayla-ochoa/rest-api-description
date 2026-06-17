@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Gets a hosted compute network configuration configured in an organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/settings/network-configurations/:network_configuration_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: network_configuration_id
+    value: string
+    description: Unique identifier of the hosted compute network configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a hosted compute network configuration for an organization.resources/examples
+order: 1000

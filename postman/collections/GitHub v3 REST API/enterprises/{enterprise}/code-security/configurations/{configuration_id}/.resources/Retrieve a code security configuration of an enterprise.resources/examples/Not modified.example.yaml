@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/code-security/configurations/:configuration_id"
+  method: GET
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: configuration_id
+      value: "5597"
+      description: The unique identifier of the code security configuration.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

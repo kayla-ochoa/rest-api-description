@@ -1,0 +1,41 @@
+$kind: http-request
+name: Delete a hosted compute network configuration from an organization
+description: |-
+  Deletes a hosted compute network configuration from an organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:network_configurations` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/settings/network-configurations/:network_configuration_id"
+method: DELETE
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: network_configuration_id
+    value: string
+    description: Unique identifier of the hosted compute network configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a hosted compute network configuration from an organizati.resources/examples
+order: 3000

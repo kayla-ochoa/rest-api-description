@@ -1,0 +1,104 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/org-properties/values?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "organization_id": 1296269,
+          "organization_login": "Hello-World",
+          "properties": [
+            {
+              "property_name": "environment",
+              "value": "production"
+            },
+            {
+              "property_name": "service",
+              "value": "web"
+            },
+            {
+              "property_name": "team",
+              "value": "octocat"
+            }
+          ]
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "List of custom property values for an organization",
+          "title": "Enterprise Organization Custom Property Values",
+          "type": "object",
+          "properties": {
+            "organization_id": {
+              "type": "integer",
+              "example": 1296269
+            },
+            "organization_login": {
+              "type": "string",
+              "example": "Hello-World"
+            },
+            "properties": {
+              "type": "array",
+              "description": "List of custom property names and associated values",
+              "items": {
+                "description": "Custom property name and associated value",
+                "title": "Custom Property Value",
+                "type": "object",
+                "properties": {
+                  "property_name": {
+                    "type": "string",
+                    "description": "The name of the property"
+                  },
+                  "value": {
+                    "description": "The value assigned to the property",
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "property_name",
+                  "value"
+                ]
+              }
+            }
+          },
+          "required": [
+            "organization_id",
+            "organization_login",
+            "properties"
+          ]
+        }
+      }
+order: 1000

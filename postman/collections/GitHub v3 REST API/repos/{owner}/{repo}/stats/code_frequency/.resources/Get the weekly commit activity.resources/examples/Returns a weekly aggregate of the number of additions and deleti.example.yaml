@@ -1,0 +1,42 @@
+$kind: http-example
+name: Returns a weekly aggregate of the number of additions and deletions pushed to a repository.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/stats/code_frequency"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        [
+          1302998400,
+          1124,
+          -435
+        ]
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "description": "Code Frequency Stat",
+          "title": "Code Frequency Stat",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+order: 1000

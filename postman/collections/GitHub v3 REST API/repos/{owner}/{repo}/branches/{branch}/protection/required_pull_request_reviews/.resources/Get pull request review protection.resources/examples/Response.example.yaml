@@ -1,0 +1,1310 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/branches/:branch/protection/required_pull_request_reviews"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: branch
+      value: string
+      description: The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use [the GraphQL API](https://docs.github.com/enterprise-cloud@latest/graphql).
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_pull_request_reviews",
+        "dismissal_restrictions": {
+          "url": "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/dismissal_restrictions",
+          "users_url": "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/dismissal_restrictions/users",
+          "teams_url": "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/dismissal_restrictions/teams",
+          "users": [
+            {
+              "login": "octocat",
+              "id": 1,
+              "node_id": "MDQ6VXNlcjE=",
+              "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/octocat",
+              "html_url": "https://github.com/octocat",
+              "followers_url": "https://api.github.com/users/octocat/followers",
+              "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+              "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+              "organizations_url": "https://api.github.com/users/octocat/orgs",
+              "repos_url": "https://api.github.com/users/octocat/repos",
+              "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/octocat/received_events",
+              "type": "User",
+              "site_admin": false
+            }
+          ],
+          "teams": [
+            {
+              "id": 1,
+              "node_id": "MDQ6VGVhbTE=",
+              "url": "https://api.github.com/teams/1",
+              "html_url": "https://github.com/orgs/github/teams/justice-league",
+              "name": "Justice League",
+              "slug": "justice-league",
+              "description": "A great team.",
+              "privacy": "closed",
+              "notification_setting": "notifications_enabled",
+              "permission": "admin",
+              "members_url": "https://api.github.com/teams/1/members{/member}",
+              "repositories_url": "https://api.github.com/teams/1/repos",
+              "parent": null
+            }
+          ],
+          "apps": [
+            {
+              "id": 1,
+              "slug": "octoapp",
+              "node_id": "MDExOkludGVncmF0aW9uMQ==",
+              "owner": {
+                "login": "github",
+                "id": 1,
+                "node_id": "MDEyOk9yZ2FuaXphdGlvbjE=",
+                "url": "https://api.github.com/orgs/github",
+                "repos_url": "https://api.github.com/orgs/github/repos",
+                "events_url": "https://api.github.com/orgs/github/events",
+                "hooks_url": "https://api.github.com/orgs/github/hooks",
+                "issues_url": "https://api.github.com/orgs/github/issues",
+                "members_url": "https://api.github.com/orgs/github/members{/member}",
+                "public_members_url": "https://api.github.com/orgs/github/public_members{/member}",
+                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+                "description": "A great organization"
+              },
+              "name": "Octocat App",
+              "description": "",
+              "external_url": "https://example.com",
+              "html_url": "https://github.com/apps/octoapp",
+              "created_at": "2017-07-08T16:18:44-04:00",
+              "updated_at": "2017-07-08T16:18:44-04:00",
+              "permissions": {
+                "metadata": "read",
+                "contents": "read",
+                "issues": "write",
+                "single_file": "write"
+              },
+              "events": [
+                "push",
+                "pull_request"
+              ]
+            }
+          ]
+        },
+        "dismiss_stale_reviews": true,
+        "require_code_owner_reviews": true,
+        "required_approving_review_count": 2,
+        "require_last_push_approval": true
+      }
+    $type: |-
+      {
+        "description": "Protected Branch Pull Request Review",
+        "title": "Protected Branch Pull Request Review",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/dismissal_restrictions",
+            "format": "uri"
+          },
+          "dismissal_restrictions": {
+            "type": "object",
+            "properties": {
+              "users": {
+                "type": "array",
+                "description": "The list of users with review dismissal access.",
+                "items": {
+                  "description": "A GitHub user.",
+                  "title": "Simple User",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string",
+                      "example": "octocat"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1,
+                      "format": "int64"
+                    },
+                    "node_id": {
+                      "type": "string",
+                      "example": "MDQ6VXNlcjE="
+                    },
+                    "avatar_url": {
+                      "type": "string",
+                      "example": "https://github.com/images/error/octocat_happy.gif",
+                      "format": "uri"
+                    },
+                    "gravatar_id": {
+                      "type": "string",
+                      "example": "41d064eb2195891e12d0413f63227ea7"
+                    },
+                    "url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat",
+                      "format": "uri"
+                    },
+                    "followers_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/followers",
+                      "format": "uri"
+                    },
+                    "following_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/following{/other_user}"
+                    },
+                    "gists_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                    },
+                    "starred_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                    },
+                    "subscriptions_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/subscriptions",
+                      "format": "uri"
+                    },
+                    "organizations_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/orgs",
+                      "format": "uri"
+                    },
+                    "repos_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/repos",
+                      "format": "uri"
+                    },
+                    "events_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/events{/privacy}"
+                    },
+                    "received_events_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/received_events",
+                      "format": "uri"
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "User"
+                    },
+                    "site_admin": {
+                      "type": "boolean"
+                    },
+                    "starred_at": {
+                      "type": "string",
+                      "example": "\"2020-07-09T00:17:55Z\""
+                    },
+                    "user_view_type": {
+                      "type": "string",
+                      "example": "public"
+                    }
+                  },
+                  "required": [
+                    "avatar_url",
+                    "events_url",
+                    "followers_url",
+                    "following_url",
+                    "gists_url",
+                    "gravatar_id",
+                    "html_url",
+                    "id",
+                    "node_id",
+                    "login",
+                    "organizations_url",
+                    "received_events_url",
+                    "repos_url",
+                    "site_admin",
+                    "starred_url",
+                    "subscriptions_url",
+                    "type",
+                    "url"
+                  ]
+                }
+              },
+              "teams": {
+                "type": "array",
+                "description": "The list of teams with review dismissal access.",
+                "items": {
+                  "description": "Groups of organization members that gives permissions on specified repositories.",
+                  "title": "Team",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "node_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "slug": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "privacy": {
+                      "type": "string"
+                    },
+                    "notification_setting": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    },
+                    "permissions": {
+                      "type": "object",
+                      "properties": {
+                        "pull": {
+                          "type": "boolean"
+                        },
+                        "triage": {
+                          "type": "boolean"
+                        },
+                        "push": {
+                          "type": "boolean"
+                        },
+                        "maintain": {
+                          "type": "boolean"
+                        },
+                        "admin": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "pull",
+                        "triage",
+                        "push",
+                        "maintain",
+                        "admin"
+                      ]
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/orgs/rails/teams/core",
+                      "format": "uri"
+                    },
+                    "members_url": {
+                      "type": "string"
+                    },
+                    "repositories_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "enterprise",
+                        "organization"
+                      ],
+                      "description": "The ownership type of the team"
+                    },
+                    "organization_id": {
+                      "type": "integer",
+                      "example": 37,
+                      "description": "Unique identifier of the organization to which this team belongs"
+                    },
+                    "enterprise_id": {
+                      "type": "integer",
+                      "example": 42,
+                      "description": "Unique identifier of the enterprise to which this team belongs"
+                    },
+                    "parent": {
+                      "type": "object",
+                      "title": "Team Simple",
+                      "description": "Groups of organization members that gives permissions on specified repositories.",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 1,
+                          "description": "Unique identifier of the team"
+                        },
+                        "node_id": {
+                          "type": "string",
+                          "example": "MDQ6VGVhbTE="
+                        },
+                        "url": {
+                          "type": "string",
+                          "example": "https://api.github.com/organizations/1/team/1",
+                          "description": "URL for the team",
+                          "format": "uri"
+                        },
+                        "members_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/organizations/1/team/1/members{/member}"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Justice League",
+                          "description": "Name of the team"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "A great team.",
+                          "description": "Description of the team"
+                        },
+                        "permission": {
+                          "type": "string",
+                          "example": "admin",
+                          "description": "Permission that the team will have for its repositories"
+                        },
+                        "privacy": {
+                          "type": "string",
+                          "example": "closed",
+                          "description": "The level of privacy this team should have"
+                        },
+                        "notification_setting": {
+                          "type": "string",
+                          "example": "notifications_enabled",
+                          "description": "The notification setting the team has set"
+                        },
+                        "html_url": {
+                          "type": "string",
+                          "example": "https://github.com/orgs/rails/teams/core",
+                          "format": "uri"
+                        },
+                        "repositories_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/organizations/1/team/1/repos",
+                          "format": "uri"
+                        },
+                        "slug": {
+                          "type": "string",
+                          "example": "justice-league"
+                        },
+                        "ldap_dn": {
+                          "type": "string",
+                          "example": "uid=example,ou=users,dc=github,dc=com",
+                          "description": "Distinguished Name (DN) that team maps to within LDAP environment"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "enterprise",
+                            "organization"
+                          ],
+                          "description": "The ownership type of the team"
+                        },
+                        "organization_id": {
+                          "type": "integer",
+                          "example": 37,
+                          "description": "Unique identifier of the organization to which this team belongs"
+                        },
+                        "enterprise_id": {
+                          "type": "integer",
+                          "example": 42,
+                          "description": "Unique identifier of the enterprise to which this team belongs"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "node_id",
+                        "url",
+                        "members_url",
+                        "name",
+                        "description",
+                        "permission",
+                        "html_url",
+                        "repositories_url",
+                        "slug",
+                        "type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "node_id",
+                    "url",
+                    "members_url",
+                    "name",
+                    "description",
+                    "permission",
+                    "html_url",
+                    "repositories_url",
+                    "slug",
+                    "parent",
+                    "type"
+                  ]
+                }
+              },
+              "apps": {
+                "type": "array",
+                "description": "The list of apps with review dismissal access.",
+                "items": {
+                  "description": "GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub.",
+                  "title": "GitHub app",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 37,
+                      "description": "Unique identifier of the GitHub app"
+                    },
+                    "slug": {
+                      "type": "string",
+                      "example": "probot-owners",
+                      "description": "The slug name of the GitHub app"
+                    },
+                    "node_id": {
+                      "type": "string",
+                      "example": "MDExOkludGVncmF0aW9uMQ=="
+                    },
+                    "client_id": {
+                      "type": "string",
+                      "example": "\"Iv1.25b5d1e65ffc4022\""
+                    },
+                    "owner": {
+                      "type": "object",
+                      "title": "Simple User",
+                      "description": "A GitHub user.",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "login": {
+                          "type": "string",
+                          "example": "octocat"
+                        },
+                        "id": {
+                          "type": "integer",
+                          "example": 1,
+                          "format": "int64"
+                        },
+                        "node_id": {
+                          "type": "string",
+                          "example": "MDQ6VXNlcjE="
+                        },
+                        "avatar_url": {
+                          "type": "string",
+                          "example": "https://github.com/images/error/octocat_happy.gif",
+                          "format": "uri"
+                        },
+                        "gravatar_id": {
+                          "type": "string",
+                          "example": "41d064eb2195891e12d0413f63227ea7"
+                        },
+                        "url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat",
+                          "format": "uri"
+                        },
+                        "html_url": {
+                          "type": "string",
+                          "example": "https://github.com/octocat",
+                          "format": "uri"
+                        },
+                        "followers_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/followers",
+                          "format": "uri"
+                        },
+                        "following_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/following{/other_user}"
+                        },
+                        "gists_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                        },
+                        "starred_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                        },
+                        "subscriptions_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/subscriptions",
+                          "format": "uri"
+                        },
+                        "organizations_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/orgs",
+                          "format": "uri"
+                        },
+                        "repos_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/repos",
+                          "format": "uri"
+                        },
+                        "events_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/events{/privacy}"
+                        },
+                        "received_events_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/received_events",
+                          "format": "uri"
+                        },
+                        "type": {
+                          "type": "string",
+                          "example": "User"
+                        },
+                        "site_admin": {
+                          "type": "boolean"
+                        },
+                        "starred_at": {
+                          "type": "string",
+                          "example": "\"2020-07-09T00:17:55Z\""
+                        },
+                        "user_view_type": {
+                          "type": "string",
+                          "example": "public"
+                        }
+                      },
+                      "required": [
+                        "avatar_url",
+                        "events_url",
+                        "followers_url",
+                        "following_url",
+                        "gists_url",
+                        "gravatar_id",
+                        "html_url",
+                        "id",
+                        "node_id",
+                        "login",
+                        "organizations_url",
+                        "received_events_url",
+                        "repos_url",
+                        "site_admin",
+                        "starred_url",
+                        "subscriptions_url",
+                        "type",
+                        "url"
+                      ]
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Probot Owners",
+                      "description": "The name of the GitHub app"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "The description of the app."
+                    },
+                    "external_url": {
+                      "type": "string",
+                      "example": "https://example.com",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/apps/super-ci",
+                      "format": "uri"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "2017-07-08T16:18:44-04:00",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "example": "2017-07-08T16:18:44-04:00",
+                      "format": "date-time"
+                    },
+                    "permissions": {
+                      "type": "object",
+                      "example": {
+                        "issues": "read",
+                        "deployments": "write"
+                      },
+                      "description": "The set of permissions for the GitHub app",
+                      "properties": {
+                        "issues": {
+                          "type": "string"
+                        },
+                        "checks": {
+                          "type": "string"
+                        },
+                        "metadata": {
+                          "type": "string"
+                        },
+                        "contents": {
+                          "type": "string"
+                        },
+                        "deployments": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "events": {
+                      "type": "array",
+                      "example": [
+                        "label",
+                        "deployment"
+                      ],
+                      "description": "The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta` events are not included because they are global events and not specific to an installation.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installations_count": {
+                      "type": "integer",
+                      "example": 5,
+                      "description": "The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "node_id",
+                    "owner",
+                    "name",
+                    "description",
+                    "external_url",
+                    "html_url",
+                    "created_at",
+                    "updated_at",
+                    "permissions",
+                    "events"
+                  ]
+                }
+              },
+              "url": {
+                "type": "string",
+                "example": "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions\""
+              },
+              "users_url": {
+                "type": "string",
+                "example": "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions/users\""
+              },
+              "teams_url": {
+                "type": "string",
+                "example": "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions/teams\""
+              }
+            }
+          },
+          "bypass_pull_request_allowances": {
+            "type": "object",
+            "description": "Allow specific users, teams, or apps to bypass pull request requirements.",
+            "properties": {
+              "users": {
+                "type": "array",
+                "description": "The list of users allowed to bypass pull request requirements.",
+                "items": {
+                  "description": "A GitHub user.",
+                  "title": "Simple User",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string",
+                      "example": "octocat"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1,
+                      "format": "int64"
+                    },
+                    "node_id": {
+                      "type": "string",
+                      "example": "MDQ6VXNlcjE="
+                    },
+                    "avatar_url": {
+                      "type": "string",
+                      "example": "https://github.com/images/error/octocat_happy.gif",
+                      "format": "uri"
+                    },
+                    "gravatar_id": {
+                      "type": "string",
+                      "example": "41d064eb2195891e12d0413f63227ea7"
+                    },
+                    "url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat",
+                      "format": "uri"
+                    },
+                    "followers_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/followers",
+                      "format": "uri"
+                    },
+                    "following_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/following{/other_user}"
+                    },
+                    "gists_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                    },
+                    "starred_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                    },
+                    "subscriptions_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/subscriptions",
+                      "format": "uri"
+                    },
+                    "organizations_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/orgs",
+                      "format": "uri"
+                    },
+                    "repos_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/repos",
+                      "format": "uri"
+                    },
+                    "events_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/events{/privacy}"
+                    },
+                    "received_events_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/users/octocat/received_events",
+                      "format": "uri"
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "User"
+                    },
+                    "site_admin": {
+                      "type": "boolean"
+                    },
+                    "starred_at": {
+                      "type": "string",
+                      "example": "\"2020-07-09T00:17:55Z\""
+                    },
+                    "user_view_type": {
+                      "type": "string",
+                      "example": "public"
+                    }
+                  },
+                  "required": [
+                    "avatar_url",
+                    "events_url",
+                    "followers_url",
+                    "following_url",
+                    "gists_url",
+                    "gravatar_id",
+                    "html_url",
+                    "id",
+                    "node_id",
+                    "login",
+                    "organizations_url",
+                    "received_events_url",
+                    "repos_url",
+                    "site_admin",
+                    "starred_url",
+                    "subscriptions_url",
+                    "type",
+                    "url"
+                  ]
+                }
+              },
+              "teams": {
+                "type": "array",
+                "description": "The list of teams allowed to bypass pull request requirements.",
+                "items": {
+                  "description": "Groups of organization members that gives permissions on specified repositories.",
+                  "title": "Team",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "node_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "slug": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "privacy": {
+                      "type": "string"
+                    },
+                    "notification_setting": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    },
+                    "permissions": {
+                      "type": "object",
+                      "properties": {
+                        "pull": {
+                          "type": "boolean"
+                        },
+                        "triage": {
+                          "type": "boolean"
+                        },
+                        "push": {
+                          "type": "boolean"
+                        },
+                        "maintain": {
+                          "type": "boolean"
+                        },
+                        "admin": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "pull",
+                        "triage",
+                        "push",
+                        "maintain",
+                        "admin"
+                      ]
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/orgs/rails/teams/core",
+                      "format": "uri"
+                    },
+                    "members_url": {
+                      "type": "string"
+                    },
+                    "repositories_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "enterprise",
+                        "organization"
+                      ],
+                      "description": "The ownership type of the team"
+                    },
+                    "organization_id": {
+                      "type": "integer",
+                      "example": 37,
+                      "description": "Unique identifier of the organization to which this team belongs"
+                    },
+                    "enterprise_id": {
+                      "type": "integer",
+                      "example": 42,
+                      "description": "Unique identifier of the enterprise to which this team belongs"
+                    },
+                    "parent": {
+                      "type": "object",
+                      "title": "Team Simple",
+                      "description": "Groups of organization members that gives permissions on specified repositories.",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 1,
+                          "description": "Unique identifier of the team"
+                        },
+                        "node_id": {
+                          "type": "string",
+                          "example": "MDQ6VGVhbTE="
+                        },
+                        "url": {
+                          "type": "string",
+                          "example": "https://api.github.com/organizations/1/team/1",
+                          "description": "URL for the team",
+                          "format": "uri"
+                        },
+                        "members_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/organizations/1/team/1/members{/member}"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Justice League",
+                          "description": "Name of the team"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "A great team.",
+                          "description": "Description of the team"
+                        },
+                        "permission": {
+                          "type": "string",
+                          "example": "admin",
+                          "description": "Permission that the team will have for its repositories"
+                        },
+                        "privacy": {
+                          "type": "string",
+                          "example": "closed",
+                          "description": "The level of privacy this team should have"
+                        },
+                        "notification_setting": {
+                          "type": "string",
+                          "example": "notifications_enabled",
+                          "description": "The notification setting the team has set"
+                        },
+                        "html_url": {
+                          "type": "string",
+                          "example": "https://github.com/orgs/rails/teams/core",
+                          "format": "uri"
+                        },
+                        "repositories_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/organizations/1/team/1/repos",
+                          "format": "uri"
+                        },
+                        "slug": {
+                          "type": "string",
+                          "example": "justice-league"
+                        },
+                        "ldap_dn": {
+                          "type": "string",
+                          "example": "uid=example,ou=users,dc=github,dc=com",
+                          "description": "Distinguished Name (DN) that team maps to within LDAP environment"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "enterprise",
+                            "organization"
+                          ],
+                          "description": "The ownership type of the team"
+                        },
+                        "organization_id": {
+                          "type": "integer",
+                          "example": 37,
+                          "description": "Unique identifier of the organization to which this team belongs"
+                        },
+                        "enterprise_id": {
+                          "type": "integer",
+                          "example": 42,
+                          "description": "Unique identifier of the enterprise to which this team belongs"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "node_id",
+                        "url",
+                        "members_url",
+                        "name",
+                        "description",
+                        "permission",
+                        "html_url",
+                        "repositories_url",
+                        "slug",
+                        "type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "node_id",
+                    "url",
+                    "members_url",
+                    "name",
+                    "description",
+                    "permission",
+                    "html_url",
+                    "repositories_url",
+                    "slug",
+                    "parent",
+                    "type"
+                  ]
+                }
+              },
+              "apps": {
+                "type": "array",
+                "description": "The list of apps allowed to bypass pull request requirements.",
+                "items": {
+                  "description": "GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub.",
+                  "title": "GitHub app",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 37,
+                      "description": "Unique identifier of the GitHub app"
+                    },
+                    "slug": {
+                      "type": "string",
+                      "example": "probot-owners",
+                      "description": "The slug name of the GitHub app"
+                    },
+                    "node_id": {
+                      "type": "string",
+                      "example": "MDExOkludGVncmF0aW9uMQ=="
+                    },
+                    "client_id": {
+                      "type": "string",
+                      "example": "\"Iv1.25b5d1e65ffc4022\""
+                    },
+                    "owner": {
+                      "type": "object",
+                      "title": "Simple User",
+                      "description": "A GitHub user.",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "login": {
+                          "type": "string",
+                          "example": "octocat"
+                        },
+                        "id": {
+                          "type": "integer",
+                          "example": 1,
+                          "format": "int64"
+                        },
+                        "node_id": {
+                          "type": "string",
+                          "example": "MDQ6VXNlcjE="
+                        },
+                        "avatar_url": {
+                          "type": "string",
+                          "example": "https://github.com/images/error/octocat_happy.gif",
+                          "format": "uri"
+                        },
+                        "gravatar_id": {
+                          "type": "string",
+                          "example": "41d064eb2195891e12d0413f63227ea7"
+                        },
+                        "url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat",
+                          "format": "uri"
+                        },
+                        "html_url": {
+                          "type": "string",
+                          "example": "https://github.com/octocat",
+                          "format": "uri"
+                        },
+                        "followers_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/followers",
+                          "format": "uri"
+                        },
+                        "following_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/following{/other_user}"
+                        },
+                        "gists_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/gists{/gist_id}"
+                        },
+                        "starred_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+                        },
+                        "subscriptions_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/subscriptions",
+                          "format": "uri"
+                        },
+                        "organizations_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/orgs",
+                          "format": "uri"
+                        },
+                        "repos_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/repos",
+                          "format": "uri"
+                        },
+                        "events_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/events{/privacy}"
+                        },
+                        "received_events_url": {
+                          "type": "string",
+                          "example": "https://api.github.com/users/octocat/received_events",
+                          "format": "uri"
+                        },
+                        "type": {
+                          "type": "string",
+                          "example": "User"
+                        },
+                        "site_admin": {
+                          "type": "boolean"
+                        },
+                        "starred_at": {
+                          "type": "string",
+                          "example": "\"2020-07-09T00:17:55Z\""
+                        },
+                        "user_view_type": {
+                          "type": "string",
+                          "example": "public"
+                        }
+                      },
+                      "required": [
+                        "avatar_url",
+                        "events_url",
+                        "followers_url",
+                        "following_url",
+                        "gists_url",
+                        "gravatar_id",
+                        "html_url",
+                        "id",
+                        "node_id",
+                        "login",
+                        "organizations_url",
+                        "received_events_url",
+                        "repos_url",
+                        "site_admin",
+                        "starred_url",
+                        "subscriptions_url",
+                        "type",
+                        "url"
+                      ]
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Probot Owners",
+                      "description": "The name of the GitHub app"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "The description of the app."
+                    },
+                    "external_url": {
+                      "type": "string",
+                      "example": "https://example.com",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/apps/super-ci",
+                      "format": "uri"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "2017-07-08T16:18:44-04:00",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "example": "2017-07-08T16:18:44-04:00",
+                      "format": "date-time"
+                    },
+                    "permissions": {
+                      "type": "object",
+                      "example": {
+                        "issues": "read",
+                        "deployments": "write"
+                      },
+                      "description": "The set of permissions for the GitHub app",
+                      "properties": {
+                        "issues": {
+                          "type": "string"
+                        },
+                        "checks": {
+                          "type": "string"
+                        },
+                        "metadata": {
+                          "type": "string"
+                        },
+                        "contents": {
+                          "type": "string"
+                        },
+                        "deployments": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "events": {
+                      "type": "array",
+                      "example": [
+                        "label",
+                        "deployment"
+                      ],
+                      "description": "The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta` events are not included because they are global events and not specific to an installation.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "installations_count": {
+                      "type": "integer",
+                      "example": 5,
+                      "description": "The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "node_id",
+                    "owner",
+                    "name",
+                    "description",
+                    "external_url",
+                    "html_url",
+                    "created_at",
+                    "updated_at",
+                    "permissions",
+                    "events"
+                  ]
+                }
+              }
+            }
+          },
+          "dismiss_stale_reviews": {
+            "type": "boolean",
+            "example": true
+          },
+          "require_code_owner_reviews": {
+            "type": "boolean",
+            "example": true
+          },
+          "required_approving_review_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6,
+            "example": 2
+          },
+          "require_last_push_approval": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether the most recent push must be approved by someone other than the person who pushed it."
+          }
+        },
+        "required": [
+          "dismiss_stale_reviews",
+          "require_code_owner_reviews"
+        ]
+      }
+order: 1000

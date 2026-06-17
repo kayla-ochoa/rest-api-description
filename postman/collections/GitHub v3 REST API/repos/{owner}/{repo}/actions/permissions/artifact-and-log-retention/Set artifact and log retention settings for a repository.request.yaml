@@ -1,0 +1,62 @@
+$kind: http-request
+description: |-
+  Sets artifact and log retention settings for a repository.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/permissions/artifact-and-log-retention"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "days": 90
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer",
+          "description": "The number of days to retain artifacts and logs"
+        }
+      },
+      "required": [
+        "days"
+      ]
+    }
+examples: ./.resources/Set artifact and log retention settings for a repository.resources/examples
+order: 2000

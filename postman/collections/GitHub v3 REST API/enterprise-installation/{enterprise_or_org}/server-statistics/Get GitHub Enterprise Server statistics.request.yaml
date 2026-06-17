@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  Returns aggregate usage metrics for your GitHub Enterprise Server 3.5+ instance for a specified time period up to 365 days.
+
+  To use this endpoint, your GitHub Enterprise Server instance must be connected to GitHub Enterprise Cloud using GitHub Connect. You must enable Server Statistics, and for the API request provide your enterprise account name or organization name connected to the GitHub Enterprise Server. For more information, see "[Enabling Server Statistics for your enterprise](/admin/configuration/configuring-github-connect/enabling-server-statistics-for-your-enterprise)" in the GitHub Enterprise Server documentation.
+
+  OAuth app tokens and personal access tokens (classic) need:
+    - the `read:enterprise` scope if you connected your GitHub Enterprise Server to an enterprise account and enabled Server Statistics
+    - the `read:org` scope if you connected your GitHub Enterprise Server to an organization account and enabled Server Statistics
+url: "{{baseUrl}}/enterprise-installation/:enterprise_or_org/server-statistics?date_start=string&date_end=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: date_start
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.
+    $type: string
+  - key: date_end
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor.
+    $type: string
+pathVariables:
+  - key: enterprise_or_org
+    value: string
+    description: The slug version of the enterprise name or the login of an organization.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get GitHub Enterprise Server statistics.resources/examples
+order: 1000

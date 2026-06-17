@@ -1,0 +1,91 @@
+$kind: http-request
+description: |-
+  Merges a pull request into the base branch.
+  This endpoint triggers [notifications](https://docs.github.com/enterprise-cloud@latest/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "[Rate limits for the API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)" and "[Best practices for using the REST API](https://docs.github.com/enterprise-cloud@latest/rest/guides/best-practices-for-using-the-rest-api)."
+url: "{{baseUrl}}/repos/:owner/:repo/pulls/:pull_number/merge"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: pull_number
+    value: "5597"
+    description: The number that identifies the pull request.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "commit_title": "Expand enum",
+      "commit_message": "Add a new value to the merge_method enum"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "commit_title": {
+          "type": "string",
+          "description": "Title for the automatic commit message."
+        },
+        "commit_message": {
+          "type": "string",
+          "description": "Extra detail to append to automatic commit message."
+        },
+        "sha": {
+          "type": "string",
+          "description": "SHA that pull request head must match to allow merge."
+        },
+        "merge_method": {
+          "type": "string",
+          "enum": [
+            "merge",
+            "squash",
+            "rebase"
+          ],
+          "description": "The merge method to use."
+        }
+      }
+    }
+examples: ./.resources/Merge a pull request.resources/examples
+order: 2000

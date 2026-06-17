@@ -1,0 +1,49 @@
+$kind: http-request
+description: Sets the fork PR contributor approval policy for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/fork-pr-contributor-approval"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "approval_policy": "first_time_contributors"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "approval_policy": {
+          "type": "string",
+          "enum": [
+            "first_time_contributors_new_to_github",
+            "first_time_contributors",
+            "all_external_contributors"
+          ],
+          "description": "The policy that controls when fork PR workflows require approval from a maintainer."
+        }
+      },
+      "required": [
+        "approval_policy"
+      ]
+    }
+examples: ./.resources/Set fork PR contributor approval permissions for an enterprise.resources/examples
+order: 2000

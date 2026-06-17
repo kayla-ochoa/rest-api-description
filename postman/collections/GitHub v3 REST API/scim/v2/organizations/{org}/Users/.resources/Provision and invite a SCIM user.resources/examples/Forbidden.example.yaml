@@ -1,0 +1,81 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/organizations/:org/Users"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "userName": "mona.octocat@okta.example.com",
+        "externalId": "a7d0f98382",
+        "name": {
+          "givenName": "Monalisa",
+          "familyName": "Octocat",
+          "formatted": "Monalisa Octocat"
+        },
+        "emails": [
+          {
+            "value": "mona.octocat@okta.example.com",
+            "primary": true
+          },
+          {
+            "value": "monalisa@octocat.github.com"
+          }
+        ]
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "detail": "string",
+        "status": 5419,
+        "scimType": "string",
+        "schemas": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Scim Error",
+        "title": "Scim Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "scimType": {
+            "type": "string"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+order: 4000

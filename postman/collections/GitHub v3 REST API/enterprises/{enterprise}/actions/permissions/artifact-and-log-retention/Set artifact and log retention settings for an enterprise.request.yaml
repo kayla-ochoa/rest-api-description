@@ -1,0 +1,44 @@
+$kind: http-request
+description: Sets artifact and log retention settings for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/artifact-and-log-retention"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "days": 100
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer",
+          "description": "The number of days to retain artifacts and logs"
+        }
+      },
+      "required": [
+        "days"
+      ]
+    }
+examples: ./.resources/Set artifact and log retention settings for an enterprise.resources/examples
+order: 2000

@@ -1,0 +1,70 @@
+$kind: http-request
+description: |-
+  Attaches an enterprise code security configuration to repositories. If the repositories specified are already attached to a configuration, they will be re-attached to the provided configuration.
+
+  If insufficient GHAS licenses are available to attach the configuration to a repository, only free features will be enabled.
+
+  The authenticated user must be an administrator for the enterprise to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/code-security/configurations/:configuration_id/attach"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: configuration_id
+    value: "5597"
+    description: The unique identifier of the code security configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "scope": "all"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "all_without_configurations"
+          ],
+          "description": "The type of repositories to attach the configuration to."
+        }
+      },
+      "required": [
+        "scope"
+      ]
+    }
+examples: ./.resources/Attach an enterprise configuration to repositories.resources/examples
+order: 1000

@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API. We recommend migrating your existing code to use the new [Get team membership for a user](https://docs.github.com/enterprise-cloud@latest/rest/teams/members#get-team-membership-for-a-user) endpoint.
+
+  Team members will include the members of child teams.
+
+  To get a user's membership with a team, the team must be visible to the authenticated user.
+
+  **Note:**
+  The response contains the `state` of the membership and the member's `role`.
+
+  The `role` for organization owners is set to `maintainer`. For more information about `maintainer` roles, see [Create a team](https://docs.github.com/enterprise-cloud@latest/rest/teams/teams#create-a-team).
+url: "{{baseUrl}}/teams/:team_id/memberships/:username"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: team_id
+    value: "5597"
+    description: The unique identifier of the team.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get team membership for a user (Legacy).resources/examples
+order: 1000

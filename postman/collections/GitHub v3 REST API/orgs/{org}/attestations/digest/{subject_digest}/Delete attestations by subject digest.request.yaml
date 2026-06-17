@@ -1,0 +1,39 @@
+$kind: http-request
+description: Delete an artifact attestation by subject digest.
+url: "{{baseUrl}}/orgs/:org/attestations/digest/:subject_digest"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: subject_digest
+    value: string
+    description: Subject Digest
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete attestations by subject digest.resources/examples
+order: 1000

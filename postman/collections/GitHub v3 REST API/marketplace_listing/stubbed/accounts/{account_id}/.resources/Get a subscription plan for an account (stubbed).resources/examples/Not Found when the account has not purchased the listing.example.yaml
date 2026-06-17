@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/marketplace_listing/stubbed/accounts/:account_id"
+  method: GET
+  pathVariables:
+    - key: account_id
+      value: "5597"
+      description: account_id parameter
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 3000

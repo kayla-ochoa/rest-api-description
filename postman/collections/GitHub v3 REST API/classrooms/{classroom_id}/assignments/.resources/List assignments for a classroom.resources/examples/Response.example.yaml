@@ -1,0 +1,203 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/classrooms/:classroom_id/assignments?page=1&per_page=30"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: classroom_id
+      value: "5597"
+      description: The unique identifier of the classroom.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "12,",
+        "public_repo": "false,",
+        "title": "Intro to Binaries",
+        "type": "individual",
+        "invite_link": "https://classroom.github.com/a/Lx7jiUgx",
+        "invitations_enabled": "true,",
+        "slug": "intro-to-binaries",
+        "students_are_repo_admins": false,
+        "feedback_pull_requests_enabled": true,
+        "max_teams": 0,
+        "max_members": 0,
+        "editor": "codespaces",
+        "accepted": 100,
+        "submitted": 40,
+        "passing": 10,
+        "language": "ruby",
+        "deadline": "2020-01-11T11:59:22Z",
+        "classroom": {
+          "id": 1296269,
+          "name": "Programming Elixir",
+          "archived": "false,",
+          "url": "https://classroom.github.com/classrooms/1-programming-elixir"
+        }
+      }
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A GitHub Classroom assignment",
+          "title": "Simple Classroom Assignment",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 42,
+              "description": "Unique identifier of the repository."
+            },
+            "public_repo": {
+              "type": "boolean",
+              "example": true,
+              "description": "Whether an accepted assignment creates a public repository."
+            },
+            "title": {
+              "type": "string",
+              "example": "Intro to Binaries",
+              "description": "Assignment title."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "group"
+              ],
+              "example": "individual",
+              "description": "Whether it's a Group Assignment or Individual Assignment."
+            },
+            "invite_link": {
+              "type": "string",
+              "example": "https://classroom.github.com/a/Lx7jiUgx",
+              "description": "The link that a student can use to accept the assignment."
+            },
+            "invitations_enabled": {
+              "type": "boolean",
+              "example": true,
+              "description": "Whether the invitation link is enabled. Visiting an enabled invitation link will accept the assignment."
+            },
+            "slug": {
+              "type": "string",
+              "example": "intro-to-binaries",
+              "description": "Sluggified name of the assignment."
+            },
+            "students_are_repo_admins": {
+              "type": "boolean",
+              "example": true,
+              "description": "Whether students are admins on created repository on accepted assignment."
+            },
+            "feedback_pull_requests_enabled": {
+              "type": "boolean",
+              "example": true,
+              "description": "Whether feedback pull request will be created on assignment acceptance."
+            },
+            "max_teams": {
+              "type": "integer",
+              "example": 0,
+              "description": "The maximum allowable teams for the assignment."
+            },
+            "max_members": {
+              "type": "integer",
+              "example": 0,
+              "description": "The maximum allowable members per team."
+            },
+            "editor": {
+              "type": "string",
+              "example": "codespaces",
+              "description": "The selected editor for the assignment."
+            },
+            "accepted": {
+              "type": "integer",
+              "example": 25,
+              "description": "The number of students that have accepted the assignment."
+            },
+            "submitted": {
+              "type": "integer",
+              "example": 10,
+              "description": "The number of students that have submitted the assignment."
+            },
+            "passing": {
+              "type": "integer",
+              "example": 10,
+              "description": "The number of students that have passed the assignment."
+            },
+            "language": {
+              "type": "string",
+              "example": "elixir",
+              "description": "The programming language used in the assignment."
+            },
+            "deadline": {
+              "type": "string",
+              "example": "2011-01-26T19:06:43Z",
+              "description": "The time at which the assignment is due.",
+              "format": "date-time"
+            },
+            "classroom": {
+              "type": "object",
+              "title": "Simple Classroom",
+              "description": "A GitHub Classroom classroom",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 42,
+                  "description": "Unique identifier of the classroom."
+                },
+                "name": {
+                  "type": "string",
+                  "example": "Programming Elixir",
+                  "description": "The name of the classroom."
+                },
+                "archived": {
+                  "type": "boolean",
+                  "example": false,
+                  "description": "Returns whether classroom is archived or not."
+                },
+                "url": {
+                  "type": "string",
+                  "example": "https://classroom.github.com/classrooms/1-programming-elixir",
+                  "description": "The url of the classroom on GitHub Classroom."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "archived",
+                "url"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "public_repo",
+            "title",
+            "type",
+            "invite_link",
+            "invitations_enabled",
+            "slug",
+            "students_are_repo_admins",
+            "feedback_pull_requests_enabled",
+            "editor",
+            "accepted",
+            "submitted",
+            "passing",
+            "language",
+            "deadline",
+            "classroom"
+          ]
+        }
+      }
+order: 1000

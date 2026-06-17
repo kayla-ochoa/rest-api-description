@@ -1,0 +1,186 @@
+$kind: http-request
+description: |-
+  Create a new snapshot of a repository's dependencies.
+
+  The authenticated user must have access to the repository.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/dependency-graph/snapshots"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "version": 0,
+      "sha": "ce587453ced02b1526dfb4cb910479d431683101",
+      "ref": "refs/heads/main",
+      "job": {
+        "correlator": "yourworkflowname_youractionname",
+        "id": "yourrunid"
+      },
+      "detector": {
+        "name": "octo-detector",
+        "version": "0.0.1",
+        "url": "https://github.com/octo-org/octo-repo"
+      },
+      "scanned": "2022-06-14T20:25:00Z",
+      "manifests": {
+        "package-lock.json": {
+          "name": "package-lock.json",
+          "file": {
+            "source_location": "src/package-lock.json"
+          },
+          "resolved": {
+            "@actions/core": {
+              "package_url": "pkg:/npm/%40actions/core@1.1.9",
+              "dependencies": [
+                "@actions/http-client"
+              ]
+            },
+            "@actions/http-client": {
+              "package_url": "pkg:/npm/%40actions/http-client@1.0.7",
+              "dependencies": [
+                "tunnel"
+              ]
+            },
+            "tunnel": {
+              "package_url": "pkg:/npm/tunnel@0.0.6"
+            }
+          }
+        }
+      }
+    }
+  $type: |-
+    {
+      "description": "Create a new snapshot of a repository's dependencies.",
+      "title": "snapshot",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "description": "The version of the repository snapshot submission."
+        },
+        "job": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "example": "5622a2b0-63f6-4732-8c34-a1ab27e102a11",
+              "description": "The external ID of the job."
+            },
+            "correlator": {
+              "type": "string",
+              "example": "yourworkflowname_yourjobname",
+              "description": "Correlator provides a key that is used to group snapshots submitted over time. Only the \"latest\" submitted snapshot for a given combination of `job.correlator` and `detector.name` will be considered when calculating a repository's current dependencies. Correlator should be as unique as it takes to distinguish all detection runs for a given \"wave\" of CI workflow you run. If you're using GitHub Actions, a good default value for this could be the environment variables GITHUB_WORKFLOW and GITHUB_JOB concatenated together. If you're using a build matrix, then you'll also need to add additional key(s) to distinguish between each submission inside a matrix variation."
+            },
+            "html_url": {
+              "type": "string",
+              "example": "http://example.com/build",
+              "description": "The url for the job."
+            }
+          },
+          "required": [
+            "id",
+            "correlator"
+          ]
+        },
+        "sha": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 40,
+          "example": "ddc951f4b1293222421f2c8df679786153acf689",
+          "description": "The commit SHA associated with this dependency snapshot. Maximum length: 40 characters."
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^refs/",
+          "example": "refs/heads/main",
+          "description": "The repository branch that triggered this snapshot."
+        },
+        "detector": {
+          "type": "object",
+          "description": "A description of the detector used.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "example": "docker buildtime detector",
+              "description": "The name of the detector used."
+            },
+            "version": {
+              "type": "string",
+              "example": "1.0.0",
+              "description": "The version of the detector used."
+            },
+            "url": {
+              "type": "string",
+              "example": "http://example.com/docker-buildtimer-detector",
+              "description": "The url of the detector used."
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "url"
+          ]
+        },
+        "metadata": {
+          "type": "object",
+          "title": "metadata",
+          "description": "User-defined metadata to store domain-specific information limited to 8 keys with scalar values."
+        },
+        "manifests": {
+          "type": "object",
+          "description": "A collection of package manifests, which are a collection of related dependencies declared in a file or representing a logical group of dependencies."
+        },
+        "scanned": {
+          "type": "string",
+          "example": "2020-06-13T14:52:50-05:00",
+          "description": "The time at which the snapshot was scanned.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "detector",
+        "version",
+        "ref",
+        "sha",
+        "job",
+        "scanned"
+      ]
+    }
+examples: ./.resources/Create a snapshot of dependencies for a repository.resources/examples
+order: 1000

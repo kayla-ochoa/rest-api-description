@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Gets a GitHub-hosted runner configured in an enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need the `manage_runners:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/hosted-runners/:hosted_runner_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: hosted_runner_id
+    value: "5597"
+    description: Unique identifier of the GitHub-hosted runner.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a GitHub-hosted runner for an enterprise.resources/examples
+order: 1000

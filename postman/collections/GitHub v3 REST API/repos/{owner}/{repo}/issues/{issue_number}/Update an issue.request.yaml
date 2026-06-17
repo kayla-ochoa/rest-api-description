@@ -1,0 +1,207 @@
+$kind: http-request
+description: |-
+  Issue owners and users with push access or Triage role can edit an issue.
+
+  This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+
+  - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+  - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.
+  - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include `body_html`.
+  - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+url: "{{baseUrl}}/repos/:owner/:repo/issues/:issue_number"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: issue_number
+    value: "5597"
+    description: The number that identifies the issue.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "title": "Found a bug",
+      "body": "I'm having a problem with this.",
+      "assignees": [
+        "octocat"
+      ],
+      "milestone": 1,
+      "state": "open",
+      "labels": [
+        "bug"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "title": {
+          "description": "The title of the issue.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "body": {
+          "type": "string",
+          "description": "The contents of the issue."
+        },
+        "assignee": {
+          "type": "string",
+          "description": "Username to assign to this issue. **This field is closing down.**"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "description": "The open or closed state of the issue."
+        },
+        "state_reason": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "not_planned",
+            "duplicate",
+            "reopened"
+          ],
+          "example": "not_planned",
+          "description": "The reason for the state change. Ignored unless `state` is changed."
+        },
+        "milestone": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer",
+              "description": "The `number` of the milestone to associate this issue with or use `null` to remove the current milestone. Only users with push access can set the milestone for issues. Without push access to the repository, milestone changes are silently dropped."
+            }
+          ]
+        },
+        "labels": {
+          "type": "array",
+          "description": "Labels to associate with this issue. Pass one or more labels to _replace_ the set of labels on this issue. Send an empty array (`[]`) to clear all labels from the issue. Only users with push access can set labels for issues. Without push access to the repository, label changes are silently dropped.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "assignees": {
+          "type": "array",
+          "description": "Usernames to assign to this issue. Pass one or more user logins to _replace_ the set of assignees on this issue. Send an empty array (`[]`) to clear all assignees from the issue. Only users with push access can set assignees for new issues. Without push access to the repository, assignee changes are silently dropped.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issue_field_values": {
+          "type": "array",
+          "description": "An array of issue field values to set on this issue. Each field value must include the field ID and the value to set. Only users with push access can set field values for issues",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field_id": {
+                "type": "integer",
+                "description": "The ID of the issue field to set"
+              },
+              "value": {
+                "description": "The value to set for the field. For multi-select fields, provide an array of option names.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "field_id",
+              "value"
+            ]
+          }
+        },
+        "type": {
+          "type": "string",
+          "example": "Epic",
+          "description": "The name of the issue type to associate with this issue or use `null` to remove the current issue type. Only users with push access can set the type for issues. Without push access to the repository, type changes are silently dropped."
+        }
+      }
+    }
+examples: ./.resources/Update an issue.resources/examples
+order: 14000

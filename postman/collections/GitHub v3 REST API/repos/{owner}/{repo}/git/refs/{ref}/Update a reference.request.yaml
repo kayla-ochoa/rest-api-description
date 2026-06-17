@@ -1,0 +1,79 @@
+$kind: http-request
+description: Updates the provided reference to point to a new SHA. For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
+url: "{{baseUrl}}/repos/:owner/:repo/git/refs/:ref"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: ref
+    value: heads/feature-a
+    description: The Git reference. For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "sha": "aa218f56b14c9653891f9e74264a383fa43fefbd",
+      "force": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "sha": {
+          "type": "string",
+          "description": "The SHA1 value to set this reference to"
+        },
+        "force": {
+          "type": "boolean",
+          "description": "Indicates whether to force the update or to make sure the update is a fast-forward update. Leaving this out or setting it to `false` will make sure you're not overwriting work."
+        }
+      },
+      "required": [
+        "sha"
+      ]
+    }
+examples: ./.resources/Update a reference.resources/examples
+order: 1000

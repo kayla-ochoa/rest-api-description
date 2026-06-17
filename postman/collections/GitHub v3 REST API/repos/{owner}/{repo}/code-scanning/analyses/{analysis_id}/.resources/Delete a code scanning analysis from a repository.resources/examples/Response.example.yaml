@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/code-scanning/analyses/:analysis_id?confirm_delete=string"
+  method: DELETE
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: confirm_delete
+      value: string
+      description: "Allow deletion if the specified analysis is the last in a set. If you attempt to delete the final analysis in a set without setting this parameter to `true`, you'll get a 400 response with the message: `Analysis is last of its type and deletion may result in the loss of historical alert data. Please specify confirm_delete.`"
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: analysis_id
+      value: "5597"
+      description: The ID of the analysis, as returned from the `GET /repos/{owner}/{repo}/code-scanning/analyses` operation.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "next_analysis_url": "https://api.github.com/repos/octocat/hello-world/code-scanning/analyses/41",
+        "confirm_delete_url": "https://api.github.com/repos/octocat/hello-world/code-scanning/analyses/41?confirm_delete"
+      }
+    $type: |-
+      {
+        "description": "Successful deletion of a code scanning analysis",
+        "title": "Analysis deletion",
+        "type": "object",
+        "properties": {},
+        "required": [
+          "next_analysis_url",
+          "confirm_delete_url"
+        ]
+      }
+order: 1000

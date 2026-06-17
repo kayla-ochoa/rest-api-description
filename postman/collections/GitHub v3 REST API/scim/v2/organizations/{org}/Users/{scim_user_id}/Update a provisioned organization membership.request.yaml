@@ -1,0 +1,156 @@
+$kind: http-request
+description: |-
+  Replaces an existing provisioned user's information. You must provide all the information required for the user as if you were provisioning them for the first time. Any existing user information that you don't provide will be removed. If you want to only update a specific attribute, use the [Update an attribute for a SCIM user](https://docs.github.com/enterprise-cloud@latest/rest/scim/scim#update-an-attribute-for-a-scim-user) endpoint instead.
+
+  You must at least provide the required values for the user: `userName`, `name`, and `emails`.
+
+  > [!WARNING]
+  > Setting `active: false` removes the user from the organization, deletes the external identity, and deletes the associated `{scim_user_id}`.
+url: "{{baseUrl}}/scim/v2/organizations/:org/Users/:scim_user_id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/scim+json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_user_id
+    value: string
+    description: The unique identifier of the SCIM user.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "userName": "mona.octocat@okta.example.com",
+      "externalId": "a7d0f98382",
+      "name": {
+        "givenName": "Monalisa",
+        "familyName": "Octocat",
+        "formatted": "Monalisa Octocat"
+      },
+      "emails": [
+        {
+          "value": "mona.octocat@okta.example.com",
+          "primary": true
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "displayName": {
+          "type": "string",
+          "example": "Jon Doe",
+          "description": "The name of the user, suitable for display to end-users"
+        },
+        "externalId": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "userName": {
+          "type": "string",
+          "example": "someone@example.com",
+          "description": "Configured by the admin. Could be an email, login, or username"
+        },
+        "name": {
+          "type": "object",
+          "example": {
+            "givenName": "Jane",
+            "familyName": "User"
+          },
+          "properties": {
+            "givenName": {
+              "type": "string"
+            },
+            "familyName": {
+              "type": "string"
+            },
+            "formatted": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "givenName",
+            "familyName"
+          ]
+        },
+        "emails": {
+          "type": "array",
+          "example": [
+            {
+              "value": "someone@example.com",
+              "primary": true
+            },
+            {
+              "value": "another@example.com",
+              "primary": false
+            }
+          ],
+          "description": "user emails",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "primary": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "userName",
+        "name",
+        "emails"
+      ]
+    }
+examples: ./.resources/Update a provisioned organization membership.resources/examples
+order: 2000

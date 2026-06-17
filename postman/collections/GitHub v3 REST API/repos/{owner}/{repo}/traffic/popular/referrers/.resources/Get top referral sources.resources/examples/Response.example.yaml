@@ -1,0 +1,72 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/traffic/popular/referrers"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "referrer": "Google",
+          "count": 4,
+          "uniques": 3
+        },
+        {
+          "referrer": "stackoverflow.com",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "referrer": "eggsonbread.com",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "yandex.ru",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Referrer Traffic",
+          "title": "Referrer Traffic",
+          "type": "object",
+          "properties": {
+            "referrer": {
+              "type": "string",
+              "example": "Google"
+            },
+            "count": {
+              "type": "integer",
+              "example": 4
+            },
+            "uniques": {
+              "type": "integer",
+              "example": 3
+            }
+          },
+          "required": [
+            "referrer",
+            "uniques",
+            "count"
+          ]
+        }
+      }
+order: 1000

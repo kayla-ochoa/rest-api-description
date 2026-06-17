@@ -1,0 +1,69 @@
+$kind: http-request
+description: Creates a label for the specified repository with the given name and color. The name and color parameters are required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
+url: "{{baseUrl}}/repos/:owner/:repo/labels"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "bug",
+      "description": "Something isn't working",
+      "color": "f29513"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the label. Emoji can be added to label names, using either native emoji or colon-style markup. For example, typing `:strawberry:` will render the emoji ![:strawberry:](https://github.githubassets.com/images/icons/emoji/unicode/1f353.png \":strawberry:\"). For a full list of available emoji and codes, see \"[Emoji cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet).\""
+        },
+        "color": {
+          "type": "string",
+          "description": "The [hexadecimal color code](http://www.color-hex.com/) for the label, without the leading `#`."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description of the label. Must be 100 characters or fewer."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+examples: ./.resources/Create a label.resources/examples
+order: 3000

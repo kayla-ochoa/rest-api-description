@@ -1,0 +1,50 @@
+$kind: http-example
+name: Response
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/code-scanning/default-setup"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "state": "configured",
+        "threat_model": "remote_and_local"
+      }
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "run_id": 42,
+        "run_url": "https://api.github.com/repos/octoorg/octocat/actions/runs/42"
+      }
+    $type: |-
+      {
+        "description": "You can use `run_url` to track the status of the run. This includes a property status and conclusion.\nYou should not rely on this always being an actions workflow run object.",
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "integer",
+            "description": "ID of the corresponding run."
+          },
+          "run_url": {
+            "type": "string",
+            "description": "URL of the corresponding run."
+          }
+        }
+      }
+order: 2000

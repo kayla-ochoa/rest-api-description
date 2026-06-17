@@ -1,0 +1,89 @@
+$kind: http-request
+name: Review a dismissal request for a code scanning alert for a repository
+description: |-
+  Approve or deny a dismissal request to dismiss a code scanning alert in a repository.
+
+  Delegated alert dismissal must be enabled on the repository and the user must be a dismissal reviewer to access this endpoint.
+  Personal access tokens (classic) need the `security_events` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/dismissal-requests/code-scanning/:alert_number"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: alert_number
+    value: "5597"
+    description: The number that identifies the code scanning alert.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "status": "approve",
+      "message": "Used in tests."
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "deny"
+          ],
+          "description": "The review action to perform on the bypass request."
+        },
+        "message": {
+          "type": "string",
+          "description": "A message to include with the review. Has a maximum character length of 2048."
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ]
+    }
+examples: ./.resources/Review a dismissal request for a code scanning alert for a repos.resources/examples
+order: 2000

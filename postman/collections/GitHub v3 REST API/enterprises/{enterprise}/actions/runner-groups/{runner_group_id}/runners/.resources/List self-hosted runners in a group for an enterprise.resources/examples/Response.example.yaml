@@ -1,0 +1,188 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/runner-groups/:runner_group_id/runners?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: runner_group_id
+      value: "5597"
+      description: Unique identifier of the self-hosted runner group.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 2,
+        "runners": [
+          {
+            "id": 23,
+            "name": "linux_runner",
+            "os": "linux",
+            "status": "online",
+            "busy": true,
+            "ephemeral": false,
+            "version": "2.323.0",
+            "labels": [
+              {
+                "id": 5,
+                "name": "self-hosted",
+                "type": "read-only"
+              },
+              {
+                "id": 7,
+                "name": "X64",
+                "type": "read-only"
+              },
+              {
+                "id": 11,
+                "name": "Linux",
+                "type": "read-only"
+              }
+            ]
+          },
+          {
+            "id": 24,
+            "name": "mac_runner",
+            "os": "macos",
+            "status": "offline",
+            "busy": false,
+            "ephemeral": false,
+            "version": "2.323.0",
+            "labels": [
+              {
+                "id": 5,
+                "name": "self-hosted",
+                "type": "read-only"
+              },
+              {
+                "id": 7,
+                "name": "X64",
+                "type": "read-only"
+              },
+              {
+                "id": 20,
+                "name": "macOS",
+                "type": "read-only"
+              },
+              {
+                "id": 21,
+                "name": "no-gpu",
+                "type": "custom"
+              }
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "number"
+          },
+          "runners": {
+            "type": "array",
+            "items": {
+              "description": "A self hosted runner",
+              "title": "Self hosted runners",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 5,
+                  "description": "The ID of the runner."
+                },
+                "runner_group_id": {
+                  "type": "integer",
+                  "example": 1,
+                  "description": "The ID of the runner group."
+                },
+                "name": {
+                  "type": "string",
+                  "example": "iMac",
+                  "description": "The name of the runner."
+                },
+                "os": {
+                  "type": "string",
+                  "example": "macos",
+                  "description": "The Operating System of the runner."
+                },
+                "status": {
+                  "type": "string",
+                  "example": "online",
+                  "description": "The status of the runner."
+                },
+                "busy": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "description": "A label for a self hosted runner",
+                    "title": "Self hosted runner label",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "Unique identifier of the label."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Name of the label."
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "read-only",
+                          "custom"
+                        ],
+                        "description": "The type of label. Read-only labels are applied automatically when the runner is configured."
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "ephemeral": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "example": "2.323.0",
+                  "description": "The version of the GitHub Actions Runner software. This is only set if the runner has connected to the service at least once."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "os",
+                "status",
+                "busy",
+                "labels"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "runners"
+        ]
+      }
+order: 1000

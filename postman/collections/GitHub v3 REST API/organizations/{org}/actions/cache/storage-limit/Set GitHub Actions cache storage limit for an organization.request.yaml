@@ -1,0 +1,48 @@
+$kind: http-request
+description: |-
+  Sets GitHub Actions cache storage limit for an organization. All organizations and repositories under this
+  organization may not set a higher cache storage limit.
+
+  OAuth tokens and personal access tokens (classic) need the `admin:organization` scope to use this endpoint.
+url: "{{baseUrl}}/organizations/:org/actions/cache/storage-limit"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "max_cache_size_gb": 150
+    }
+  $type: |-
+    {
+      "description": "GitHub Actions cache storage policy for an organization.",
+      "title": "Actions cache storage limit for an organization",
+      "type": "object",
+      "properties": {
+        "max_cache_size_gb": {
+          "type": "integer",
+          "example": 10,
+          "description": "For repositories in the organization, the maximum size limit for the sum of all caches in a repository, in gigabytes."
+        }
+      }
+    }
+examples: ./.resources/Set GitHub Actions cache storage limit for an organization.resources/examples
+order: 2000

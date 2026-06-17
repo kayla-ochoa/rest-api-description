@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  Fetches a single user migration. The response includes the `state` of the migration, which can be one of the following values:
+
+  *   `pending` - the migration hasn't started yet.
+  *   `exporting` - the migration is in progress.
+  *   `exported` - the migration finished successfully.
+  *   `failed` - the migration failed.
+
+  Once the migration has been `exported` you can [download the migration archive](https://docs.github.com/enterprise-cloud@latest/rest/migrations/users#download-a-user-migration-archive).
+url: "{{baseUrl}}/user/migrations/:migration_id?exclude=string&exclude=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: exclude
+    value: string
+    $type: array
+  - key: exclude
+    value: string
+pathVariables:
+  - key: migration_id
+    value: "5597"
+    description: The unique identifier of the migration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a user migration status.resources/examples
+order: 4000

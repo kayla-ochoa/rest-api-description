@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  The "Get team member" endpoint (described below) is closing down.
+
+  We recommend using the [Get team membership for a user](https://docs.github.com/enterprise-cloud@latest/rest/teams/members#get-team-membership-for-a-user) endpoint instead. It allows you to get both active and pending memberships.
+
+  To list members in a team, the team must be visible to the authenticated user.
+url: "{{baseUrl}}/teams/:team_id/members/:username"
+method: GET
+pathVariables:
+  - key: team_id
+    value: "5597"
+    description: The unique identifier of the team.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get team member (Legacy).resources/examples
+order: 1000

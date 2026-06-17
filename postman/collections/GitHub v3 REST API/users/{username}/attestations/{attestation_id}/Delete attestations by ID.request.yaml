@@ -1,0 +1,39 @@
+$kind: http-request
+description: Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
+url: "{{baseUrl}}/users/:username/attestations/:attestation_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: attestation_id
+    value: "5597"
+    description: Attestation ID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete attestations by ID.resources/examples
+order: 1000

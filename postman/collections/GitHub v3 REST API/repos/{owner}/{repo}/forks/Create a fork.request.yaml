@@ -1,0 +1,73 @@
+$kind: http-request
+description: |-
+  Create a fork for the authenticated user.
+
+  > [!NOTE]
+  > Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Enterprise Cloud Support](https://support.github.com/contact?tags=dotcom-rest-api).
+
+  > [!NOTE]
+  > Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository.
+url: "{{baseUrl}}/repos/:owner/:repo/forks"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "organization": "octocat",
+      "name": "Hello-World",
+      "default_branch_only": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "organization": {
+          "type": "string",
+          "description": "Optional parameter to specify the organization name if forking into an organization."
+        },
+        "name": {
+          "type": "string",
+          "description": "When forking from an existing repository, a new name for the fork."
+        },
+        "default_branch_only": {
+          "type": "boolean",
+          "description": "When forking from an existing repository, fork with only the default branch."
+        }
+      }
+    }
+examples: ./.resources/Create a fork.resources/examples
+order: 2000

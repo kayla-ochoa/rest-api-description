@@ -1,0 +1,56 @@
+$kind: http-request
+description: |-
+  Sets the default level of repository access Dependabot will have while performing an update.  Available values are:
+  - 'public' - Dependabot will only have access to public repositories, unless access is explicitly granted to non-public repositories.
+  - 'internal' - Dependabot will only have access to public and internal repositories, unless access is explicitly granted to private repositories.
+
+  Unauthorized users will not see the existence of this endpoint.
+
+  This operation supports both server-to-server and user-to-server access.
+url: "{{baseUrl}}/orgs/:org/dependabot/repository-access/default-level"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "default_level": "public"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "default_level": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal"
+          ],
+          "example": "internal",
+          "description": "The default repository access level for Dependabot updates."
+        }
+      },
+      "required": [
+        "default_level"
+      ]
+    }
+examples: ./.resources/Set the default repository access level for Dependabot.resources/examples
+order: 1000

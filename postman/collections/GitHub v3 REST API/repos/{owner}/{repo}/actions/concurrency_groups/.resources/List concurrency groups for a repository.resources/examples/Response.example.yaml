@@ -1,0 +1,86 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/concurrency_groups?per_page=30&after=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: after
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 2,
+        "concurrency_groups": [
+          {
+            "group_name": "deploy-prod",
+            "group_url": "https://api.github.com/repos/octocat/Hello-World/actions/concurrency_groups/deploy-prod",
+            "last_acquired_at": "2026-01-15T16:14:23Z"
+          },
+          {
+            "group_name": "ci-build",
+            "group_url": "https://api.github.com/repos/octocat/Hello-World/actions/concurrency_groups/ci-build",
+            "last_acquired_at": "2026-01-15T16:13:55Z"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "A list of active concurrency groups for a repository.",
+        "title": "Concurrency Group List",
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "concurrency_groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group_name": {
+                  "type": "string",
+                  "description": "The name of the concurrency group."
+                },
+                "group_url": {
+                  "type": "string",
+                  "description": "API URL for this concurrency group.",
+                  "format": "uri"
+                },
+                "last_acquired_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "group_name",
+                "group_url",
+                "last_acquired_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "concurrency_groups"
+        ]
+      }
+order: 1000

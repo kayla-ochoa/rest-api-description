@@ -1,0 +1,62 @@
+$kind: http-request
+description: |-
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Purchases a GitHub Copilot seat for each user specified.
+  The enterprise will be billed accordingly.
+
+  Only enterprise owners can purchase Copilot seats for their enterprise members.
+
+  The response contains the total number of new seats that were created and existing seats that were refreshed.
+
+  OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or `admin:enterprise` scopes to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/copilot/billing/selected_users"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_usernames": [
+        "cooluser1",
+        "hacker2",
+        "octocat"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_usernames": {
+          "type": "array",
+          "description": "The usernames of the enterprise members to be granted access to GitHub Copilot.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "selected_usernames"
+      ]
+    }
+examples: ./.resources/Add users to the Copilot subscription for an enterprise.resources/examples
+order: 1000

@@ -1,0 +1,60 @@
+$kind: http-request
+name: Set selected repositories for Copilot cloud agent in an organization
+description: |-
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Replaces the list of selected repositories that are enabled for Copilot cloud
+  agent in an organization. This method can only be called when the cloud agent
+  repository policy is set to `selected`.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/copilot/coding-agent/permissions/repositories"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_repository_ids": [
+        32,
+        42
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_repository_ids": {
+          "type": "array",
+          "description": "List of repository IDs to enable for Copilot cloud agent.",
+          "items": {
+            "type": "integer",
+            "description": "Unique identifier of the repository."
+          }
+        }
+      },
+      "required": [
+        "selected_repository_ids"
+      ]
+    }
+examples: ./.resources/Set selected repositories for Copilot cloud agent in an organiza.resources/examples
+order: 3000

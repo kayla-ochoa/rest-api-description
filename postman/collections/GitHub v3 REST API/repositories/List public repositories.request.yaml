@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Lists all public repositories in the order that they were created.
+
+  Note:
+  - For GitHub Enterprise Server, this endpoint will only list repositories available to all users on the enterprise.
+  - Pagination is powered exclusively by the `since` parameter. Use the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers) to get the URL for the next page of repositories.
+url: "{{baseUrl}}/repositories?since=5597"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: since
+    value: "5597"
+    description: A repository ID. Only return repositories with an ID greater than this ID.
+    $type: integer
+examples: ./.resources/List public repositories.resources/examples
+order: 1000

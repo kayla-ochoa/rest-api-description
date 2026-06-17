@@ -1,0 +1,79 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/custom-agents/source"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "organization": {
+          "id": 1,
+          "login": "octocat-org"
+        },
+        "repository": {
+          "id": 123,
+          "name": ".github-private",
+          "full_name": "octocat-org/.github-private"
+        }
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Unique identifier of the organization"
+              },
+              "login": {
+                "type": "string",
+                "description": "Login of the organization"
+              }
+            },
+            "required": [
+              "id",
+              "login"
+            ]
+          },
+          "repository": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Unique identifier of the repository"
+              },
+              "name": {
+                "type": "string",
+                "description": "Name of the repository"
+              },
+              "full_name": {
+                "type": "string",
+                "description": "Full name of the repository including owner"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "full_name"
+            ]
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ]
+      }
+order: 1000

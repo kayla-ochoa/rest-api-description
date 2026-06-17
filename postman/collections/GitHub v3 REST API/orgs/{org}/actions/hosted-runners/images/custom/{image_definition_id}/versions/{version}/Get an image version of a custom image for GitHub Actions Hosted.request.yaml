@@ -1,0 +1,59 @@
+$kind: http-request
+name: Get an image version of a custom image for GitHub Actions Hosted Runners
+description: |-
+  Get an image version of a custom image for GitHub Actions Hosted Runners.
+
+  OAuth tokens and personal access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/hosted-runners/images/custom/:image_definition_id/versions/:version"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: image_definition_id
+    value: "5597"
+    description: Image definition ID of custom image
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: version
+    value: 1963221.31614.502
+    description: Version of a custom image
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get an image version of a custom image for GitHub Actions Hosted.resources/examples
+order: 1000

@@ -1,0 +1,225 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/budgets?page=1&per_page=10&scope=organization&user=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "1"
+      description: The page number of results to fetch.
+    - key: per_page
+      value: "10"
+      description: The number of results per page (max 100).
+    - key: scope
+      value: organization
+      description: Filter budgets by scope type.
+    - key: user
+      value: string
+      description: Filter consumed amount details for budgets by the specified user login.
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "budgets": [
+          {
+            "id": "2066deda-923f-43f9-88d2-62395a28c0cdd",
+            "budget_type": "ProductPricing",
+            "budget_product_skus": [
+              "actions"
+            ],
+            "budget_scope": "enterprise",
+            "budget_amount": 1000,
+            "prevent_further_usage": true,
+            "budget_alerting": {
+              "will_alert": true,
+              "alert_recipients": [
+                "enterprise-admin",
+                "billing-manager"
+              ]
+            }
+          },
+          {
+            "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+            "budget_type": "SkuPricing",
+            "budget_product_skus": [
+              "actions_linux"
+            ],
+            "budget_scope": "organization",
+            "budget_amount": 500,
+            "prevent_further_usage": false,
+            "budget_alerting": {
+              "will_alert": true,
+              "alert_recipients": [
+                "org-owner"
+              ]
+            }
+          },
+          {
+            "id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+            "budget_type": "ProductPricing",
+            "budget_product_skus": [
+              "packages"
+            ],
+            "budget_scope": "cost_center",
+            "budget_amount": 250,
+            "prevent_further_usage": true,
+            "budget_alerting": {
+              "will_alert": false,
+              "alert_recipients": []
+            }
+          }
+        ],
+        "has_next_page": false,
+        "total_count": 3
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "budgets": {
+            "type": "array",
+            "description": "Array of budget objects for the enterprise",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "example": "2066deda-923f-43f9-88d2-62395a28c0cdd",
+                  "description": "The unique identifier for the budget"
+                },
+                "budget_type": {
+                  "example": "SkuPricing",
+                  "description": "The type of pricing for the budget",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "budget_amount": {
+                  "type": "integer",
+                  "description": "The budget amount limit in whole dollars. For license-based products, this represents the number of licenses."
+                },
+                "prevent_further_usage": {
+                  "type": "boolean",
+                  "example": true,
+                  "description": "The type of limit enforcement for the budget"
+                },
+                "budget_scope": {
+                  "type": "string",
+                  "enum": [
+                    "enterprise",
+                    "organization",
+                    "repository",
+                    "cost_center",
+                    "multi_user_customer",
+                    "user"
+                  ],
+                  "example": "enterprise",
+                  "description": "The scope of the budget"
+                },
+                "budget_entity_name": {
+                  "type": "string",
+                  "example": "octocat/hello-world",
+                  "description": "The name of the entity for the budget (enterprise does not require a name)."
+                },
+                "user": {
+                  "type": "string",
+                  "example": "octocat",
+                  "description": "The user login when the budget is scoped to a single user (`user` scope)."
+                },
+                "budget_product_sku": {
+                  "type": "string",
+                  "description": "A single product or sku to apply the budget to."
+                },
+                "budget_alerting": {
+                  "type": "object",
+                  "properties": {
+                    "will_alert": {
+                      "type": "boolean",
+                      "example": true,
+                      "description": "Whether alerts are enabled for this budget"
+                    },
+                    "alert_recipients": {
+                      "type": "array",
+                      "example": [
+                        "mona",
+                        "lisa"
+                      ],
+                      "description": "Array of user login names who will receive alerts",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "will_alert",
+                    "alert_recipients"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "budget_type",
+                "budget_product_sku",
+                "budget_scope",
+                "budget_amount",
+                "prevent_further_usage",
+                "budget_alerting"
+              ]
+            }
+          },
+          "user": {
+            "type": "string",
+            "description": "User login included when the response is scoped with the `user` query parameter."
+          },
+          "effective_budget": {
+            "type": "object",
+            "description": "Effective user-level budget details returned when the response is scoped with the `user` query parameter.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The unique identifier of the effective budget."
+              },
+              "budget_amount": {
+                "type": "integer",
+                "description": "The budget amount for the effective budget."
+              },
+              "consumed_amount": {
+                "type": "number",
+                "description": "The consumed amount for the specified user within the effective budget."
+              }
+            },
+            "required": [
+              "id",
+              "budget_amount",
+              "consumed_amount"
+            ]
+          },
+          "has_next_page": {
+            "type": "boolean",
+            "description": "Indicates if there are more pages of results available (maps to hasNextPage from billing platform)"
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "Total number of budgets matching the query"
+          }
+        },
+        "required": [
+          "budgets"
+        ]
+      }
+order: 1000

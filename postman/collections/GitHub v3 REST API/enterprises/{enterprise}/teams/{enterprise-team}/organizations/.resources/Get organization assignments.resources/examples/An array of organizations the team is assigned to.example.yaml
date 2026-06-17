@@ -1,0 +1,119 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/teams/:enterprise-team/organizations?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: enterprise-team
+      value: string
+      description: The slug version of the enterprise team name. You can also substitute this value with the enterprise team id.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "login": "github",
+        "id": 1,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE=",
+        "url": "https://api.github.com/orgs/github",
+        "repos_url": "https://api.github.com/orgs/github/repos",
+        "events_url": "https://api.github.com/orgs/github/events",
+        "hooks_url": "https://api.github.com/orgs/github/hooks",
+        "issues_url": "https://api.github.com/orgs/github/issues",
+        "members_url": "https://api.github.com/orgs/github/members{/member}",
+        "public_members_url": "https://api.github.com/orgs/github/public_members{/member}",
+        "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+        "description": "A great organization"
+      }
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A GitHub organization.",
+          "title": "Organization Simple",
+          "type": "object",
+          "properties": {
+            "login": {
+              "type": "string",
+              "example": "github"
+            },
+            "id": {
+              "type": "integer",
+              "example": 1
+            },
+            "node_id": {
+              "type": "string",
+              "example": "MDEyOk9yZ2FuaXphdGlvbjE="
+            },
+            "url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github",
+              "format": "uri"
+            },
+            "repos_url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github/repos",
+              "format": "uri"
+            },
+            "events_url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github/events",
+              "format": "uri"
+            },
+            "hooks_url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github/hooks"
+            },
+            "issues_url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github/issues"
+            },
+            "members_url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github/members{/member}"
+            },
+            "public_members_url": {
+              "type": "string",
+              "example": "https://api.github.com/orgs/github/public_members{/member}"
+            },
+            "avatar_url": {
+              "type": "string",
+              "example": "https://github.com/images/error/octocat_happy.gif"
+            },
+            "description": {
+              "type": "string",
+              "example": "A great organization"
+            }
+          },
+          "required": [
+            "login",
+            "url",
+            "id",
+            "node_id",
+            "repos_url",
+            "events_url",
+            "hooks_url",
+            "issues_url",
+            "members_url",
+            "public_members_url",
+            "avatar_url",
+            "description"
+          ]
+        }
+      }
+order: 1000

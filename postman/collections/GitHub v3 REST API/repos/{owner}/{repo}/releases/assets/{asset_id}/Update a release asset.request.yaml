@@ -1,0 +1,80 @@
+$kind: http-request
+description: Users with push access to the repository can edit a release asset.
+url: "{{baseUrl}}/repos/:owner/:repo/releases/assets/:asset_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: asset_id
+    value: "5597"
+    description: The unique identifier of the asset.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "foo-1.0.0-osx.zip",
+      "label": "Mac binary"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The file name of the asset."
+        },
+        "label": {
+          "type": "string",
+          "description": "An alternate short description of the asset. Used in place of the filename."
+        },
+        "state": {
+          "type": "string",
+          "example": "\"uploaded\""
+        }
+      }
+    }
+examples: ./.resources/Update a release asset.resources/examples
+order: 2000

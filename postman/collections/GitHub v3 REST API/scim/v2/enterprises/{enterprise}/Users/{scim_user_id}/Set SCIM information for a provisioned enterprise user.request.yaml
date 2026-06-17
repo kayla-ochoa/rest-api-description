@@ -1,0 +1,248 @@
+$kind: http-request
+description: |-
+  Replaces an existing provisioned user's information.
+
+  You must supply complete user information, just as you would when provisioning them initially. Any previously existing data not provided will be deleted. To update only a specific attribute, refer to the [Update an attribute for a SCIM user](#update-an-attribute-for-a-scim-enterprise-user) endpoint.
+
+  > [!WARNING]
+  > Setting `active: false` will suspend a user. As a result, their handle and primary email address will be obfuscated.
+  >
+  > ```
+  >{
+  >  "schemas": [
+  >    "urn:ietf:params:scim:schemas:core:2.0:User"
+  >  ],
+  >  "externalId": "E012345",
+  >  "active": false,
+  >  "userName": "E012345",
+  >  "name": {
+  >    "familyName": "Octocat",
+  >    "givenName": "Mona",
+  >    "middleName": "Lisa"
+  >  },
+  >  "displayName": "Mona Lisa",
+  >  "emails": [
+  >    {
+  >      "value": "mlisa@example.com",
+  >      "type": "work",
+  >      "primary": true
+  >    }
+  >  ],
+  >  "roles": [
+  >    {
+  >      "value": "User"
+  >    }
+  >  ]
+  >}
+  > ```
+url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Users/:scim_user_id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/scim+json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_user_id
+    value: string
+    description: The unique identifier of the SCIM user.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "schemas": [
+        "urn:ietf:params:scim:schemas:core:2.0:User"
+      ],
+      "externalId": "E012345",
+      "active": true,
+      "userName": "E012345",
+      "name": {
+        "formatted": "Ms. Mona Lisa Octocat",
+        "familyName": "Octocat",
+        "givenName": "Mona",
+        "middleName": "Lisa"
+      },
+      "displayName": "Mona Lisa",
+      "emails": [
+        {
+          "value": "mlisa@example.com",
+          "type": "work",
+          "primary": true
+        }
+      ],
+      "roles": [
+        {
+          "value": "user",
+          "primary": false
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "schemas": {
+          "type": "array",
+          "example": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "description": "The URIs that are used to indicate the namespaces of the SCIM schemas.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "externalId": {
+          "type": "string",
+          "example": "E012345",
+          "description": "A unique identifier for the resource as defined by the provisioning client."
+        },
+        "active": {
+          "type": "boolean",
+          "example": true,
+          "description": "Whether the user active in the IdP."
+        },
+        "userName": {
+          "type": "string",
+          "example": "E012345",
+          "description": "The username for the user."
+        },
+        "name": {
+          "type": "object",
+          "properties": {
+            "formatted": {
+              "type": "string",
+              "example": "Ms. Mona Lisa Octocat",
+              "description": "The full name, including all middle names, titles, and suffixes as appropriate, formatted for display."
+            },
+            "familyName": {
+              "type": "string",
+              "example": "Octocat",
+              "description": "The family name of the user."
+            },
+            "givenName": {
+              "type": "string",
+              "example": "Mona",
+              "description": "The given name of the user."
+            },
+            "middleName": {
+              "type": "string",
+              "example": "Lisa",
+              "description": "The middle name(s) of the user."
+            }
+          },
+          "required": [
+            "familyName",
+            "givenName"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "example": "Mona Lisa",
+          "description": "A human-readable name for the user."
+        },
+        "emails": {
+          "type": "array",
+          "description": "The emails for the user.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "mlisa@example.com",
+                "description": "The email address."
+              },
+              "type": {
+                "type": "string",
+                "example": "work",
+                "description": "The type of email address."
+              },
+              "primary": {
+                "type": "boolean",
+                "example": true,
+                "description": "Whether this email address is the primary address."
+              }
+            },
+            "required": [
+              "value",
+              "type",
+              "primary"
+            ]
+          }
+        },
+        "roles": {
+          "type": "array",
+          "description": "The roles assigned to the user.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "display": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "27d9891d-2c17-4f45-a262-781a0e55c80a",
+                  "guest_collaborator",
+                  "1ebc4a02-e56c-43a6-92a5-02ee09b90824",
+                  "enterprise_owner",
+                  "981df190-8801-4618-a08a-d91f6206c954",
+                  "ba4987ab-a1c3-412a-b58c-360fc407cb10",
+                  "billing_manager",
+                  "0e338b8c-cc7f-498a-928d-ea3470d7e7e3",
+                  "e6be2762-e4ad-4108-b72d-1bbe884a0f91"
+                ],
+                "example": "user",
+                "description": "The role value representing a user role in GitHub."
+              },
+              "primary": {
+                "type": "boolean",
+                "example": false,
+                "description": "Is the role a primary role for the user."
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemas",
+        "externalId",
+        "userName",
+        "active",
+        "displayName",
+        "emails"
+      ]
+    }
+examples: ./.resources/Set SCIM information for a provisioned enterprise user.resources/examples
+order: 2000

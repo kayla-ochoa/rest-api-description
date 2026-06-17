@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  This checks to see if the current user is subscribed to a thread. You can also [get a repository subscription](https://docs.github.com/enterprise-cloud@latest/rest/activity/watching#get-a-repository-subscription).
+
+  Note that subscriptions are only generated if a user is participating in a conversation--for example, they've replied to the thread, were **@mentioned**, or manually subscribe to a thread.
+url: "{{baseUrl}}/notifications/threads/:thread_id/subscription"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: thread_id
+    value: "5597"
+    description: The unique identifier of the notification thread. This corresponds to the value returned in the `id` field when you retrieve notifications (for example with the [`GET /notifications` operation](https://docs.github.com/enterprise-cloud@latest/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a thread subscription for the authenticated user.resources/examples
+order: 1000

@@ -1,0 +1,39 @@
+$kind: http-request
+description: Deletes a SCIM user from an organization.
+url: "{{baseUrl}}/scim/v2/organizations/:org/Users/:scim_user_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_user_id
+    value: string
+    description: The unique identifier of the SCIM user.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a SCIM user from an organization.resources/examples
+order: 4000

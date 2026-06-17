@@ -1,0 +1,96 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/issues?milestone=string&state=open&assignee=string&type=string&creator=string&mentioned=string&issue_field_values=string&labels=string&sort=created&direction=desc&since=1983-09-25T03:38:29.269Z&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: milestone
+      value: string
+      description: If an `integer` is passed, it should refer to a milestone by its `number` field. If the string `*` is passed, issues with any milestone are accepted. If the string `none` is passed, issues without milestones are returned.
+    - key: state
+      value: open
+      description: Indicates the state of the issues to return.
+    - key: assignee
+      value: string
+      description: Can be the name of a user. Pass in `none` for issues with no assigned user, and `*` for issues assigned to any user.
+    - key: type
+      value: string
+      description: Can be the name of an issue type. If the string `*` is passed, issues with any type are accepted. If the string `none` is passed, issues without type are returned.
+    - key: creator
+      value: string
+      description: The user that created the issue.
+    - key: mentioned
+      value: string
+      description: A user that's mentioned in the issue.
+    - key: issue_field_values
+      value: string
+      description: |-
+        A comma-separated list of issue field filters in `field_slug:value` format.
+        Only issues matching all specified field values are returned.
+        Requires issue fields to be enabled for the repository. Issue fields are
+        not available for user-owned repositories, and field availability for
+        organization-owned public repositories depends on the organization's
+        visibility settings. For example, `priority:Urgent,severity:High` filters
+        issues where the `priority` field is `Urgent` AND the `severity` field is
+        `High`.
+    - key: labels
+      value: string
+      description: "A list of comma separated label names. Example: `bug,ui,@high`"
+    - key: sort
+      value: created
+      description: What to sort results by.
+    - key: direction
+      value: desc
+      description: The direction to sort the results by.
+    - key: since
+      value: 1983-09-25T03:38:29.269Z
+      description: "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

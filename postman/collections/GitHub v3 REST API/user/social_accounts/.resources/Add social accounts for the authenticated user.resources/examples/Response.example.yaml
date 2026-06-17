@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/social_accounts"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "account_urls": [
+          "https://facebook.com/GitHub",
+          "https://www.youtube.com/@GitHub"
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "provider": "twitter",
+          "url": "https://twitter.com/github"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Social media account",
+          "title": "Social account",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "example": "linkedin"
+            },
+            "url": {
+              "type": "string",
+              "example": "https://www.linkedin.com/company/github/"
+            }
+          },
+          "required": [
+            "provider",
+            "url"
+          ]
+        }
+      }
+order: 1000

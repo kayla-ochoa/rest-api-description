@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/content_exclusion"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "git@github.com:*/copilot": [
+          "/__tests__/**"
+        ],
+        "octo-org/octo-repo": [
+          "/src/some-dir/kernel.rs"
+        ]
+      }
+    $type: |-
+      {
+        "description": "List all Copilot Content Exclusion rules for an enterprise.",
+        "title": "Copilot Enterprise Content Exclusion Details",
+        "type": "object"
+      }
+order: 1000

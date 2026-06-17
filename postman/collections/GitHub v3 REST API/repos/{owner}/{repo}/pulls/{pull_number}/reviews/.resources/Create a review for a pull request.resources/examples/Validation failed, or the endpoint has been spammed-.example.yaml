@@ -1,0 +1,74 @@
+$kind: http-example
+name: Validation failed, or the endpoint has been spammed.
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/pulls/:pull_number/reviews"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: pull_number
+      value: "5597"
+      description: The number that identifies the pull request.
+  body:
+    type: json
+    content: |-
+      {
+        "commit_id": "ecdd80bb57125d7ba9641ffaa4d7d2c19d3f3091",
+        "body": "This is close to perfect! Please address the suggested inline change.",
+        "event": "REQUEST_CHANGES",
+        "comments": [
+          {
+            "path": "file.md",
+            "position": 6,
+            "body": "Please add more information here, and fix this typo."
+          }
+        ]
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Validation Error Simple",
+        "title": "Validation Error Simple",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "message",
+          "documentation_url"
+        ]
+      }
+order: 3000

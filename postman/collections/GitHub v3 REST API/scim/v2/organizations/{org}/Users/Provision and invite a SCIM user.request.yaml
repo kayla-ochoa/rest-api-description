@@ -1,0 +1,138 @@
+$kind: http-request
+description: Provisions organization membership for a user, and sends an activation email to the email address. If the user was previously a member of the organization, the invitation will reinstate any former privileges that the user had. For more information about reinstating former members, see "[Reinstating a former member of your organization](https://docs.github.com/enterprise-cloud@latest/organizations/managing-membership-in-your-organization/reinstating-a-former-member-of-your-organization)."
+url: "{{baseUrl}}/scim/v2/organizations/:org/Users"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/scim+json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "userName": "mona.octocat@okta.example.com",
+      "externalId": "a7d0f98382",
+      "name": {
+        "givenName": "Monalisa",
+        "familyName": "Octocat",
+        "formatted": "Monalisa Octocat"
+      },
+      "emails": [
+        {
+          "value": "mona.octocat@okta.example.com",
+          "primary": true
+        },
+        {
+          "value": "monalisa@octocat.github.com"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "userName": {
+          "type": "string",
+          "example": "someone@example.com",
+          "description": "Configured by the admin. Could be an email, login, or username"
+        },
+        "displayName": {
+          "type": "string",
+          "example": "Jon Doe",
+          "description": "The name of the user, suitable for display to end-users"
+        },
+        "name": {
+          "type": "object",
+          "example": {
+            "givenName": "Jane",
+            "familyName": "User"
+          },
+          "properties": {
+            "givenName": {
+              "type": "string"
+            },
+            "familyName": {
+              "type": "string"
+            },
+            "formatted": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "givenName",
+            "familyName"
+          ]
+        },
+        "emails": {
+          "type": "array",
+          "example": [
+            {
+              "value": "someone@example.com",
+              "primary": true
+            },
+            {
+              "value": "another@example.com",
+              "primary": false
+            }
+          ],
+          "description": "user emails",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "primary": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "externalId": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "userName",
+        "name",
+        "emails"
+      ]
+    }
+examples: ./.resources/Provision and invite a SCIM user.resources/examples
+order: 3000

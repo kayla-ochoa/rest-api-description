@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Groups/:scim_group_id?excludedAttributes=members"
+  method: GET
+  queryParams:
+    - key: excludedAttributes
+      value: members
+      description: Excludes the specified attribute from being returned in the results. Using this parameter can speed up response time.
+  pathVariables:
+    - key: scim_group_id
+      value: 7fce0092-d52e-4f76-b727-3955bd72c939
+      description: A unique identifier of the SCIM group.
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: ""
+order: 3000

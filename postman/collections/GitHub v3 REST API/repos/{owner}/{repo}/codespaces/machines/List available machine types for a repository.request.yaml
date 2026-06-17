@@ -1,0 +1,73 @@
+$kind: http-request
+description: |-
+  List the machine types available for a given repository based on its configuration.
+
+  OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/codespaces/machines?location=WestUs2&client_ip=string&ref=main"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: location
+    value: WestUs2
+    description: The location to check for available machines. Assigned by IP if not provided.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "WestUs2"
+          }
+        }
+      }
+  - key: client_ip
+    value: string
+    description: IP for location auto-detection when proxying a request
+    $type: string
+  - key: ref
+    value: main
+    description: The branch or commit to check for prebuild availability and devcontainer restrictions.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "main"
+          }
+        }
+      }
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List available machine types for a repository.resources/examples
+order: 1000

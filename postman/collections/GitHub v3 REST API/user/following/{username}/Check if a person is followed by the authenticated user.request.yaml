@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/user/following/:username"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Check if a person is followed by the authenticated user.resources/examples
+order: 1000

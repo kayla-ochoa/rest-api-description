@@ -1,0 +1,84 @@
+$kind: http-request
+description: |-
+  Creates a new resource in a specific Copilot Space owned by a user.
+  The authenticated user must have write permissions on the space.
+
+  The following resource types are supported: `repository`, `github_file`, `free_text`, `github_issue`, `github_pull_request`.
+  The `uploaded_text_file` and `media_content` types are not supported via this endpoint.
+
+  For `github_file` resources, if a resource with the same repository, file path, and SHA already exists, the existing resource is returned with a `200` status.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/resources"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "resource_type": "free_text",
+      "metadata": {
+        "name": "notes.txt",
+        "text": "Some helpful notes"
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "resource_type": {
+          "type": "string",
+          "enum": [
+            "repository",
+            "github_file",
+            "free_text",
+            "github_issue",
+            "github_pull_request"
+          ],
+          "description": "The type of resource to create."
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Resource-specific metadata."
+        }
+      },
+      "required": [
+        "resource_type",
+        "metadata"
+      ]
+    }
+examples: ./.resources/Create a resource for a Copilot Space for a user.resources/examples
+order: 3000

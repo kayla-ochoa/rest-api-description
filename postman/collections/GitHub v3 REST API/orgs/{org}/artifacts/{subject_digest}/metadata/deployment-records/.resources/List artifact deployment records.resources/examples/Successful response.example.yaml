@@ -1,0 +1,100 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/artifacts/:subject_digest/metadata/deployment-records"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: subject_digest
+      value: sha256:dae60e044dfc8ec82fbc3462c9f07cdd9937c843cd67842a09c6483d14ea243e
+      description: The SHA256 digest of the artifact, in the form `sha256:HEX_DIGEST`.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 1,
+        "deployment_records": [
+          {
+            "id": 123,
+            "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
+            "logical_environment": "prod",
+            "physical_environment": "pacific-east",
+            "cluster": "moda-1",
+            "deployment_name": "prod-deployment",
+            "tags": {
+              "data": "sensitive"
+            },
+            "created": "2011-01-26T19:14:43Z",
+            "updated_at": "2011-01-26T19:14:43Z",
+            "attestation_id": 456
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer",
+            "example": 3,
+            "description": "The number of deployment records for this digest and organization"
+          },
+          "deployment_records": {
+            "type": "array",
+            "items": {
+              "description": "Artifact Metadata Deployment Record",
+              "title": "Artifact Deployment Record",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "digest": {
+                  "type": "string"
+                },
+                "logical_environment": {
+                  "type": "string"
+                },
+                "physical_environment": {
+                  "type": "string"
+                },
+                "cluster": {
+                  "type": "string"
+                },
+                "deployment_name": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "object"
+                },
+                "runtime_risks": {
+                  "type": "array",
+                  "description": "A list of runtime risks associated with the deployment.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string"
+                },
+                "attestation_id": {
+                  "type": "integer",
+                  "description": "The ID of the provenance attestation associated with the deployment record."
+                }
+              }
+            }
+          }
+        }
+      }
+order: 1000

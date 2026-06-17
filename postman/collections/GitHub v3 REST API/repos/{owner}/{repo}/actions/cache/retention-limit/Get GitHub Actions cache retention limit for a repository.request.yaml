@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for, if
+  not manually removed or evicted due to size constraints.
+
+  OAuth tokens and personal access tokens (classic) need the `admin:repository` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/cache/retention-limit"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get GitHub Actions cache retention limit for a repository.resources/examples
+order: 1000

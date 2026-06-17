@@ -1,0 +1,76 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/organizations/:org/Users?startIndex=5597&count=5597&filter=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: startIndex
+      value: "5597"
+      description: "Used for pagination: the index of the first result to return."
+    - key: count
+      value: "5597"
+      description: "Used for pagination: the number of results to return."
+    - key: filter
+      value: string
+      description: |-
+        Filters results using the equals query parameter operator (`eq`). You can filter results that are equal to `id`, `userName`, `emails`, and `externalId`. For example, to search for an identity with the `userName` Octocat, you would use this query:
+
+        `?filter=userName%20eq%20\"Octocat\"`.
+
+        To filter results for the identity with the email `octocat@github.com`, you would use this query:
+
+        `?filter=emails%20eq%20\"octocat@github.com\"`.
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 429
+  statusText: Too Many Requests
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "detail": "string",
+        "status": 5419,
+        "scimType": "string",
+        "schemas": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Scim Error",
+        "title": "Scim Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "scimType": {
+            "type": "string"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+order: 6000

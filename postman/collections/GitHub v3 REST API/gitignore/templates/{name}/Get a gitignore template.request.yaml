@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Get the content of a gitignore template.
+
+  This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+
+  - **`application/vnd.github.raw+json`**: Returns the raw .gitignore contents.
+url: "{{baseUrl}}/gitignore/templates/:name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: name
+    value: string
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a gitignore template.resources/examples
+order: 1000

@@ -1,0 +1,65 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/classrooms?page=1&per_page=30"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1296269,
+        "name": "Programming Elixir",
+        "archived": "false,",
+        "url": "https://classroom.github.com/classrooms/1-programming-elixir"
+      }
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A GitHub Classroom classroom",
+          "title": "Simple Classroom",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 42,
+              "description": "Unique identifier of the classroom."
+            },
+            "name": {
+              "type": "string",
+              "example": "Programming Elixir",
+              "description": "The name of the classroom."
+            },
+            "archived": {
+              "type": "boolean",
+              "example": false,
+              "description": "Returns whether classroom is archived or not."
+            },
+            "url": {
+              "type": "string",
+              "example": "https://classroom.github.com/classrooms/1-programming-elixir",
+              "description": "The url of the classroom on GitHub Classroom."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "archived",
+            "url"
+          ]
+        }
+      }
+order: 1000

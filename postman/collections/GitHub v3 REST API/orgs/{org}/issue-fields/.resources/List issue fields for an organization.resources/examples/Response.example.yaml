@@ -1,0 +1,197 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/issue-fields"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "node_id": "IFT_kwDNAd3NAZo",
+          "name": "Text field",
+          "description": "DRI",
+          "data_type": "text",
+          "created_at": "2024-12-11T14:39:09Z",
+          "updated_at": "2024-12-11T14:39:09Z"
+        },
+        {
+          "id": 2,
+          "node_id": "IFSS_kwDNAd3NAZs",
+          "name": "Priority",
+          "description": "Level of importance",
+          "data_type": "single_select",
+          "options": [
+            {
+              "id": 1,
+              "name": "High",
+              "color": "red"
+            },
+            {
+              "id": 2,
+              "name": "Medium",
+              "color": "yellow"
+            },
+            {
+              "id": 3,
+              "name": "Low",
+              "color": "green"
+            }
+          ],
+          "created_at": "2024-12-11T14:39:09Z",
+          "updated_at": "2024-12-11T14:39:09Z"
+        },
+        {
+          "id": 3,
+          "node_id": "IFMS_kwDNAd3NAZt",
+          "name": "Categories",
+          "description": "Issue categories",
+          "data_type": "multi_select",
+          "options": [
+            {
+              "id": 4,
+              "name": "Frontend",
+              "color": "blue"
+            },
+            {
+              "id": 5,
+              "name": "Backend",
+              "color": "green"
+            },
+            {
+              "id": 6,
+              "name": "Infrastructure",
+              "color": "purple"
+            }
+          ],
+          "created_at": "2024-12-11T14:39:09Z",
+          "updated_at": "2024-12-11T14:39:09Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A custom attribute defined at the organization level for attaching structured data to issues.",
+          "title": "Issue Field",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "The unique identifier of the issue field."
+            },
+            "node_id": {
+              "type": "string",
+              "description": "The node identifier of the issue field."
+            },
+            "name": {
+              "type": "string",
+              "description": "The name of the issue field."
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the issue field."
+            },
+            "data_type": {
+              "type": "string",
+              "enum": [
+                "text",
+                "date",
+                "single_select",
+                "multi_select",
+                "number"
+              ],
+              "description": "The data type of the issue field."
+            },
+            "visibility": {
+              "type": "string",
+              "enum": [
+                "organization_members_only",
+                "all"
+              ],
+              "description": "The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or `all` (visible to all users who can see issues)."
+            },
+            "options": {
+              "type": "array",
+              "description": "Available options for single select and multi select fields.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The unique identifier of the option."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "The name of the option."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "The description of the option."
+                  },
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "gray",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "orange",
+                      "red",
+                      "pink",
+                      "purple"
+                    ],
+                    "description": "The color of the option."
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "description": "The priority of the option for ordering."
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "description": "The time the option was created.",
+                    "format": "date-time"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "description": "The time the option was last updated.",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              }
+            },
+            "created_at": {
+              "type": "string",
+              "description": "The time the issue field was created.",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "description": "The time the issue field was last updated.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "node_id",
+            "name",
+            "data_type"
+          ]
+        }
+      }
+order: 1000

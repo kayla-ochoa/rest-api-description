@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Removes a repository custom property from being included in the OIDC token for repository actions in an organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/oidc/customization/properties/repo/:custom_property_name"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The name of the custom property to remove from OIDC token inclusion
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an OIDC custom property inclusion for an organization.resources/examples
+order: 1000

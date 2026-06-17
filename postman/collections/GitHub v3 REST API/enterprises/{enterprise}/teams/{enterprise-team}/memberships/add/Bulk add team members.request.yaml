@@ -1,0 +1,66 @@
+$kind: http-request
+description: Add multiple team members to an enterprise team.
+url: "{{baseUrl}}/enterprises/:enterprise/teams/:enterprise-team/memberships/add"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: enterprise-team
+    value: string
+    description: The slug version of the enterprise team name. You can also substitute this value with the enterprise team id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "usernames": [
+        "monalisa",
+        "octocat"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "usernames": {
+          "type": "array",
+          "description": "The GitHub user handles to add to the team.",
+          "items": {
+            "type": "string",
+            "description": "The handle for the GitHub user account."
+          }
+        }
+      },
+      "required": [
+        "usernames"
+      ]
+    }
+examples: ./.resources/Bulk add team members.resources/examples
+order: 1000

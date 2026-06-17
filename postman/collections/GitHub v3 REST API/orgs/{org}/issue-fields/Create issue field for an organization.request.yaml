@@ -1,0 +1,133 @@
+$kind: http-request
+description: |-
+  Creates a new issue field for an organization.
+
+  You can find out more about issue fields in [Managing issue fields in an organization](https://docs.github.com/enterprise-cloud@latest/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+
+  To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
+  personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/issue-fields"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Priority",
+      "description": "Level of importance for the issue",
+      "data_type": "single_select",
+      "options": [
+        {
+          "name": "High",
+          "description": "High priority",
+          "color": "red"
+        },
+        {
+          "name": "Medium",
+          "description": "Medium priority",
+          "color": "yellow"
+        },
+        {
+          "name": "Low",
+          "description": "Low priority",
+          "color": "green"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the issue field."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the issue field."
+        },
+        "data_type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "date",
+            "single_select",
+            "multi_select",
+            "number"
+          ],
+          "description": "The data type of the issue field."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "organization_members_only",
+            "all"
+          ],
+          "description": "The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or `all` (visible to all users who can see issues). Only used when the visibility settings feature is enabled. Defaults to `organization_members_only`."
+        },
+        "options": {
+          "type": "array",
+          "description": "Options for select fields. Required when data_type is 'single_select' or 'multi_select'.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Name of the option."
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the option."
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "gray",
+                  "blue",
+                  "green",
+                  "yellow",
+                  "orange",
+                  "red",
+                  "pink",
+                  "purple"
+                ],
+                "description": "Color for the option."
+              },
+              "priority": {
+                "type": "integer",
+                "description": "Priority of the option for ordering."
+              }
+            },
+            "required": [
+              "name",
+              "color",
+              "priority"
+            ]
+          }
+        }
+      },
+      "required": [
+        "name",
+        "data_type"
+      ]
+    }
+examples: ./.resources/Create issue field for an organization.resources/examples
+order: 3000

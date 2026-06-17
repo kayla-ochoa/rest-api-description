@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:username/attestations/delete-request"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+  body:
+    type: json
+    content: |-
+      {
+        "subject_digests": [
+          "sha256:abc123",
+          "sha512:def456"
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

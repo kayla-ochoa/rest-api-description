@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot/billing/selected_users"
+  method: DELETE
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "selected_usernames": [
+          "cooluser1",
+          "hacker2",
+          "octocat"
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "seats_cancelled": 5
+      }
+    $type: |-
+      {
+        "description": "The total number of seats set to \"pending cancellation\" for the specified users.",
+        "type": "object",
+        "properties": {
+          "seats_cancelled": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seats_cancelled"
+        ]
+      }
+order: 1000

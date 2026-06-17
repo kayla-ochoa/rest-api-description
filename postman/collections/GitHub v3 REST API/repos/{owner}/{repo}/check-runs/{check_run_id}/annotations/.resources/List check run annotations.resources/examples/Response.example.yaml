@@ -1,0 +1,109 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/check-runs/:check_run_id/annotations?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: check_run_id
+      value: "5597"
+      description: The unique identifier of the check run.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "path": "README.md",
+          "start_line": 2,
+          "end_line": 2,
+          "start_column": 5,
+          "end_column": 10,
+          "annotation_level": "warning",
+          "title": "Spell Checker",
+          "message": "Check your spelling for 'banaas'.",
+          "raw_details": "Do you mean 'bananas' or 'banana'?",
+          "blob_href": "https://api.github.com/repos/github/rest-api-description/git/blobs/abc"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Check Annotation",
+          "title": "Check Annotation",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "example": "README.md"
+            },
+            "start_line": {
+              "type": "integer",
+              "example": 2
+            },
+            "end_line": {
+              "type": "integer",
+              "example": 2
+            },
+            "start_column": {
+              "type": "integer",
+              "example": 5
+            },
+            "end_column": {
+              "type": "integer",
+              "example": 10
+            },
+            "annotation_level": {
+              "type": "string",
+              "example": "warning"
+            },
+            "title": {
+              "type": "string",
+              "example": "Spell Checker"
+            },
+            "message": {
+              "type": "string",
+              "example": "Check your spelling for 'banaas'."
+            },
+            "raw_details": {
+              "type": "string",
+              "example": "Do you mean 'bananas' or 'banana'?"
+            },
+            "blob_href": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "blob_href",
+            "start_line",
+            "end_line",
+            "start_column",
+            "end_column",
+            "annotation_level",
+            "title",
+            "message",
+            "raw_details"
+          ]
+        }
+      }
+order: 1000

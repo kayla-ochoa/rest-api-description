@@ -1,0 +1,69 @@
+$kind: http-request
+description: |-
+  Restores a package version owned by the authenticated user.
+
+  You can restore a deleted package version under the following conditions:
+    - The package was deleted within the last 30 days.
+    - The same package namespace and version is still available and not reused for a new package. If the same package namespace is not available, you will not be able to restore your package. In this scenario, to restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "[About permissions for GitHub Packages](https://docs.github.com/enterprise-cloud@latest/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+url: "{{baseUrl}}/user/packages/:package_type/:package_name/versions/:package_version_id/restore"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: package_type
+    value: maven
+    description: The type of supported package. Packages in GitHub's Gradle registry have the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the type `container`. You can use the type `docker` to find images that were pushed to GitHub's Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the Container registry.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "npm",
+              "maven",
+              "rubygems",
+              "docker",
+              "nuget",
+              "container"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: package_name
+    value: string
+    description: The name of the package.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: package_version_id
+    value: "5597"
+    description: Unique identifier of the package version.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Restore a package version for the authenticated user.resources/examples
+order: 1000

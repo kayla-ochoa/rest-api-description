@@ -1,0 +1,157 @@
+$kind: http-request
+description: |-
+  Allows you to change a provisioned user's individual attributes. To change a user's values, you must provide a specific `Operations` JSON format that contains at least one of the `add`, `remove`, or `replace` operations. For examples and more information on the SCIM operations format, see the [SCIM specification](https://tools.ietf.org/html/rfc7644#section-3.5.2).
+
+  > [!NOTE]
+  > Complicated SCIM `path` selectors that include filters are not supported. For example, a `path` selector defined as `"path": "emails[type eq \"work\"]"` will not work.
+
+  > [!WARNING]
+  > If you set `active:false` using the `replace` operation (as shown in the JSON example below), it removes the user from the organization, deletes the external identity, and deletes the associated `:scim_user_id`.
+  > ```
+  > {
+  >   "Operations":[{
+  >     "op":"replace",
+  >     "value":{
+  >       "active":false
+  >     }
+  >   }]
+  > }
+  > ```
+url: "{{baseUrl}}/scim/v2/organizations/:org/Users/:scim_user_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/scim+json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_user_id
+    value: string
+    description: The unique identifier of the SCIM user.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "Operations": [
+        {
+          "op": "replace",
+          "value": {
+            "displayName": "Octocat"
+          }
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Operations": {
+          "type": "array",
+          "example": [
+            {
+              "op": "replace",
+              "value": {
+                "active": false
+              }
+            }
+          ],
+          "description": "Set of operations to be performed",
+          "items": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "add",
+                  "remove",
+                  "replace"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "userName": {
+                        "type": "string"
+                      },
+                      "externalId": {
+                        "type": "string"
+                      },
+                      "givenName": {
+                        "type": "string"
+                      },
+                      "familyName": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "primary": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          }
+        }
+      },
+      "required": [
+        "Operations"
+      ]
+    }
+examples: ./.resources/Update an attribute for a SCIM user.resources/examples
+order: 3000

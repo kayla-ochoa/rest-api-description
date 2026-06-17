@@ -1,0 +1,69 @@
+$kind: http-request
+name: Review requests to access organization resources with fine-grained personal access tokens
+description: |-
+  Approves or denies multiple pending requests to access organization resources via a fine-grained personal access token.
+
+  Only GitHub Apps can use this endpoint.
+url: "{{baseUrl}}/orgs/:org/personal-access-token-requests"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "pat_request_ids": [
+        42,
+        73
+      ],
+      "action": "deny",
+      "reason": "Access is too broad."
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "pat_request_ids": {
+          "type": "array",
+          "description": "Unique identifiers of the requests for access via fine-grained personal access token. Must be formed of between 1 and 100 `pat_request_id` values.",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "deny"
+          ],
+          "description": "Action to apply to the requests."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Reason for approving or denying the requests. Max 1024 characters."
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+examples: ./.resources/Review requests to access organization resources with fine-grain.resources/examples
+order: 3000

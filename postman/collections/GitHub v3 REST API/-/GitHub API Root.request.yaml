@@ -1,0 +1,8 @@
+$kind: http-request
+description: Get Hypermedia links to resources accessible in GitHub's REST API
+url: "{{baseUrl}}/"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/GitHub API Root.resources/examples
+order: 1000

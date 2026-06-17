@@ -1,0 +1,19 @@
+$kind: http-example
+name: Response if the enterprise roles feature is not enabled for the enterprise, or validation failed.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/enterprise-roles/users/:username"
+  method: DELETE
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 4000

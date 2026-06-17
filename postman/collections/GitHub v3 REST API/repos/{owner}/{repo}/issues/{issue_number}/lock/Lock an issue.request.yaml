@@ -1,0 +1,80 @@
+$kind: http-request
+description: |-
+  Users with push access can lock an issue or pull request's conversation.
+
+  Note that, if you choose not to pass any parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see "[HTTP method](https://docs.github.com/enterprise-cloud@latest/rest/guides/getting-started-with-the-rest-api#http-method)."
+url: "{{baseUrl}}/repos/:owner/:repo/issues/:issue_number/lock"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: issue_number
+    value: "5597"
+    description: The number that identifies the issue.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "lock_reason": "off-topic"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "lock_reason": {
+          "type": "string",
+          "enum": [
+            "off-topic",
+            "too heated",
+            "resolved",
+            "spam"
+          ],
+          "description": "The reason for locking the issue or pull request conversation. Lock will fail if you don't use one of these reasons:  \n * `off-topic`  \n * `too heated`  \n * `resolved`  \n * `spam`"
+        }
+      }
+    }
+examples: ./.resources/Lock an issue.resources/examples
+order: 1000

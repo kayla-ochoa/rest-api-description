@@ -1,0 +1,39 @@
+$kind: http-request
+description: Gets a hosted compute network configuration configured in an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/network-configurations/:network_configuration_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: network_configuration_id
+    value: string
+    description: Unique identifier of the hosted compute network configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a hosted compute network configuration for an enterprise.resources/examples
+order: 1000

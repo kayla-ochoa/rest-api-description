@@ -1,0 +1,397 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/agents/repos/:owner/:repo/tasks/:task_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository. The name is not case sensitive.
+    - key: task_id
+      value: string
+      description: The unique identifier of the task.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "url": "https://api.github.com/agents/repos/octocat/hello-world/tasks/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "html_url": "https://github.com/octocat/hello-world/copilot/tasks/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "name": "Fix the login button on the homepage",
+        "creator": {
+          "id": 1
+        },
+        "creator_type": "user",
+        "owner": {
+          "id": 1
+        },
+        "repository": {
+          "id": 1296269
+        },
+        "state": "completed",
+        "session_count": 1,
+        "artifacts": [
+          {
+            "provider": "github",
+            "type": "pull",
+            "data": {
+              "id": 42
+            }
+          }
+        ],
+        "archived_at": null,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T01:00:00Z",
+        "sessions": [
+          {
+            "id": "s1a2b3c4-d5e6-7890-abcd-ef1234567890",
+            "name": "Fix the login button on the homepage",
+            "user": {
+              "id": 1
+            },
+            "owner": {
+              "id": 1
+            },
+            "repository": {
+              "id": 1296269
+            },
+            "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "state": "completed",
+            "created_at": "2025-01-01T00:00:00Z",
+            "updated_at": "2025-01-01T01:00:00Z",
+            "completed_at": "2025-01-01T01:00:00Z",
+            "prompt": "Fix the login button on the homepage",
+            "head_ref": "copilot/fix-1",
+            "base_ref": "main",
+            "model": "claude-sonnet-4.6"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique task identifier"
+              },
+              "url": {
+                "type": "string",
+                "description": "API URL for this task"
+              },
+              "html_url": {
+                "type": "string",
+                "description": "Web URL for this task"
+              },
+              "name": {
+                "type": "string",
+                "description": "Human-readable name derived from the task prompt"
+              },
+              "creator": {
+                "description": "The entity who created this task",
+                "oneOf": [
+                  {
+                    "description": "A GitHub user",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "The unique identifier of the user",
+                        "format": "int64"
+                      }
+                    }
+                  }
+                ]
+              },
+              "creator_type": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "organization"
+                ],
+                "description": "Type of the task creator"
+              },
+              "user_collaborators": {
+                "type": "array",
+                "deprecated": true,
+                "description": "User objects of collaborators on this task",
+                "items": {
+                  "description": "A GitHub user",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "The unique identifier of the user",
+                      "format": "int64"
+                    }
+                  }
+                }
+              },
+              "owner": {
+                "type": "object",
+                "description": "The owner of the repository",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The unique identifier of the user",
+                    "format": "int64"
+                  }
+                }
+              },
+              "repository": {
+                "type": "object",
+                "description": "The repository this task belongs to",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The unique identifier of the repository",
+                    "format": "int64"
+                  }
+                }
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "queued",
+                  "in_progress",
+                  "completed",
+                  "failed",
+                  "idle",
+                  "waiting_for_user",
+                  "timed_out",
+                  "cancelled"
+                ],
+                "description": "Current state of the task, derived from its most recent session"
+              },
+              "session_count": {
+                "type": "integer",
+                "description": "Number of sessions in this task",
+                "format": "int32"
+              },
+              "artifacts": {
+                "type": "array",
+                "description": "Resources created by this task (PRs, branches, etc.)",
+                "items": {
+                  "description": "A resource generated by the task",
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "type": "string",
+                      "enum": [
+                        "github"
+                      ],
+                      "description": "Provider namespace"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "pull",
+                        "branch"
+                      ],
+                      "description": "Type of artifact. Available Values: `pull`, `branch`.\n"
+                    },
+                    "data": {
+                      "description": "Resource data (shape depends on type)",
+                      "oneOf": [
+                        {
+                          "description": "A GitHub resource (pull request, issue, etc.)",
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "description": "GitHub resource ID",
+                              "format": "int64"
+                            },
+                            "global_id": {
+                              "type": "string",
+                              "description": "GraphQL global ID"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ]
+                        },
+                        {
+                          "description": "A Git branch reference",
+                          "type": "object",
+                          "properties": {
+                            "head_ref": {
+                              "type": "string",
+                              "description": "Head branch name"
+                            },
+                            "base_ref": {
+                              "type": "string",
+                              "description": "Base branch name"
+                            }
+                          },
+                          "required": [
+                            "head_ref",
+                            "base_ref"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "type",
+                    "data"
+                  ]
+                }
+              },
+              "archived_at": {
+                "type": "string",
+                "description": "Timestamp when the task was archived, null if not archived",
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "description": "Timestamp of the most recent update",
+                "format": "date-time"
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Timestamp when the task was created",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "id",
+              "state",
+              "created_at"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sessions": {
+                "type": "array",
+                "description": "Sessions associated with this task",
+                "items": {
+                  "description": "Full session details within a task",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Session ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Session name"
+                    },
+                    "user": {
+                      "type": "object",
+                      "description": "The user who created this session",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "The unique identifier of the user",
+                          "format": "int64"
+                        }
+                      }
+                    },
+                    "owner": {
+                      "type": "object",
+                      "description": "The owner of the repository",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "The unique identifier of the user",
+                          "format": "int64"
+                        }
+                      }
+                    },
+                    "repository": {
+                      "type": "object",
+                      "description": "The repository this session belongs to",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "The unique identifier of the repository",
+                          "format": "int64"
+                        }
+                      }
+                    },
+                    "task_id": {
+                      "type": "string",
+                      "description": "Task ID this session belongs to"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "queued",
+                        "in_progress",
+                        "completed",
+                        "failed",
+                        "idle",
+                        "waiting_for_user",
+                        "timed_out",
+                        "cancelled"
+                      ],
+                      "description": "Current state of a session"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "description": "Creation timestamp",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "description": "Last update timestamp",
+                      "format": "date-time"
+                    },
+                    "completed_at": {
+                      "type": "string",
+                      "description": "Completion timestamp",
+                      "format": "date-time"
+                    },
+                    "prompt": {
+                      "type": "string",
+                      "description": "Content of the triggering event"
+                    },
+                    "head_ref": {
+                      "type": "string",
+                      "description": "Head branch name"
+                    },
+                    "base_ref": {
+                      "type": "string",
+                      "description": "Base branch name"
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "Model used for this session"
+                    },
+                    "error": {
+                      "type": "object",
+                      "description": "Error details for a failed session",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "Error message"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "state",
+                    "created_at"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is returned.
+url: "{{baseUrl}}/user/blocks/:username"
+method: PUT
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Block a user.resources/examples
+order: 2000

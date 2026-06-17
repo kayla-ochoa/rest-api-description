@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/pages/deployments/:pages_deployment_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: pages_deployment_id
+      value: "5597"
+      description: The ID of the Pages deployment. You can also give the commit SHA of the deployment.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "status": "succeed"
+      }
+    $type: |-
+      {
+        "title": "GitHub Pages deployment status",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "deployment_in_progress",
+              "syncing_files",
+              "finished_file_sync",
+              "updating_pages",
+              "purging_cdn",
+              "deployment_cancelled",
+              "deployment_failed",
+              "deployment_content_failed",
+              "deployment_attempt_error",
+              "deployment_lost",
+              "succeed"
+            ],
+            "description": "The current status of the deployment."
+          }
+        }
+      }
+order: 1000

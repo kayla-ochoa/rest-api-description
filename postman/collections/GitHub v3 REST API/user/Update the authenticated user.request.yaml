@@ -1,0 +1,60 @@
+$kind: http-request
+description: "**Note:** If your email is set to private and you send an `email` parameter as part of this request to update your profile, your privacy settings are still enforced: the email address will not be displayed on your public profile or via the API."
+url: "{{baseUrl}}/user"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "blog": "https://github.com/blog",
+      "name": "monalisa octocat"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Omar Jahandar",
+          "description": "The new name of the user."
+        },
+        "email": {
+          "type": "string",
+          "example": "omar@example.com",
+          "description": "The publicly visible email address of the user."
+        },
+        "blog": {
+          "type": "string",
+          "example": "blog.example.com",
+          "description": "The new blog URL of the user."
+        },
+        "twitter_username": {
+          "type": "string",
+          "example": "therealomarj",
+          "description": "The new Twitter username of the user."
+        },
+        "company": {
+          "type": "string",
+          "example": "Acme corporation",
+          "description": "The new company of the user."
+        },
+        "location": {
+          "type": "string",
+          "example": "Berlin, Germany",
+          "description": "The new location of the user."
+        },
+        "hireable": {
+          "type": "boolean",
+          "description": "The new hiring availability of the user."
+        },
+        "bio": {
+          "type": "string",
+          "description": "The new short biography of the user."
+        }
+      }
+    }
+examples: ./.resources/Update the authenticated user.resources/examples
+order: 29000

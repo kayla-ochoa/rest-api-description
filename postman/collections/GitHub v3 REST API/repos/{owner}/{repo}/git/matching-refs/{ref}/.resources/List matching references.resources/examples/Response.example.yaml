@@ -1,0 +1,99 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/git/matching-refs/:ref"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: ref
+      value: heads/feature-a
+      description: The Git reference. For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "ref": "refs/heads/feature-a",
+          "node_id": "MDM6UmVmcmVmcy9oZWFkcy9mZWF0dXJlLWE=",
+          "url": "https://api.github.com/repos/octocat/Hello-World/git/refs/heads/feature-a",
+          "object": {
+            "type": "commit",
+            "sha": "aa218f56b14c9653891f9e74264a383fa43fefbd",
+            "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/aa218f56b14c9653891f9e74264a383fa43fefbd"
+          }
+        },
+        {
+          "ref": "refs/heads/feature-b",
+          "node_id": "MDM6UmVmcmVmcy9oZWFkcy9mZWF0dXJlLWI=",
+          "url": "https://api.github.com/repos/octocat/Hello-World/git/refs/heads/feature-b",
+          "object": {
+            "type": "commit",
+            "sha": "612077ae6dffb4d2fbd8ce0cccaa58893b07b5ac",
+            "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/612077ae6dffb4d2fbd8ce0cccaa58893b07b5ac"
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Git references within a repository",
+          "title": "Git Reference",
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string"
+            },
+            "node_id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "object": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "sha": {
+                  "type": "string",
+                  "minLength": 40,
+                  "maxLength": 40,
+                  "example": "7638417db6d59f3c431d3e1f261cc637155684cd",
+                  "description": "SHA for the reference"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "type",
+                "sha",
+                "url"
+              ]
+            }
+          },
+          "required": [
+            "ref",
+            "node_id",
+            "url",
+            "object"
+          ]
+        }
+      }
+order: 1000

@@ -1,0 +1,40 @@
+$kind: http-request
+description: Gets the status and details of a usage report export by ID. The authenticated user must be an enterprise admin or billing manager.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/reports/:report_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: report_id
+    value: a5d189b3-c21b-7e05-ccbf-984705d42f94
+    description: The unique identifier (UUID) for the usage report export.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a usage report export.resources/examples
+order: 1000

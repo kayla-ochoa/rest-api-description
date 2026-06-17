@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/self-hosted-runners"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "disable_self_hosted_runners_for_all_orgs": false
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "disable_self_hosted_runners_for_all_orgs": {
+            "type": "boolean",
+            "description": "When true, repository-level runners will be disabled across all organizations in the enterprise"
+          }
+        },
+        "required": [
+          "disable_self_hosted_runners_for_all_orgs"
+        ]
+      }
+order: 1000

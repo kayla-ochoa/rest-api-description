@@ -1,0 +1,76 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/personal-access-tokens?per_page=30&page=1&sort=created_at&direction=desc&owner=owner[]=octocat1,owner[]=octocat2&repository=Hello-World&permission=issues_read&last_used_before=1983-09-25T03:38:29.269Z&last_used_after=1983-09-25T03:38:29.269Z&token_id=token_id[]=1,token_id[]=2"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: sort
+      value: created_at
+      description: The property by which to sort the results.
+    - key: direction
+      value: desc
+      description: The direction to sort the results by.
+    - key: owner
+      value: owner[]=octocat1,owner[]=octocat2
+      description: A list of owner usernames to use to filter the results.
+    - key: repository
+      value: Hello-World
+      description: The name of the repository to use to filter the results.
+    - key: permission
+      value: issues_read
+      description: The permission to use to filter the results.
+    - key: last_used_before
+      value: 1983-09-25T03:38:29.269Z
+      description: "Only show fine-grained personal access tokens used before the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: last_used_after
+      value: 1983-09-25T03:38:29.269Z
+      description: "Only show fine-grained personal access tokens used after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: token_id
+      value: token_id[]=1,token_id[]=2
+      description: The ID of the token
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

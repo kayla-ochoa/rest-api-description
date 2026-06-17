@@ -1,0 +1,183 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/runs/:run_id/concurrency_groups?per_page=30&before=string&after=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: before
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: after
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: run_id
+      value: "5597"
+      description: The unique identifier of the workflow run.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 2,
+        "concurrency_groups": [
+          {
+            "group_name": "deploy-prod",
+            "group_url": "https://api.github.com/repos/octocat/Hello-World/actions/concurrency_groups/deploy-prod",
+            "group_members": [
+              {
+                "run_id": 30433642,
+                "run_name": "Deploy to production",
+                "run_url": "https://api.github.com/repos/octocat/Hello-World/actions/runs/30433642",
+                "run_html_url": "https://github.com/octocat/Hello-World/actions/runs/30433642",
+                "status": "in_progress",
+                "position": 0,
+                "position_url": "https://api.github.com/repos/octocat/Hello-World/actions/concurrency_groups/deploy-prod?ahead_of_run=30433642"
+              }
+            ]
+          },
+          {
+            "group_name": "ci-build",
+            "group_url": "https://api.github.com/repos/octocat/Hello-World/actions/concurrency_groups/ci-build",
+            "group_members": [
+              {
+                "run_id": 30433642,
+                "run_name": "Deploy to production",
+                "run_url": "https://api.github.com/repos/octocat/Hello-World/actions/runs/30433642",
+                "run_html_url": "https://github.com/octocat/Hello-World/actions/runs/30433642",
+                "status": "pending",
+                "position": 2,
+                "position_url": "https://api.github.com/repos/octocat/Hello-World/actions/concurrency_groups/ci-build?ahead_of_job=798245260",
+                "job_id": 798245260,
+                "job_name": "build",
+                "job_url": "https://api.github.com/repos/octocat/Hello-World/actions/jobs/798245260",
+                "job_html_url": "https://github.com/octocat/Hello-World/actions/runs/30433642/job/798245260"
+              }
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "A list of concurrency groups associated with a workflow run.",
+        "title": "Concurrency Group Run List",
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer",
+            "description": "The total number of concurrency groups this workflow run participates in,\nderived from the run's configuration. This count is not filtered by\nwhether the run currently holds or is waiting in each group, so it can\ninclude groups whose `group_members` array is empty (for example, when\nthe run has already released its lease in that group)."
+          },
+          "concurrency_groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group_name": {
+                  "type": "string",
+                  "description": "The name of the concurrency group."
+                },
+                "group_url": {
+                  "type": "string",
+                  "description": "API URL for this concurrency group. May return 404 if the group\nhas no active items at the time it is requested, since the\nget-by-name endpoint reports the live repo-wide state of a group\nwhile this endpoint lists groups associated with a run by\nconfiguration.",
+                  "format": "uri"
+                },
+                "group_members": {
+                  "type": "array",
+                  "description": "Items belonging to this workflow run that are either currently holding or\nwaiting for the concurrency group lease. May be empty if the run no\nlonger has any active or queued items in this group.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "run_id": {
+                        "type": "integer",
+                        "description": "The ID of the workflow run."
+                      },
+                      "run_name": {
+                        "type": "string",
+                        "description": "The name of the workflow run."
+                      },
+                      "run_url": {
+                        "type": "string",
+                        "description": "API URL for the workflow run.",
+                        "format": "uri"
+                      },
+                      "run_html_url": {
+                        "type": "string",
+                        "description": "Web URL for the workflow run.",
+                        "format": "uri"
+                      },
+                      "position": {
+                        "type": "integer",
+                        "description": "Queue position. 0 means the item holds the concurrency lease (in_progress), 1 or higher means queued (pending)."
+                      },
+                      "position_url": {
+                        "type": "string",
+                        "description": "API URL to get items ahead of this item in the concurrency group.",
+                        "format": "uri"
+                      },
+                      "job_id": {
+                        "type": "integer",
+                        "description": "The ID of the job, when the item represents a job-level or reusable-workflow-level lease."
+                      },
+                      "job_name": {
+                        "type": "string",
+                        "description": "The display name of the job, when the item represents a job-level or reusable-workflow-level lease."
+                      },
+                      "job_url": {
+                        "type": "string",
+                        "description": "API URL for the job.",
+                        "format": "uri"
+                      },
+                      "job_html_url": {
+                        "type": "string",
+                        "description": "Web URL for the job.",
+                        "format": "uri"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "in_progress",
+                          "pending"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "run_id",
+                      "run_name",
+                      "run_url",
+                      "run_html_url",
+                      "status",
+                      "position",
+                      "position_url"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "group_name",
+                "group_url",
+                "group_members"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "concurrency_groups"
+        ]
+      }
+order: 1000

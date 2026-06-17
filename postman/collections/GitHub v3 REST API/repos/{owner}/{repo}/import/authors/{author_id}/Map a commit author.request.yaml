@@ -1,0 +1,80 @@
+$kind: http-request
+description: |-
+  Update an author's identity for the import. Your application can continue updating authors any time before you push
+  new commits to the repository.
+
+  > [!WARNING]
+  > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
+url: "{{baseUrl}}/repos/:owner/:repo/import/authors/:author_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: author_id
+    value: "5597"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "email": "hubot@github.com",
+      "name": "Hubot the Robot"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The new Git author email."
+        },
+        "name": {
+          "type": "string",
+          "description": "The new Git author name."
+        }
+      }
+    }
+examples: ./.resources/Map a commit author.resources/examples
+order: 1000

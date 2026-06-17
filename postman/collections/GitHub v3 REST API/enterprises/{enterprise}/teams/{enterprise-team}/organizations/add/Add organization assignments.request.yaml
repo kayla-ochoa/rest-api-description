@@ -1,0 +1,65 @@
+$kind: http-request
+description: Assign an enterprise team to multiple organizations.
+url: "{{baseUrl}}/enterprises/:enterprise/teams/:enterprise-team/organizations/add"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: enterprise-team
+    value: string
+    description: The slug version of the enterprise team name. You can also substitute this value with the enterprise team id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "organization_slugs": [
+        "github"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "organization_slugs": {
+          "type": "array",
+          "description": "Organization slug to assign the team to.",
+          "items": {
+            "type": "string",
+            "description": "Organization slug to assign the team to"
+          }
+        }
+      },
+      "required": [
+        "organization_slugs"
+      ]
+    }
+examples: ./.resources/Add organization assignments.resources/examples
+order: 1000

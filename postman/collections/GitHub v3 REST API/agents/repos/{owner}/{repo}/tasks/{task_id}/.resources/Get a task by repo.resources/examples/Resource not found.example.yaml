@@ -1,0 +1,87 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/agents/repos/:owner/:repo/tasks/:task_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository. The name is not case sensitive.
+    - key: task_id
+      value: string
+      description: The unique identifier of the task.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "errors": [
+          {
+            "code": "missing_field",
+            "message": "string"
+          },
+          {
+            "code": "custom",
+            "message": "string"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "Structured error response following GitHub REST API conventions.\nFor 422 Unprocessable Entity the errors array contains validation\ndetails; for other error status codes only message and\ndocumentation_url are returned.",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Summary message (e.g. \"Validation Failed\", \"Not Found\")"
+          },
+          "errors": {
+            "type": "array",
+            "description": "List of validation errors (present only for 422 responses)",
+            "items": {
+              "description": "A single validation error",
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "missing",
+                    "missing_field",
+                    "invalid",
+                    "already_exists",
+                    "unprocessable",
+                    "custom"
+                  ],
+                  "description": "Machine-readable error code"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Human-readable message (populated when code is \"custom\")"
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          },
+          "documentation_url": {
+            "type": "string",
+            "description": "URL to relevant API documentation"
+          }
+        },
+        "required": [
+          "message",
+          "documentation_url"
+        ]
+      }
+order: 5000

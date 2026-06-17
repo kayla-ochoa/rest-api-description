@@ -1,0 +1,96 @@
+$kind: http-request
+description: Get the number of API requests and rate-limited requests made within an organization by a specific actor within a specified time period.
+url: "{{baseUrl}}/orgs/:org/insights/api/time-stats/:actor_type/:actor_id?min_timestamp=string&max_timestamp=string&timestamp_increment=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: min_timestamp
+    value: string
+    description: "The minimum timestamp to query for stats. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: max_timestamp
+    value: string
+    description: "The maximum timestamp to query for stats. Defaults to the time 30 days ago. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: string
+  - key: timestamp_increment
+    value: string
+    description: The increment of time used to breakdown the query results (5m, 10m, 1h, etc.)
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: actor_type
+    value: oauth_app
+    description: The type of the actor
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "installation",
+              "classic_pat",
+              "fine_grained_pat",
+              "oauth_app",
+              "github_app_user_to_server"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: actor_id
+    value: "5597"
+    description: The ID of the actor
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get time stats by actor.resources/examples
+order: 1000

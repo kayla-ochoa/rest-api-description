@@ -1,0 +1,101 @@
+$kind: http-request
+description: |-
+  Updates a code scanning default setup configuration.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+url: "{{baseUrl}}/repos/:owner/:repo/code-scanning/default-setup"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "state": "configured",
+      "threat_model": "remote_and_local"
+    }
+  $type: |-
+    {
+      "description": "Configuration for code scanning default setup.",
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "configured",
+            "not-configured"
+          ],
+          "description": "The desired state of code scanning default setup."
+        },
+        "runner_type": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "labeled"
+          ],
+          "description": "Runner type to be used."
+        },
+        "runner_label": {
+          "type": "string",
+          "example": "code-scanning",
+          "description": "Runner label to be used if the runner type is labeled."
+        },
+        "query_suite": {
+          "type": "string",
+          "enum": [
+            "default",
+            "extended"
+          ],
+          "description": "CodeQL query suite to be used."
+        },
+        "threat_model": {
+          "type": "string",
+          "enum": [
+            "remote",
+            "remote_and_local"
+          ],
+          "description": "Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads, environment variable and standard input."
+        },
+        "languages": {
+          "type": "array",
+          "description": "CodeQL languages to be analyzed.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+examples: ./.resources/Update a code scanning default setup configuration.resources/examples
+order: 2000

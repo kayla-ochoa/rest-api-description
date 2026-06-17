@@ -1,0 +1,24 @@
+$kind: http-request
+description: Gets the settings for whether workflows from fork pull requests can run on private repositories in an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/fork-pr-workflows-private-repos"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get private repo fork PR workflow settings for an enterprise.resources/examples
+order: 1000

@@ -1,0 +1,75 @@
+$kind: http-request
+description: |-
+  Lists provisioned SCIM groups in an enterprise.
+
+  You can improve query search time by using the `excludedAttributes` query parameter with a value of `members` to exclude members from the response.
+url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Groups?filter=Engineering&excludedAttributes=members&startIndex=1&count=1"
+method: GET
+headers:
+  Accept: application/scim+json
+queryParams:
+  - key: filter
+    value: Engineering
+    description: If specified, only results that match the specified filter will be returned. Multiple filters are not supported. Possible filters are `externalId`, `id`, and `displayName`. For example, `?filter=externalId eq "9138790-10932-109120392-12321"`.
+    $type: string
+  - key: excludedAttributes
+    value: members
+    description: Excludes the specified attribute from being returned in the results. Using this parameter can speed up response time.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "members"
+          }
+        }
+      }
+  - key: startIndex
+    value: "1"
+    description: "Used for pagination: the starting index of the first result to return when paginating through values."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32",
+            "default": 1,
+            "example": 1
+          }
+        }
+      }
+  - key: count
+    value: "1"
+    description: "Used for pagination: the number of results to return per page."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32",
+            "default": 30,
+            "example": 1
+          }
+        }
+      }
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List provisioned SCIM groups for an enterprise.resources/examples
+order: 2000

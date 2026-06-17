@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Shows whether immutable releases are enabled or disabled. Also identifies whether immutability is being
+  enforced by the repository owner.  The authenticated user must have admin read access to the repository.
+url: "{{baseUrl}}/repos/:owner/:repo/immutable-releases"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Check if immutable releases are enabled for a repository.resources/examples
+order: 1000

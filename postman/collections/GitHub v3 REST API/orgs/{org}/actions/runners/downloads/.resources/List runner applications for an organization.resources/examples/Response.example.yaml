@@ -1,0 +1,87 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/runners/downloads"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "os": "osx",
+          "architecture": "x64",
+          "download_url": "https://github.com/actions/runner/releases/download/v2.164.0/actions-runner-osx-x64-2.164.0.tar.gz",
+          "filename": "actions-runner-osx-x64-2.164.0.tar.gz"
+        },
+        {
+          "os": "linux",
+          "architecture": "x64",
+          "download_url": "https://github.com/actions/runner/releases/download/v2.164.0/actions-runner-linux-x64-2.164.0.tar.gz",
+          "filename": "actions-runner-linux-x64-2.164.0.tar.gz"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm",
+          "download_url": "https://github.com/actions/runner/releases/download/v2.164.0/actions-runner-linux-arm-2.164.0.tar.gz",
+          "filename": "actions-runner-linux-arm-2.164.0.tar.gz"
+        },
+        {
+          "os": "win",
+          "architecture": "x64",
+          "download_url": "https://github.com/actions/runner/releases/download/v2.164.0/actions-runner-win-x64-2.164.0.zip",
+          "filename": "actions-runner-win-x64-2.164.0.zip"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm64",
+          "download_url": "https://github.com/actions/runner/releases/download/v2.164.0/actions-runner-linux-arm64-2.164.0.tar.gz",
+          "filename": "actions-runner-linux-arm64-2.164.0.tar.gz"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Runner Application",
+          "title": "Runner Application",
+          "type": "object",
+          "properties": {
+            "os": {
+              "type": "string"
+            },
+            "architecture": {
+              "type": "string"
+            },
+            "download_url": {
+              "type": "string"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "temp_download_token": {
+              "type": "string",
+              "description": "A short lived bearer token used to download the runner, if needed."
+            },
+            "sha256_checksum": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "os",
+            "architecture",
+            "download_url",
+            "filename"
+          ]
+        }
+      }
+order: 1000

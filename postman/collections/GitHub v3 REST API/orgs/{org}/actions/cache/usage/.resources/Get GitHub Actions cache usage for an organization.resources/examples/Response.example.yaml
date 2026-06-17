@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/cache/usage"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_active_caches_size_in_bytes": 3344284,
+        "total_active_caches_count": 5
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_active_caches_count": {
+            "type": "integer",
+            "description": "The count of active caches across all repositories of an enterprise or an organization."
+          },
+          "total_active_caches_size_in_bytes": {
+            "type": "integer",
+            "description": "The total size in bytes of all active cache items across all repositories of an enterprise or an organization."
+          }
+        },
+        "required": [
+          "total_active_caches_count",
+          "total_active_caches_size_in_bytes"
+        ]
+      }
+order: 1000

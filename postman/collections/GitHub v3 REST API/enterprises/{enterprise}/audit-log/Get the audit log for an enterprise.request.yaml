@@ -1,0 +1,113 @@
+$kind: http-request
+description: |-
+  Gets the audit log for an enterprise.
+
+  This endpoint has a rate limit of 1,750 queries per hour per user and IP address. If your integration receives a rate limit error (typically a 403 or 429 response), it should wait before making another request to the GitHub API. For more information, see "[Rate limits for the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api)" and "[Best practices for integrators](https://docs.github.com/enterprise-cloud@latest/rest/guides/best-practices-for-integrators)."
+
+  The authenticated user must be an enterprise admin to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:audit_log` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/audit-log?phrase=string&include=web&after=string&before=string&order=asc&page=1&per_page=30"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: phrase
+    value: string
+    description: A search phrase. For more information, see [Searching the audit log](https://docs.github.com/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/searching-the-audit-log-for-your-enterprise#searching-the-audit-log).
+    $type: string
+  - key: include
+    value: web
+    description: |-
+      The event types to include:
+
+      - `web` - returns web (non-Git) events.
+      - `git` - returns Git events.
+      - `all` - returns both web and Git events.
+
+      The default is `web`.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "web",
+              "git",
+              "all"
+            ]
+          }
+        }
+      }
+  - key: after
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.
+    $type: string
+  - key: before
+    value: string
+    description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor.
+    $type: string
+  - key: order
+    value: asc
+    description: |-
+      The order of audit log events. To list newest events first, specify `desc`. To list oldest events first, specify `asc`.
+
+      The default is `desc`.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "desc",
+              "asc"
+            ]
+          }
+        }
+      }
+  - key: page
+    value: "1"
+    description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      }
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get the audit log for an enterprise.resources/examples
+order: 3000

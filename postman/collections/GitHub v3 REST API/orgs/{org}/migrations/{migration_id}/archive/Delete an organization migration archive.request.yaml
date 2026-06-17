@@ -1,0 +1,39 @@
+$kind: http-request
+description: Deletes a previous migration archive. Migration archives are automatically deleted after seven days.
+url: "{{baseUrl}}/orgs/:org/migrations/:migration_id/archive"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: migration_id
+    value: "5597"
+    description: The unique identifier of the migration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an organization migration archive.resources/examples
+order: 2000

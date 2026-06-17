@@ -1,0 +1,90 @@
+$kind: http-request
+description: |-
+  Start a source import to a GitHub Enterprise Cloud repository using GitHub Enterprise Cloud Importer.
+  Importing into a GitHub Enterprise Cloud repository with GitHub Actions enabled is not supported and will
+  return a status `422 Unprocessable Entity` response.
+
+  > [!WARNING]
+  > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
+url: "{{baseUrl}}/repos/:owner/:repo/import"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "vcs": "subversion",
+      "vcs_url": "http://svn.mycompany.com/svn/myproject",
+      "vcs_username": "octocat",
+      "vcs_password": "secret"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "vcs_url": {
+          "type": "string",
+          "description": "The URL of the originating repository."
+        },
+        "vcs": {
+          "type": "string",
+          "enum": [
+            "subversion",
+            "git",
+            "mercurial",
+            "tfvc"
+          ],
+          "description": "The originating VCS type. Without this parameter, the import job will take additional time to detect the VCS type before beginning the import. This detection step will be reflected in the response."
+        },
+        "vcs_username": {
+          "type": "string",
+          "description": "If authentication is required, the username to provide to `vcs_url`."
+        },
+        "vcs_password": {
+          "type": "string",
+          "description": "If authentication is required, the password to provide to `vcs_url`."
+        },
+        "tfvc_project": {
+          "type": "string",
+          "description": "For a tfvc import, the name of the project that is being imported."
+        }
+      },
+      "required": [
+        "vcs_url"
+      ]
+    }
+examples: ./.resources/Start an import.resources/examples
+order: 5000

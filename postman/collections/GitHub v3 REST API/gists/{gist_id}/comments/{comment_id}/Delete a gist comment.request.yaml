@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{baseUrl}}/gists/:gist_id/comments/:comment_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: gist_id
+    value: string
+    description: The unique identifier of the gist.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: comment_id
+    value: "6380"
+    description: The unique identifier of the comment.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a gist comment.resources/examples
+order: 3000

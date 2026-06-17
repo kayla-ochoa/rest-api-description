@@ -1,0 +1,44 @@
+$kind: http-request
+description: Creates a new cost center for an enterprise. The authenticated user must be an enterprise admin.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Engineering Team"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the cost center (max length 255 characters)"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+examples: ./.resources/Create a new cost center.resources/examples
+order: 3000

@@ -1,0 +1,90 @@
+$kind: http-request
+description: Initiates the generation of a migration archive.
+url: "{{baseUrl}}/orgs/:org/migrations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "repositories": [
+        "github/Hello-World"
+      ],
+      "lock_repositories": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "description": "A list of arrays indicating which repositories should be migrated.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lock_repositories": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether repositories should be locked (to prevent manipulation) while migrating data."
+        },
+        "exclude_metadata": {
+          "type": "boolean",
+          "description": "Indicates whether metadata should be excluded and only git source should be included for the migration."
+        },
+        "exclude_git_data": {
+          "type": "boolean",
+          "description": "Indicates whether the repository git data should be excluded from the migration."
+        },
+        "exclude_attachments": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether attachments should be excluded from the migration (to reduce migration archive file size)."
+        },
+        "exclude_releases": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether releases should be excluded from the migration (to reduce migration archive file size)."
+        },
+        "exclude_owner_projects": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether projects owned by the organization or users should be excluded. from the migration."
+        },
+        "org_metadata_only": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether this should only include organization metadata (repositories array should be empty and will ignore other flags)."
+        },
+        "exclude": {
+          "type": "array",
+          "description": "Exclude related items from being returned in the response in order to improve performance of the request.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "repositories"
+      ]
+    }
+examples: ./.resources/Start an organization migration.resources/examples
+order: 3000

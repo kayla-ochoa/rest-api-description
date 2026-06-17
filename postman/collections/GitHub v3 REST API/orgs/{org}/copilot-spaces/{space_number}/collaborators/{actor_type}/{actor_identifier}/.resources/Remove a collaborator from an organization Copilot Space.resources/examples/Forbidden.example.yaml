@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot-spaces/:space_number/collaborators/:actor_type/:actor_identifier"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: space_number
+      value: "5597"
+      description: The unique identifier of the Copilot Space.
+    - key: actor_type
+      value: Team
+      description: The type of actor (user or team).
+    - key: actor_identifier
+      value: string
+      description: The username (for users) or team slug (for teams). The numeric ID of a user or team is also accepted.
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

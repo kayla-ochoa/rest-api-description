@@ -1,0 +1,39 @@
+$kind: http-request
+description: Delete an artifact attestation by subject digest.
+url: "{{baseUrl}}/users/:username/attestations/digest/:subject_digest"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: subject_digest
+    value: string
+    description: Subject Digest
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete attestations by subject digest.resources/examples
+order: 1000

@@ -1,0 +1,101 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/environments/:environment_name/deployment_protection_rules/:protection_rule_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: environment_name
+      value: string
+      description: The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with `%2F`.
+    - key: protection_rule_id
+      value: "5597"
+      description: The unique identifier of the protection rule.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 3,
+        "node_id": "IEH37kRlcGxveW1lbnRTdGF0ddiv",
+        "enabled": true,
+        "app": {
+          "id": 1,
+          "node_id": "GHT58kRlcGxveW1lbnRTdTY!bbcy",
+          "slug": "a-custom-app",
+          "integration_url": "https://api.github.com/apps/a-custom-app"
+        }
+      }
+    $type: |-
+      {
+        "description": "Deployment protection rule",
+        "title": "Deployment protection rule",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 3515,
+            "description": "The unique identifier for the deployment protection rule."
+          },
+          "node_id": {
+            "type": "string",
+            "example": "MDQ6R2F0ZTM1MTU=",
+            "description": "The node ID for the deployment protection rule."
+          },
+          "enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether the deployment protection rule is enabled for the environment."
+          },
+          "app": {
+            "type": "object",
+            "title": "Custom deployment protection rule app",
+            "description": "A GitHub App that is providing a custom deployment protection rule.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 3515,
+                "description": "The unique identifier of the deployment protection rule integration."
+              },
+              "slug": {
+                "type": "string",
+                "example": "my-custom-app",
+                "description": "The slugified name of the deployment protection rule integration."
+              },
+              "integration_url": {
+                "type": "string",
+                "example": "https://api.github.com/apps/custom-app-slug",
+                "description": "The URL for the endpoint to get details about the app."
+              },
+              "node_id": {
+                "type": "string",
+                "example": "MDQ6R2F0ZTM1MTU=",
+                "description": "The node ID for the deployment protection rule integration."
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "integration_url",
+              "node_id"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "node_id",
+          "enabled",
+          "app"
+        ]
+      }
+order: 1000

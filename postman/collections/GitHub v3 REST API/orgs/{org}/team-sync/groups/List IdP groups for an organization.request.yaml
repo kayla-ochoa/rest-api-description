@@ -1,0 +1,46 @@
+$kind: http-request
+description: Lists IdP groups available in an organization.
+url: "{{baseUrl}}/orgs/:org/team-sync/groups?per_page=30&page=string&q=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: per_page
+    value: "30"
+    description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 30
+          }
+        }
+      }
+  - key: page
+    value: string
+    description: Page token
+    $type: string
+  - key: q
+    value: string
+    description: Filters the results to return only those that begin with the value specified by this parameter. For example, a value of `ab` will return results that begin with "ab".
+    $type: string
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List IdP groups for an organization.resources/examples
+order: 1000

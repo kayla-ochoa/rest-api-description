@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  Lists the enterprise roles available in this enterprise.
+
+  To use this endpoint, the authenticated user must be one of:
+
+    - An administrator for the enterprise.
+    - A user, or a user on a team, with the fine-grained permission `read_enterprise_custom_enterprise_role` in the enterprise.
+
+  OAuth app tokens and personal access tokens (classic) require the `read:enterprise` scope to access this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/enterprise-roles"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get all enterprise roles for an enterprise.resources/examples
+order: 4000

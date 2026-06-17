@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  Deletes an organization and all its repositories.
+
+  The organization login will be unavailable for 90 days after deletion.
+
+  Please review the Terms of Service regarding account deletion before using this endpoint:
+
+  https://docs.github.com/enterprise-cloud@latest/site-policy/github-terms/github-terms-of-service
+url: "{{baseUrl}}/orgs/:org"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an organization.resources/examples
+order: 61000

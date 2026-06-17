@@ -1,0 +1,57 @@
+$kind: http-request
+description: |-
+  Detach code security configuration(s) from a set of repositories.
+  Repositories will retain their settings but will no longer be associated with the configuration.
+
+  The authenticated user must be an administrator or security manager for the organization to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/code-security/configurations/detach"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_repository_ids": [
+        32,
+        91
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_repository_ids": {
+          "type": "array",
+          "description": "An array of repository IDs to detach from configurations. Up to 250 IDs can be provided.",
+          "items": {
+            "type": "integer",
+            "description": "Unique identifier of the repository."
+          }
+        }
+      },
+      "required": [
+        "selected_repository_ids"
+      ]
+    }
+examples: ./.resources/Detach configurations from repositories.resources/examples
+order: 1000

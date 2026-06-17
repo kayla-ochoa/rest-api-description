@@ -1,0 +1,63 @@
+$kind: http-request
+description: |-
+  Creates a connection between a team and an external group.  Only one external group can be linked to a team.
+
+  You can manage team membership with your identity provider using Enterprise Managed Users for GitHub Enterprise Cloud. For more information, see "[GitHub's products](https://docs.github.com/enterprise-cloud@latest/github/getting-started-with-github/githubs-products)" in the GitHub Help documentation.
+url: "{{baseUrl}}/orgs/:org/teams/:team_slug/external-groups"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: team_slug
+    value: string
+    description: The slug of the team name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "group_id": 123
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "group_id": {
+          "type": "integer",
+          "example": 1,
+          "description": "External Group Id"
+        }
+      },
+      "required": [
+        "group_id"
+      ]
+    }
+examples: ./.resources/Update the connection between an external group and a team.resources/examples
+order: 2000

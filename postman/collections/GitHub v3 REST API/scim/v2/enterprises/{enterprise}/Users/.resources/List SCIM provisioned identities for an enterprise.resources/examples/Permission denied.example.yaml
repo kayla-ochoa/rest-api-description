@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Users?filter=userName eq 'E012345'&startIndex=1&count=1"
+  method: GET
+  queryParams:
+    - key: filter
+      value: userName eq 'E012345'
+      description: If specified, only results that match the specified filter will be returned. Multiple filters are not supported. Possible filters are `userName`, `externalId`, `id`, and `displayName`. For example, `?filter=externalId eq "9138790-10932-109120392-12321"`.
+    - key: startIndex
+      value: "1"
+      description: "Used for pagination: the starting index of the first result to return when paginating through values."
+    - key: count
+      value: "1"
+      description: "Used for pagination: the number of results to return per page."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 4000

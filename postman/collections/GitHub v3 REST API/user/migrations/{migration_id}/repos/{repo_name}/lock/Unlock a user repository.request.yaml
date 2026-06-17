@@ -1,0 +1,39 @@
+$kind: http-request
+description: Unlocks a repository. You can lock repositories when you [start a user migration](https://docs.github.com/enterprise-cloud@latest/rest/migrations/users#start-a-user-migration). Once the migration is complete you can unlock each repository to begin using it again or [delete the repository](https://docs.github.com/enterprise-cloud@latest/rest/repos/repos#delete-a-repository) if you no longer need the source data. Returns a status of `404 Not Found` if the repository is not locked.
+url: "{{baseUrl}}/user/migrations/:migration_id/repos/:repo_name/lock"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: migration_id
+    value: "5597"
+    description: The unique identifier of the migration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo_name
+    value: string
+    description: repo_name parameter
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Unlock a user repository.resources/examples
+order: 1000

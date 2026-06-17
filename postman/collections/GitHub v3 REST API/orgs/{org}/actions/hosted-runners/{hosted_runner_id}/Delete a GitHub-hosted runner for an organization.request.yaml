@@ -1,0 +1,39 @@
+$kind: http-request
+description: Deletes a GitHub-hosted runner for an organization.
+url: "{{baseUrl}}/orgs/:org/actions/hosted-runners/:hosted_runner_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: hosted_runner_id
+    value: "5597"
+    description: Unique identifier of the GitHub-hosted runner.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a GitHub-hosted runner for an organization.resources/examples
+order: 3000

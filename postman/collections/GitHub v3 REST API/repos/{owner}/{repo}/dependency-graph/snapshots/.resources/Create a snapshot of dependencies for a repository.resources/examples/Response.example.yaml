@@ -1,0 +1,100 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/dependency-graph/snapshots"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "version": 0,
+        "sha": "ce587453ced02b1526dfb4cb910479d431683101",
+        "ref": "refs/heads/main",
+        "job": {
+          "correlator": "yourworkflowname_youractionname",
+          "id": "yourrunid"
+        },
+        "detector": {
+          "name": "octo-detector",
+          "version": "0.0.1",
+          "url": "https://github.com/octo-org/octo-repo"
+        },
+        "scanned": "2022-06-14T20:25:00Z",
+        "manifests": {
+          "package-lock.json": {
+            "name": "package-lock.json",
+            "file": {
+              "source_location": "src/package-lock.json"
+            },
+            "resolved": {
+              "@actions/core": {
+                "package_url": "pkg:/npm/%40actions/core@1.1.9",
+                "dependencies": [
+                  "@actions/http-client"
+                ]
+              },
+              "@actions/http-client": {
+                "package_url": "pkg:/npm/%40actions/http-client@1.0.7",
+                "dependencies": [
+                  "tunnel"
+                ]
+              },
+              "tunnel": {
+                "package_url": "pkg:/npm/tunnel@0.0.6"
+              }
+            }
+          }
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 12345,
+        "created_at": "2018-05-04T01:14:52Z",
+        "message": "Dependency results for the repo have been successfully updated.",
+        "result": "SUCCESS"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "ID of the created snapshot."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "The time at which the snapshot was created."
+          },
+          "result": {
+            "type": "string",
+            "description": "Either \"SUCCESS\", \"ACCEPTED\", or \"INVALID\". \"SUCCESS\" indicates that the snapshot was successfully created and the repository's dependencies were updated. \"ACCEPTED\" indicates that the snapshot was successfully created, but the repository's dependencies were not updated. \"INVALID\" indicates that the snapshot was malformed."
+          },
+          "message": {
+            "type": "string",
+            "description": "A message providing further details about the result, such as why the dependencies were not updated."
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "result",
+          "message"
+        ]
+      }
+order: 1000

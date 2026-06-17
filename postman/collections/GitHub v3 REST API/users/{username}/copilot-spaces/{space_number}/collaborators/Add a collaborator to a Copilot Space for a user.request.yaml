@@ -1,0 +1,85 @@
+$kind: http-request
+description: |-
+  Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the space or have admin access to the space.
+
+  Team collaborators are not supported for user-owned Copilot Spaces.
+
+  OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/collaborators"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "actor_type": "User",
+      "actor_identifier": "octocat",
+      "role": "writer"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "actor_type": {
+          "type": "string",
+          "enum": [
+            "User",
+            "Team"
+          ],
+          "description": "The type of actor (must be `User` for user-owned spaces; `Team` will be rejected)."
+        },
+        "actor_identifier": {
+          "type": "string",
+          "description": "The username of the collaborator. The numeric user ID is also accepted."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "reader",
+            "writer",
+            "admin"
+          ],
+          "description": "The role to grant to the collaborator."
+        }
+      },
+      "required": [
+        "actor_type",
+        "actor_identifier",
+        "role"
+      ]
+    }
+examples: ./.resources/Add a collaborator to a Copilot Space for a user.resources/examples
+order: 3000

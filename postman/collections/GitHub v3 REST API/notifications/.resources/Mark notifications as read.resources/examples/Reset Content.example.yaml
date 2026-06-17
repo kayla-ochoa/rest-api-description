@@ -1,0 +1,20 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notifications"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "last_read_at": "2022-06-10T00:00:00Z",
+        "read": true
+      }
+response:
+  statusCode: 205
+  statusText: Reset Content
+  body:
+    type: text
+    content: ""
+order: 2000

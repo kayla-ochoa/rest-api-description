@@ -1,0 +1,95 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/keys"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "title": "octocat@octomac",
+        "key": "ssh-rsa AAA...",
+        "read_only": true
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Location
+      value: https://api.github.com/repos/octocat/Hello-World/keys/1
+      $type: string
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "key": "ssh-rsa AAA...",
+        "url": "https://api.github.com/repos/octocat/Hello-World/keys/1",
+        "title": "octocat@octomac",
+        "verified": true,
+        "created_at": "2014-12-10T15:53:42Z",
+        "read_only": true,
+        "added_by": "octocat",
+        "last_used": "2022-01-10T15:53:42Z",
+        "enabled": true
+      }
+    $type: |-
+      {
+        "description": "An SSH key granting access to a single repository.",
+        "title": "Deploy Key",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "read_only": {
+            "type": "boolean"
+          },
+          "added_by": {
+            "type": "string"
+          },
+          "last_used": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "url",
+          "title",
+          "verified",
+          "created_at",
+          "read_only"
+        ]
+      }
+order: 1000

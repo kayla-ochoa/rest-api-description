@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Get a repository ruleset for an enterprise.
+
+  **Note:** To prevent leaking sensitive information, the `bypass_actors` property is only returned if the user
+  making the API request has write access to the ruleset.
+url: "{{baseUrl}}/enterprises/:enterprise/rulesets/:ruleset_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: ruleset_id
+    value: "5597"
+    description: The ID of the ruleset.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get an enterprise repository ruleset.resources/examples
+order: 2000

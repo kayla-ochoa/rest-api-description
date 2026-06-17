@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/usage/summary?year=5597&month=5597&day=5597&organization=string&repository=string&product=string&sku=string&cost_center_id=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: year
+      value: "5597"
+      description: If specified, only return results for a single year. The value of `year` is an integer with four digits representing a year. For example, `2025`. Default value is the current year.
+    - key: month
+      value: "5597"
+      description: If specified, only return results for a single month. The value of `month` is an integer between `1` and `12`. Default value is the current month. If no year is specified the default `year` is used.
+    - key: day
+      value: "5597"
+      description: If specified, only return results for a single day. The value of `day` is an integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and `month` are used.
+    - key: organization
+      value: string
+      description: The organization name to query usage for. The name is not case sensitive.
+    - key: repository
+      value: string
+      description: The repository name to query for usage in the format owner/repository.
+    - key: product
+      value: string
+      description: The product name to query usage for. The name is not case sensitive.
+    - key: sku
+      value: string
+      description: The SKU to query for usage.
+    - key: cost_center_id
+      value: string
+      description: The ID corresponding to a cost center. An ID of 'none' will target usage not associated to any cost center.
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "string",
+        "message": "string",
+        "documentation_url": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          }
+        }
+      }
+order: 5000

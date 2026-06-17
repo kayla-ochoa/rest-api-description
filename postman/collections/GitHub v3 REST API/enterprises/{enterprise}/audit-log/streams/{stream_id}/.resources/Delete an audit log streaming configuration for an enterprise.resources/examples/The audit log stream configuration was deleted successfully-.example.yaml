@@ -1,0 +1,19 @@
+$kind: http-example
+name: The audit log stream configuration was deleted successfully.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/audit-log/streams/:stream_id"
+  method: DELETE
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: stream_id
+      value: "5597"
+      description: The ID of the audit log stream configuration.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/repository_invitations/:invitation_id"
+  method: PATCH
+  pathVariables:
+    - key: invitation_id
+      value: "5597"
+      description: The unique identifier of the invitation.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

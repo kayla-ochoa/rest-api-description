@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/email/visibility"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "visibility": "private"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "email": "octocat@github.com",
+          "primary": true,
+          "verified": true,
+          "visibility": "private"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Email",
+          "title": "Email",
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "example": "octocat@github.com",
+              "format": "email"
+            },
+            "primary": {
+              "type": "boolean",
+              "example": true
+            },
+            "verified": {
+              "type": "boolean",
+              "example": true
+            },
+            "visibility": {
+              "type": "string",
+              "example": "public"
+            }
+          },
+          "required": [
+            "email",
+            "primary",
+            "verified",
+            "visibility"
+          ]
+        }
+      }
+order: 1000

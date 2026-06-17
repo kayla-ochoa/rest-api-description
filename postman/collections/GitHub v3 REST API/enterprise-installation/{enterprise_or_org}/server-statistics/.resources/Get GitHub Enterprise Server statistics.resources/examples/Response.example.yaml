@@ -1,0 +1,414 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprise-installation/:enterprise_or_org/server-statistics?date_start=string&date_end=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: date_start
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.
+    - key: date_end
+      value: string
+      description: A cursor, as given in the [Link header](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor.
+  pathVariables:
+    - key: enterprise_or_org
+      value: string
+      description: The slug version of the enterprise name or the login of an organization.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "server_id": "ea6088f3-f095-4bf2-8d7f-c573819e8768",
+          "collection_date": "2021-12-14T23:59:59Z",
+          "schema_version": "20230306",
+          "ghes_version": "3.9.0",
+          "host_name": "github.example.com",
+          "github_connect": {
+            "features_enabled": [
+              "license_usage_sync",
+              "content_analysis",
+              "content_analysis_notifications"
+            ]
+          },
+          "ghe_stats": {
+            "comments": {
+              "total_commit_comments": 1000,
+              "total_gist_comments": 1000,
+              "total_issue_comments": 0,
+              "total_pull_request_comments": 0
+            },
+            "gists": {
+              "total_gists": 100,
+              "private_gists": 59,
+              "public_gists": 41
+            },
+            "hooks": {
+              "total_hooks": 2,
+              "active_hooks": 1,
+              "inactive_hooks": 1
+            },
+            "issues": {
+              "total_issues": 3421,
+              "open_issues": 1234,
+              "closed_issues": 1222
+            },
+            "milestones": {
+              "total_milestones": 50,
+              "open_milestones": 20,
+              "closed_milestones": 30
+            },
+            "orgs": {
+              "total_orgs": 100,
+              "disabled_orgs": 22,
+              "total_teams": 299,
+              "total_team_members": 400
+            },
+            "pages": {
+              "total_pages": 10
+            },
+            "pulls": {
+              "total_pulls": 1232,
+              "merged_pulls": 223,
+              "mergeable_pulls": 435,
+              "unmergeable_pulls": 0
+            },
+            "repos": {
+              "total_repos": 12,
+              "root_repos": 1,
+              "fork_repos": 2,
+              "org_repos": 1,
+              "total_pushes": 42,
+              "total_wikis": 1
+            },
+            "users": {
+              "total_users": 2000,
+              "admin_users": 299,
+              "suspended_users": 423
+            }
+          },
+          "dormant_users": {
+            "total_dormant_users": 5,
+            "dormancy_threshold": "90 days"
+          },
+          "actions_stats": {
+            "value": "reference server-statistics-actions.yaml not found in the OpenAPI spec"
+          },
+          "packages_stats": {
+            "value": "reference server-statistics-packages.yaml not found in the OpenAPI spec"
+          },
+          "advisory_db_stats": {
+            "value": "reference server-statistics-advisory-db.yaml not found in the OpenAPI spec"
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "description": "Response of S4 Proxy endpoint that provides GHES statistics",
+        "title": "Server Statistics Proxy Endpoint",
+        "items": {
+          "type": "object",
+          "properties": {
+            "server_id": {
+              "type": "string"
+            },
+            "collection_date": {
+              "type": "string"
+            },
+            "schema_version": {
+              "type": "string"
+            },
+            "ghes_version": {
+              "type": "string"
+            },
+            "host_name": {
+              "type": "string"
+            },
+            "github_connect": {
+              "type": "object",
+              "properties": {
+                "features_enabled": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "ghe_stats": {
+              "type": "object",
+              "properties": {
+                "comments": {
+                  "type": "object",
+                  "properties": {
+                    "total_commit_comments": {
+                      "type": "integer"
+                    },
+                    "total_gist_comments": {
+                      "type": "integer"
+                    },
+                    "total_issue_comments": {
+                      "type": "integer"
+                    },
+                    "total_pull_request_comments": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "gists": {
+                  "type": "object",
+                  "properties": {
+                    "total_gists": {
+                      "type": "integer"
+                    },
+                    "private_gists": {
+                      "type": "integer"
+                    },
+                    "public_gists": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "hooks": {
+                  "type": "object",
+                  "properties": {
+                    "total_hooks": {
+                      "type": "integer"
+                    },
+                    "active_hooks": {
+                      "type": "integer"
+                    },
+                    "inactive_hooks": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "issues": {
+                  "type": "object",
+                  "properties": {
+                    "total_issues": {
+                      "type": "integer"
+                    },
+                    "open_issues": {
+                      "type": "integer"
+                    },
+                    "closed_issues": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "milestones": {
+                  "type": "object",
+                  "properties": {
+                    "total_milestones": {
+                      "type": "integer"
+                    },
+                    "open_milestones": {
+                      "type": "integer"
+                    },
+                    "closed_milestones": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "orgs": {
+                  "type": "object",
+                  "properties": {
+                    "total_orgs": {
+                      "type": "integer"
+                    },
+                    "disabled_orgs": {
+                      "type": "integer"
+                    },
+                    "total_teams": {
+                      "type": "integer"
+                    },
+                    "total_team_members": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "pages": {
+                  "type": "object",
+                  "properties": {
+                    "total_pages": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "pulls": {
+                  "type": "object",
+                  "properties": {
+                    "total_pulls": {
+                      "type": "integer"
+                    },
+                    "merged_pulls": {
+                      "type": "integer"
+                    },
+                    "mergeable_pulls": {
+                      "type": "integer"
+                    },
+                    "unmergeable_pulls": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "repos": {
+                  "type": "object",
+                  "properties": {
+                    "total_repos": {
+                      "type": "integer"
+                    },
+                    "root_repos": {
+                      "type": "integer"
+                    },
+                    "fork_repos": {
+                      "type": "integer"
+                    },
+                    "org_repos": {
+                      "type": "integer"
+                    },
+                    "total_pushes": {
+                      "type": "integer"
+                    },
+                    "total_wikis": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "users": {
+                  "type": "object",
+                  "properties": {
+                    "total_users": {
+                      "type": "integer"
+                    },
+                    "admin_users": {
+                      "type": "integer"
+                    },
+                    "suspended_users": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            },
+            "dormant_users": {
+              "type": "object",
+              "properties": {
+                "total_dormant_users": {
+                  "type": "integer"
+                },
+                "dormancy_threshold": {
+                  "type": "string"
+                }
+              }
+            },
+            "actions_stats": {
+              "type": "object",
+              "description": "Actions metrics that are included in the Server Statistics payload/export from GHES",
+              "properties": {
+                "number_of_repos_using_actions": {
+                  "type": "integer",
+                  "description": "The total number of repositories in a GHES installation that have Actions enabled"
+                },
+                "percentage_of_repos_using_actions": {
+                  "type": "string",
+                  "description": "The percentage of repositories in a GHES installation that have Actions enabled"
+                }
+              }
+            },
+            "packages_stats": {
+              "type": "object",
+              "description": "Packages metrics that are included in the Server Statistics payload/export from GHES",
+              "properties": {
+                "registry_enabled": {
+                  "type": "boolean",
+                  "description": "Whether GitHub Packages is enabled globally in a GHES installation"
+                },
+                "registry_v2_enabled": {
+                  "type": "boolean",
+                  "description": "Whether a beta registry is enabled in a GHES installation"
+                },
+                "ecosystems": {
+                  "type": "array",
+                  "description": "The details of the package ecosystems that are enabled in a GHES installation",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": [
+                          "npm",
+                          "maven",
+                          "docker",
+                          "nuget",
+                          "rubygems",
+                          "containers"
+                        ],
+                        "description": "The name of the package ecosystem"
+                      },
+                      "enabled": {
+                        "type": "string",
+                        "enum": [
+                          "TRUE",
+                          "FALSE",
+                          "READONLY"
+                        ],
+                        "description": "Shows if a package system is enabled, disabled, or read-only in a GHES installation"
+                      },
+                      "published_packages_count": {
+                        "type": "integer",
+                        "description": "The total number of published packages in a package ecosystem in a GHES installation"
+                      },
+                      "private_packages_count": {
+                        "type": "integer",
+                        "description": "The total number of private packages in a package ecosystem in a GHES installation"
+                      },
+                      "public_packages_count": {
+                        "type": "integer",
+                        "description": "The total number of public packages in a package ecosystem in a GHES installation"
+                      },
+                      "internal_packages_count": {
+                        "type": "integer",
+                        "description": "The total number of internal packages in a package ecosystem in a GHES installation"
+                      },
+                      "user_packages_count": {
+                        "type": "integer",
+                        "description": "The total number of user packages in a package ecosystem in a GHES installation"
+                      },
+                      "organization_packages_count": {
+                        "type": "integer",
+                        "description": "The total number of organization packages in a package ecosystem in a GHES installation"
+                      },
+                      "daily_download_count": {
+                        "type": "integer",
+                        "description": "The total number of packages in an ecosystem that have been downloaded in the 24 hours prior to `collection_date` for a GHES installation"
+                      },
+                      "daily_update_count": {
+                        "type": "integer",
+                        "description": "The total number of packages in an ecosystem that have been updated in the 24 hours prior to `collection_date` for a GHES installation"
+                      },
+                      "daily_delete_count": {
+                        "type": "integer",
+                        "description": "The total number of packages in an ecosystem that have been deleted in the 24 hours prior to `collection_date` for a GHES installation"
+                      },
+                      "daily_create_count": {
+                        "type": "integer",
+                        "description": "The total number of packages in an ecosystem that have been created in the 24 hours prior to `collection_date` for a GHES installation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+order: 1000

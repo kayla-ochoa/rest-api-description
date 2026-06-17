@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  
+  Returns the `total` number of commits authored by the contributor. In addition, the response includes a Weekly Hash (`weeks` array) with the following information:
+
+  *   `w` - Start of the week, given as a [Unix timestamp](https://en.wikipedia.org/wiki/Unix_time).
+  *   `a` - Number of additions
+  *   `d` - Number of deletions
+  *   `c` - Number of commits
+
+  > [!NOTE]
+  > This endpoint will return `0` values for all addition and deletion counts in repositories with 10,000 or more commits.
+url: "{{baseUrl}}/repos/:owner/:repo/stats/contributors"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get all contributor commit activity.resources/examples
+order: 1000

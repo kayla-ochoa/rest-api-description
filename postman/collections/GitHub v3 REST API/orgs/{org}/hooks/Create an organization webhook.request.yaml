@@ -1,0 +1,114 @@
+$kind: http-request
+description: |-
+  You must be an organization owner or have the "Manage organization webhooks" permission to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
+  that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+url: "{{baseUrl}}/orgs/:org/hooks"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "web",
+      "active": true,
+      "events": [
+        "push",
+        "pull_request"
+      ],
+      "config": {
+        "url": "http://example.com/webhook",
+        "content_type": "json"
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Must be passed as \"web\"."
+        },
+        "config": {
+          "type": "object",
+          "description": "Key/value pairs to provide settings for this webhook.",
+          "properties": {
+            "url": {
+              "type": "string",
+              "example": "https://example.com/webhook",
+              "description": "The URL to which the payloads will be delivered.",
+              "format": "uri"
+            },
+            "content_type": {
+              "type": "string",
+              "example": "\"json\"",
+              "description": "The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`."
+            },
+            "secret": {
+              "type": "string",
+              "example": "\"********\"",
+              "description": "If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature headers](https://docs.github.com/enterprise-cloud@latest/webhooks/event-payloads/#delivery-headers)."
+            },
+            "insecure_ssl": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "description": "Determines whether the SSL certificate of the host for `url` will be verified when delivering payloads. Supported values include `0` (verification is performed) and `1` (verification is not performed). The default is `0`. **We strongly recommend not setting this to `1` as you are subject to man-in-the-middle and other attacks.**",
+                  "example": "\"0\""
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "username": {
+              "type": "string",
+              "example": "\"kdaigle\""
+            },
+            "password": {
+              "type": "string",
+              "example": "\"password\""
+            }
+          },
+          "required": [
+            "url"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "description": "Determines what [events](https://docs.github.com/enterprise-cloud@latest/webhooks/event-payloads) the hook is triggered for. Set to `[\"*\"]` to receive all possible events.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Determines if notifications are sent when the webhook is triggered. Set to `true` to send notifications."
+        }
+      },
+      "required": [
+        "name",
+        "config"
+      ]
+    }
+examples: ./.resources/Create an organization webhook.resources/examples
+order: 3000

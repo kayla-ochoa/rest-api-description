@@ -1,0 +1,22 @@
+$kind: http-request
+description: Removes the announcement banner currently set for the enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/announcement"
+method: DELETE
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove announcement banner from enterprise.resources/examples
+order: 3000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
+url: "{{baseUrl}}/user/following/:username"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Unfollow a user.resources/examples
+order: 3000

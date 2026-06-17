@@ -1,0 +1,97 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/runner-groups/:runner_group_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: runner_group_id
+      value: "5597"
+      description: Unique identifier of the self-hosted runner group.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 2,
+        "name": "octo-runner-group",
+        "visibility": "selected",
+        "default": false,
+        "selected_organizations_url": "https://api.github.com/enterprises/octo-corp/actions/runner-groups/2/organizations",
+        "runners_url": "https://api.github.com/enterprises/octo-corp/actions/runner-groups/2/runners",
+        "hosted_runners_url": "https://api.github.com/enterprises/octo-corp/actions/runner-groups/2/hosted-runners",
+        "network_configuration_id": "EC486D5D793175D7E3B29C27318D5C1AAE49A7833FC85F2E82C3D2C54AC7D3BA",
+        "allows_public_repositories": false,
+        "restricted_to_workflows": true,
+        "selected_workflows": [
+          "octo-org/octo-repo/.github/workflows/deploy.yaml@refs/heads/main"
+        ],
+        "workflow_restrictions_read_only": false
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "visibility": {
+            "type": "string"
+          },
+          "default": {
+            "type": "boolean"
+          },
+          "selected_organizations_url": {
+            "type": "string"
+          },
+          "runners_url": {
+            "type": "string"
+          },
+          "hosted_runners_url": {
+            "type": "string"
+          },
+          "network_configuration_id": {
+            "type": "string",
+            "description": "The identifier of a hosted compute network configuration."
+          },
+          "allows_public_repositories": {
+            "type": "boolean"
+          },
+          "workflow_restrictions_read_only": {
+            "type": "boolean",
+            "description": "If `true`, the `restricted_to_workflows` and `selected_workflows` fields cannot be modified."
+          },
+          "restricted_to_workflows": {
+            "type": "boolean",
+            "description": "If `true`, the runner group will be restricted to running only the workflows specified in the `selected_workflows` array."
+          },
+          "selected_workflows": {
+            "type": "array",
+            "description": "List of workflows the runner group should be allowed to run. This setting will be ignored unless `restricted_to_workflows` is set to `true`.",
+            "items": {
+              "type": "string",
+              "description": "Name of workflow the runner group should be allowed to run. Note that a ref, tag, or long SHA is required.",
+              "example": "octo-org/octo-repo/.github/workflows/deploy.yaml@main"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "visibility",
+          "allows_public_repositories",
+          "default",
+          "runners_url"
+        ]
+      }
+order: 1000

@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/teams/:team_id/memberships/:username"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: team_id
+      value: "5597"
+      description: The unique identifier of the team.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+  body:
+    type: json
+    content: |-
+      {
+        "role": "member"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  List any syntax errors that are detected in the CODEOWNERS
+  file.
+
+  For more information about the correct CODEOWNERS syntax,
+  see "[About code owners](https://docs.github.com/enterprise-cloud@latest/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)."
+url: "{{baseUrl}}/repos/:owner/:repo/codeowners/errors?ref=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: ref
+    value: string
+    description: "A branch, tag or commit name used to determine which version of the CODEOWNERS file to use. Default: the repository's default branch (e.g. `main`)"
+    $type: string
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List CODEOWNERS errors.resources/examples
+order: 1000

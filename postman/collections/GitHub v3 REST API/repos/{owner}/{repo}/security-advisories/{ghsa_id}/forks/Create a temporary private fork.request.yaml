@@ -1,0 +1,58 @@
+$kind: http-request
+description: |-
+  Create a temporary private fork to collaborate on fixing a security vulnerability in your repository.
+
+  > [!NOTE]
+  > Forking a repository happens asynchronously. You may have to wait up to 5 minutes before you can access the fork.
+url: "{{baseUrl}}/repos/:owner/:repo/security-advisories/:ghsa_id/forks"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: ghsa_id
+    value: string
+    description: The GHSA (GitHub Security Advisory) identifier of the advisory.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Create a temporary private fork.resources/examples
+order: 1000

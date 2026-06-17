@@ -1,0 +1,46 @@
+$kind: http-request
+name: Get an organization custom property definition from an enterprise
+description: |-
+  Gets an organization custom property definition that is defined on an enterprise.
+
+  Access requirements:
+  - Enterprise admins
+  - OAuth tokens and personal access tokens (classic) with the `read:enterprise` scope
+  - Actors with the enterprise-level "read enterprise custom properties for organizations" fine-grained permission or above
+url: "{{baseUrl}}/enterprises/:enterprise/org-properties/schema/:custom_property_name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The custom property name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get an organization custom property definition from an enterpris.resources/examples
+order: 1000

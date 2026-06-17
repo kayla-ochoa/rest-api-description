@@ -1,0 +1,57 @@
+$kind: http-request
+description: |-
+  Promotes an existing organization custom property to an enterprise.
+
+  To use this endpoint, the authenticated user must be an administrator for the enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/properties/schema/organizations/:org/:custom_property_name/promote"
+method: PUT
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The custom property name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Promote a custom property to an enterprise.resources/examples
+order: 1000

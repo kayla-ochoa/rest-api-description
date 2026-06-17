@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  Deletes an existing audit log stream configuration for an enterprise. 
+
+  When using this endpoint, you must encrypt the credentials following the same encryption steps as outlined in the guide on encrypting secrets. See "[Encrypting secrets for the REST API](/rest/guides/encrypting-secrets-for-the-rest-api)."
+url: "{{baseUrl}}/enterprises/:enterprise/audit-log/streams/:stream_id"
+method: DELETE
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: stream_id
+    value: "5597"
+    description: The ID of the audit log stream configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an audit log streaming configuration for an enterprise.resources/examples
+order: 3000

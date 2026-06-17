@@ -1,0 +1,126 @@
+$kind: http-request
+description: |-
+  Deletes a file in a repository.
+
+  You can provide an additional `committer` parameter, which is an object containing information about the committer. Or, you can provide an `author` parameter, which is an object containing information about the author.
+
+  The `author` section is optional and is filled in with the `committer` information if omitted. If the `committer` information is omitted, the authenticated user's information is used.
+
+  You must provide values for both `name` and `email`, whether you choose to use `author` or `committer`. Otherwise, you'll receive a `422` status code.
+
+  > [!NOTE]
+  > If you use this endpoint and the "[Create or update file contents](https://docs.github.com/enterprise-cloud@latest/rest/repos/contents/#create-or-update-file-contents)" endpoint in parallel, the concurrent requests will conflict and you will receive errors. You must use these endpoints serially instead.
+url: "{{baseUrl}}/repos/:owner/:repo/contents/:path"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: path
+    value: string
+    description: path parameter
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "message": "my commit message",
+      "committer": {
+        "name": "Monalisa Octocat",
+        "email": "octocat@github.com"
+      },
+      "sha": "329688480d39049927147c162b9d2deaf885005f"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "The commit message."
+        },
+        "sha": {
+          "type": "string",
+          "description": "The blob SHA of the file being deleted."
+        },
+        "branch": {
+          "type": "string",
+          "description": "The branch name. Default: the repository’s default branch"
+        },
+        "committer": {
+          "type": "object",
+          "description": "object containing information about the committer.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the author (or committer) of the commit"
+            },
+            "email": {
+              "type": "string",
+              "description": "The email of the author (or committer) of the commit"
+            }
+          }
+        },
+        "author": {
+          "type": "object",
+          "description": "object containing information about the author.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the author (or committer) of the commit"
+            },
+            "email": {
+              "type": "string",
+              "description": "The email of the author (or committer) of the commit"
+            }
+          }
+        }
+      },
+      "required": [
+        "message",
+        "sha"
+      ]
+    }
+examples: ./.resources/Delete a file.resources/examples
+order: 3000

@@ -1,0 +1,76 @@
+$kind: http-request
+description: |-
+  Create a new issue type for an organization.
+
+  You can find out more about issue types in [Managing issue types in an organization](https://docs.github.com/enterprise-cloud@latest/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
+
+  To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
+  personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/issue-types"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Epic",
+      "description": "An issue type for a multi-week tracking of work",
+      "is_enabled": true,
+      "color": "green"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the issue type."
+        },
+        "is_enabled": {
+          "type": "boolean",
+          "description": "Whether or not the issue type is enabled at the organization level."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the issue type."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "gray",
+            "blue",
+            "green",
+            "yellow",
+            "orange",
+            "red",
+            "pink",
+            "purple"
+          ],
+          "description": "Color for the issue type."
+        }
+      },
+      "required": [
+        "name",
+        "is_enabled"
+      ]
+    }
+examples: ./.resources/Create issue type for an organization.resources/examples
+order: 3000

@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an organization.
+
+  OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/permissions"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get GitHub Actions permissions for an organization.resources/examples
+order: 8000

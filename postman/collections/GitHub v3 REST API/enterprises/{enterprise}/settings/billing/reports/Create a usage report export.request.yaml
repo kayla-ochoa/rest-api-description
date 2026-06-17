@@ -1,0 +1,71 @@
+$kind: http-request
+description: |-
+  Initiates the generation of a usage report export for an enterprise. The report will be processed asynchronously
+  and can be downloaded once completed. The authenticated user must be an enterprise admin or billing manager.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/reports"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "report_type": "detailed",
+      "start_date": "2024-01-01",
+      "end_date": "2024-01-31"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "report_type": {
+          "type": "string",
+          "enum": [
+            "detailed",
+            "summarized",
+            "premium_request",
+            "ai_credit"
+          ],
+          "description": "The type of usage report to generate"
+        },
+        "start_date": {
+          "type": "string",
+          "example": "2024-01-01",
+          "description": "The start date for the report in YYYY-MM-DD format",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "example": "2024-01-31",
+          "description": "The end date for the report in YYYY-MM-DD format. Defaults to today (UTC) if not provided.",
+          "format": "date"
+        },
+        "send_email": {
+          "type": "boolean",
+          "description": "Whether to send an email notification to the requester when the report is ready. Defaults to false."
+        }
+      },
+      "required": [
+        "report_type",
+        "start_date"
+      ]
+    }
+examples: ./.resources/Create a usage report export.resources/examples
+order: 3000

@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/hosted-runners/limits"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "public_ips": {
+          "current_usage": 17,
+          "maximum": 50
+        }
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "public_ips": {
+            "type": "object",
+            "title": "Static public IP Limits for GitHub-hosted Hosted Runners.",
+            "description": "Provides details of static public IP limits for GitHub-hosted Hosted Runners",
+            "properties": {
+              "maximum": {
+                "type": "integer",
+                "example": 50,
+                "description": "The maximum number of static public IP addresses that can be used for Hosted Runners."
+              },
+              "current_usage": {
+                "type": "integer",
+                "example": 17,
+                "description": "The current number of static public IP addresses in use by Hosted Runners."
+              }
+            },
+            "required": [
+              "maximum",
+              "current_usage"
+            ]
+          }
+        },
+        "required": [
+          "public_ips"
+        ]
+      }
+order: 1000

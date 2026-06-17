@@ -1,0 +1,184 @@
+$kind: http-request
+description: Add a field to a specified user owned project.
+url: "{{baseUrl}}/users/:username/projectsV2/:project_number/fields"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: project_number
+    value: "5597"
+    description: The project's number.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "Team notes",
+      "data_type": "text"
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the field."
+            },
+            "data_type": {
+              "type": "string",
+              "enum": [
+                "text",
+                "number",
+                "date"
+              ],
+              "description": "The field's data type."
+            }
+          },
+          "required": [
+            "name",
+            "data_type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the field."
+            },
+            "data_type": {
+              "type": "string",
+              "enum": [
+                "single_select"
+              ],
+              "description": "The field's data type."
+            },
+            "single_select_options": {
+              "type": "array",
+              "description": "The options available for single select fields. At least one option must be provided when creating a single select field.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The display name of the option."
+                  },
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "BLUE",
+                      "GRAY",
+                      "GREEN",
+                      "ORANGE",
+                      "PINK",
+                      "PURPLE",
+                      "RED",
+                      "YELLOW"
+                    ],
+                    "description": "The color associated with the option."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "The description of the option."
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "name",
+            "data_type",
+            "single_select_options"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the field."
+            },
+            "data_type": {
+              "type": "string",
+              "enum": [
+                "iteration"
+              ],
+              "description": "The field's data type."
+            },
+            "iteration_configuration": {
+              "type": "object",
+              "description": "The configuration for iteration fields.",
+              "properties": {
+                "start_date": {
+                  "type": "string",
+                  "description": "The start date of the first iteration.",
+                  "format": "date"
+                },
+                "duration": {
+                  "type": "integer",
+                  "description": "The default duration for iterations in days. Individual iterations can override this value."
+                },
+                "iterations": {
+                  "type": "array",
+                  "description": "Zero or more iterations for the field.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "The title of the iteration."
+                      },
+                      "start_date": {
+                        "type": "string",
+                        "description": "The start date of the iteration.",
+                        "format": "date"
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "description": "The duration of the iteration in days."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "name",
+            "data_type",
+            "iteration_configuration"
+          ]
+        }
+      ]
+    }
+examples: ./.resources/Add field to user owned project.resources/examples
+order: 3000

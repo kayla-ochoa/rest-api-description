@@ -1,0 +1,77 @@
+name: Check GitHub API Spec Diff
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # Daily at 06:00 UTC
+  workflow_dispatch:        # Allow manual runs
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check-spec-diff:
+    name: Detect spec changes and open PR
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── 1. Checkout ────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ── 2. Fetch the latest ghec spec from rest-api-description ─────────────
+      - name: Download latest ghec spec
+        run: |
+          curl -sSfL \
+            "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/ghec/ghec.yaml" \
+            -o /tmp/ghec-latest.yaml
+
+      # ── 3. Diff against postman/specs/github-v3-rest-api.yaml ───────────────
+      - name: Check for diff
+        id: diff
+        run: |
+          BASELINE="postman/specs/github-v3-rest-api.yaml"
+
+          if [ -f "$BASELINE" ]; then
+            diff "$BASELINE" /tmp/ghec-latest.yaml > /tmp/spec.diff || true
+          else
+            echo "No baseline found – treating entire spec as new." > /tmp/spec.diff
+          fi
+
+          if [ -s /tmp/spec.diff ]; then
+            echo "has_diff=true"  >> "$GITHUB_OUTPUT"
+          else
+            echo "has_diff=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # ── 4. Replace the local spec file with the upstream version ────────────
+      - name: Update postman/specs/github-v3-rest-api.yaml
+        if: steps.diff.outputs.has_diff == 'true'
+        run: cp /tmp/ghec-latest.yaml postman/specs/github-v3-rest-api.yaml
+
+      # ── 5. Open a PR — peter-evans/create-pull-request commits the changed
+      #       file and pushes it to the branch automatically ──────────────────
+      - name: Create pull request with spec diff
+        if: steps.diff.outputs.has_diff == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: github-api-spec-update
+          commit-message: 'Update Github APi spec and diff'
+          title: 'Github API spec changed'
+          body: |
+            ## GitHub API spec diff detected
+
+            Changes were found between the upstream `descriptions/ghec/ghec.yaml` and the local `postman/specs/github-v3-rest-api.yaml`.
+
+            **Diff summary:**
+            ```diff
+            $(head -80 /tmp/spec.diff)
+            ```
+
+            > Merging this PR updates `postman/specs/github-v3-rest-api.yaml` in git,
+            > which is how the Postman local workspace picks up the new spec.
+          add-paths: |
+            postman/specs/github-v3-rest-api.yaml

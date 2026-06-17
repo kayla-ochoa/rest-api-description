@@ -1,0 +1,19 @@
+$kind: http-example
+name: A header with no content is returned.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/code-security/configurations/:configuration_id"
+  method: DELETE
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: configuration_id
+      value: "5597"
+      description: The unique identifier of the code security configuration.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

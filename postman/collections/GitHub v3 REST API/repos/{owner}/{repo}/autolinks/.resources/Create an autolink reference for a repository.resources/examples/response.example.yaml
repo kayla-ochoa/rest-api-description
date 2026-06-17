@@ -1,0 +1,78 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/autolinks"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "key_prefix": "TICKET-",
+        "url_template": "https://example.com/TICKET?query=<num>",
+        "is_alphanumeric": true
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Location
+      value: https://api.github.com/repos/octocat/Hello-World/autolinks/1
+      $type: string
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "key_prefix": "TICKET-",
+        "url_template": "https://example.com/TICKET?query=<num>",
+        "is_alphanumeric": true
+      }
+    $type: |-
+      {
+        "description": "An autolink reference.",
+        "title": "Autolink reference",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 3
+          },
+          "key_prefix": {
+            "type": "string",
+            "example": "TICKET-",
+            "description": "The prefix of a key that is linkified."
+          },
+          "url_template": {
+            "type": "string",
+            "example": "https://example.com/TICKET?query=<num>",
+            "description": "A template for the target URL that is generated if a key was found."
+          },
+          "is_alphanumeric": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether this autolink reference matches alphanumeric characters. If false, this autolink reference only matches numeric characters."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "key_prefix",
+          "url_template",
+          "is_alphanumeric"
+        ]
+      }
+order: 1000

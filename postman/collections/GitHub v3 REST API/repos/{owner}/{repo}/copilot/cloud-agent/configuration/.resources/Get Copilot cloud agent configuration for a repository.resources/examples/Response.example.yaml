@@ -1,0 +1,101 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/copilot/cloud-agent/configuration"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "mcp_configuration": null,
+        "enabled_tools": {
+          "codeql": true,
+          "copilot_code_review": true,
+          "secret_scanning": true,
+          "dependency_vulnerability_checks": true
+        },
+        "require_actions_workflow_approval": true,
+        "is_firewall_enabled": true,
+        "is_firewall_recommended_allowlist_enabled": true,
+        "custom_allowlist": []
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "mcp_configuration": {
+            "type": "object",
+            "description": "The user-supplied MCP server configuration for the repository, as a free-form JSON object. This will be set to `null` if no configuration has been set.\n\nThe shape of a valid MCP configuration may evolve over time, so this property is intentionally not strictly typed. Clients should not assume a fixed schema."
+          },
+          "enabled_tools": {
+            "type": "object",
+            "description": "The enabled review tools for Copilot cloud agent.",
+            "properties": {
+              "codeql": {
+                "type": "boolean",
+                "description": "Whether the CodeQL tool is enabled for the Copilot cloud agent."
+              },
+              "copilot_code_review": {
+                "type": "boolean",
+                "description": "Whether the Copilot code review tool is enabled for the Copilot cloud agent."
+              },
+              "secret_scanning": {
+                "type": "boolean",
+                "description": "Whether the secret scanning tool is enabled for the Copilot cloud agent."
+              },
+              "dependency_vulnerability_checks": {
+                "type": "boolean",
+                "description": "Whether the dependency vulnerability checks tool is enabled for the Copilot cloud agent."
+              }
+            },
+            "required": [
+              "codeql",
+              "copilot_code_review",
+              "secret_scanning",
+              "dependency_vulnerability_checks"
+            ]
+          },
+          "require_actions_workflow_approval": {
+            "type": "boolean",
+            "description": "Whether Actions workflow approval is required for Copilot cloud agent pull requests."
+          },
+          "is_firewall_enabled": {
+            "type": "boolean",
+            "description": "Whether the firewall is enabled."
+          },
+          "is_firewall_recommended_allowlist_enabled": {
+            "type": "boolean",
+            "description": "Whether the firewall recommended allowlist is enabled."
+          },
+          "custom_allowlist": {
+            "type": "array",
+            "description": "A list of custom allowlist entries, as hosts or URLs, that the firewall will allow the Copilot cloud agent to access.",
+            "items": {
+              "type": "string",
+              "description": "A custom allowlist entry, as a host or URL, that the firewall will allow the Copilot cloud agent to access."
+            }
+          }
+        },
+        "required": [
+          "mcp_configuration",
+          "enabled_tools",
+          "require_actions_workflow_approval",
+          "is_firewall_enabled",
+          "is_firewall_recommended_allowlist_enabled",
+          "custom_allowlist"
+        ]
+      }
+order: 1000

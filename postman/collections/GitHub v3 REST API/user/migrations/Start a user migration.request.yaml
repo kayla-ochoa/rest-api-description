@@ -1,0 +1,82 @@
+$kind: http-request
+description: Initiates the generation of a user migration archive.
+url: "{{baseUrl}}/user/migrations"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "repositories": [
+        "octocat/Hello-World"
+      ],
+      "lock_repositories": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "lock_repositories": {
+          "type": "boolean",
+          "example": true,
+          "description": "Lock the repositories being migrated at the start of the migration"
+        },
+        "exclude_metadata": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether metadata should be excluded and only git source should be included for the migration."
+        },
+        "exclude_git_data": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether the repository git data should be excluded from the migration."
+        },
+        "exclude_attachments": {
+          "type": "boolean",
+          "example": true,
+          "description": "Do not include attachments in the migration"
+        },
+        "exclude_releases": {
+          "type": "boolean",
+          "example": true,
+          "description": "Do not include releases in the migration"
+        },
+        "exclude_owner_projects": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether projects owned by the organization or users should be excluded."
+        },
+        "org_metadata_only": {
+          "type": "boolean",
+          "example": true,
+          "description": "Indicates whether this should only include organization metadata (repositories array should be empty and will ignore other flags)."
+        },
+        "exclude": {
+          "type": "array",
+          "example": [
+            "repositories"
+          ],
+          "description": "Exclude attributes from the API response to improve performance",
+          "items": {
+            "type": "string",
+            "description": "Allowed values that can be passed to the exclude param.",
+            "example": "repositories"
+          }
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Repository path, owner and name",
+            "example": "acme/widgets"
+          }
+        }
+      },
+      "required": [
+        "repositories"
+      ]
+    }
+examples: ./.resources/Start a user migration.resources/examples
+order: 3000

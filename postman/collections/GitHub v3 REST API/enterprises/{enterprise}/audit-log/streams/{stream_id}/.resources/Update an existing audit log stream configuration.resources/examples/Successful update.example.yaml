@@ -1,0 +1,85 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/audit-log/streams/:stream_id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: stream_id
+      value: "5597"
+      description: The ID of the audit log stream configuration.
+  body:
+    type: json
+    content: |-
+      {
+        "enabled": false,
+        "stream_type": "Azure Event Hubs",
+        "vendor_specific": {
+          "namespace": "newnamespace",
+          "shared_access_key_name": "newaccesskeyname",
+          "shared_access_key": "newaccesskey",
+          "event_hub_name": "neweventhub"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "stream_type": "Splunk",
+        "stream_details": "US",
+        "enabled": true,
+        "created_at": "2024-06-06T08:00:00Z",
+        "updated_at": "2024-06-06T08:00:00Z",
+        "paused_at": null
+      }
+    $type: |-
+      {
+        "description": "Get an audit log streaming configuration for an enterprise.",
+        "title": "Get an audit log streaming configuration",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "stream_type": {
+            "type": "string"
+          },
+          "stream_details": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paused_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "stream_type",
+          "stream_details",
+          "enabled",
+          "created_at",
+          "updated_at"
+        ]
+      }
+order: 1000

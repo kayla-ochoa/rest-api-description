@@ -1,0 +1,133 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot/billing"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "seat_breakdown": {
+          "total": 12,
+          "added_this_cycle": 9,
+          "pending_invitation": 0,
+          "pending_cancellation": 0,
+          "active_this_cycle": 12,
+          "inactive_this_cycle": 11
+        },
+        "seat_management_setting": "assign_selected",
+        "ide_chat": "enabled",
+        "platform_chat": "enabled",
+        "cli": "enabled",
+        "public_code_suggestions": "block",
+        "plan_type": "business"
+      }
+    $type: |-
+      {
+        "description": "Information about the seat breakdown and policies set for an organization with a Copilot Business or Copilot Enterprise subscription.",
+        "title": "Copilot Organization Details",
+        "type": "object",
+        "properties": {
+          "seat_breakdown": {
+            "type": "object",
+            "title": "Copilot Seat Breakdown",
+            "description": "The breakdown of Copilot Business seats for the organization.",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "description": "The total number of seats being billed for the organization as of the current billing cycle."
+              },
+              "added_this_cycle": {
+                "type": "integer",
+                "description": "Seats added during the current billing cycle."
+              },
+              "pending_cancellation": {
+                "type": "integer",
+                "description": "The number of seats that are pending cancellation at the end of the current billing cycle."
+              },
+              "pending_invitation": {
+                "type": "integer",
+                "description": "The number of users who have been invited to receive a Copilot seat through this organization."
+              },
+              "active_this_cycle": {
+                "type": "integer",
+                "description": "The number of seats that have used Copilot during the current billing cycle."
+              },
+              "inactive_this_cycle": {
+                "type": "integer",
+                "description": "The number of seats that have not used Copilot during the current billing cycle."
+              }
+            }
+          },
+          "public_code_suggestions": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "block",
+              "unconfigured"
+            ],
+            "description": "The organization policy for allowing or blocking suggestions matching public code (duplication detection filter)."
+          },
+          "ide_chat": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled",
+              "unconfigured"
+            ],
+            "description": "The organization policy for allowing or disallowing Copilot Chat in the IDE."
+          },
+          "platform_chat": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled",
+              "unconfigured"
+            ],
+            "description": "The organization policy for allowing or disallowing Copilot features on GitHub.com."
+          },
+          "cli": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled",
+              "unconfigured"
+            ],
+            "description": "The organization policy for allowing or disallowing Copilot CLI."
+          },
+          "seat_management_setting": {
+            "type": "string",
+            "enum": [
+              "assign_all",
+              "assign_selected",
+              "disabled",
+              "unconfigured"
+            ],
+            "description": "The mode of assigning new seats."
+          },
+          "plan_type": {
+            "type": "string",
+            "enum": [
+              "business",
+              "enterprise"
+            ],
+            "description": "The Copilot plan of the organization, or the parent enterprise, when applicable."
+          }
+        },
+        "required": [
+          "seat_breakdown",
+          "public_code_suggestions",
+          "seat_management_setting"
+        ]
+      }
+order: 1000

@@ -1,0 +1,58 @@
+$kind: http-request
+description: |-
+  Sets an organization as the source for custom agent definitions and Copilot CLI client settings in the enterprise.
+  The organization must have a `.github-private` repository containing agent definitions.
+
+  By default, this endpoint also creates an enterprise-level ruleset to protect
+  agent definition files (agents/*.md and .github/agents/*.md). You can opt out
+  of ruleset creation by setting `create_ruleset` to `false`.
+
+  Enterprise owners with write access to AI Controls can use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/copilot/custom-agents/source"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "organization_id": 123
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "integer",
+          "description": "The ID of the organization to use as the custom agents source."
+        },
+        "create_ruleset": {
+          "type": "boolean",
+          "description": "Whether to create a ruleset to protect agent definition files. Defaults to true."
+        }
+      },
+      "required": [
+        "organization_id"
+      ]
+    }
+examples: ./.resources/Set the source organization for custom agents in an enterprise.resources/examples
+order: 2000

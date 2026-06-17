@@ -1,0 +1,65 @@
+$kind: http-request
+description: |-
+  Gets the README from a repository directory.
+
+  This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+
+  - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is the default if you do not specify a media type.
+  - **`application/vnd.github.html+json`**: Returns the README in HTML. Markup languages are rendered to HTML using GitHub's open-source [Markup library](https://github.com/github/markup).
+url: "{{baseUrl}}/repos/:owner/:repo/readme/:dir?ref=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: ref
+    value: string
+    description: "The name of the commit/branch/tag. Default: the repository’s default branch."
+    $type: string
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: dir
+    value: string
+    description: The alternate path to look for a README file
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a repository README for a directory.resources/examples
+order: 1000

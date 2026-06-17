@@ -1,0 +1,203 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/enterprise-roles"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 2,
+        "roles": [
+          {
+            "id": 8030,
+            "name": "Security Manager",
+            "description": "A role for security managers",
+            "permissions": [
+              "read_enterprise_custom_enterprise_role",
+              "write_enterprise_security_configuration"
+            ],
+            "enterprise": {
+              "id": 1,
+              "slug": "github-inc",
+              "name": "GitHub, Inc",
+              "node_id": "E_kgAB",
+              "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+              "description": "A great enterprise",
+              "website_url": null,
+              "html_url": "https://github.com/enterprises/github-inc",
+              "created_at": "2025-07-17T18:00:58Z",
+              "updated_at": "2025-07-17T18:00:58Z"
+            },
+            "created_at": "2022-07-04T22:19:11Z",
+            "updated_at": "2022-07-04T22:20:11Z",
+            "source": "Enterprise"
+          },
+          {
+            "id": 8031,
+            "name": "Enterprise Auditor",
+            "description": "Permissions to read enterprise audit logs and security settings",
+            "permissions": [
+              "read_enterprise_audit_logs",
+              "read_enterprise_security_configuration"
+            ],
+            "enterprise": {
+              "id": 1,
+              "slug": "github-inc",
+              "name": "GitHub, Inc",
+              "node_id": "E_kgAB",
+              "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+              "description": "A great enterprise",
+              "website_url": null,
+              "html_url": "https://github.com/enterprises/github-inc",
+              "created_at": "2025-07-17T18:00:58Z",
+              "updated_at": "2025-07-17T18:00:58Z"
+            },
+            "created_at": "2022-07-04T22:19:11Z",
+            "updated_at": "2022-07-04T22:20:11Z",
+            "source": "Enterprise"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer",
+            "description": "The total number of enterprise roles available to the enterprise."
+          },
+          "roles": {
+            "type": "array",
+            "description": "The list of enterprise roles available to the enterprise.",
+            "items": {
+              "description": "Enterprise custom roles",
+              "title": "Enterprise Role",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "description": "The unique identifier of the role.",
+                  "format": "int64"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name of the role."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "A short description about who this role is for or what permissions it grants."
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "Enterprise",
+                    "Predefined"
+                  ],
+                  "description": "Source answers the question, \"where did this role come from?\""
+                },
+                "permissions": {
+                  "type": "array",
+                  "description": "A list of permissions included in this role.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "enterprise": {
+                  "type": "object",
+                  "title": "Enterprise",
+                  "description": "An enterprise on GitHub.",
+                  "properties": {
+                    "description": {
+                      "type": "string",
+                      "description": "A short description of the enterprise."
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/enterprises/octo-business",
+                      "format": "uri"
+                    },
+                    "website_url": {
+                      "type": "string",
+                      "description": "The enterprise's website URL.",
+                      "format": "uri"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 42,
+                      "description": "Unique identifier of the enterprise"
+                    },
+                    "node_id": {
+                      "type": "string",
+                      "example": "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Octo Business",
+                      "description": "The name of the enterprise."
+                    },
+                    "slug": {
+                      "type": "string",
+                      "example": "octo-business",
+                      "description": "The slug url identifier for the enterprise."
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "2019-01-26T19:01:12Z",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "example": "2019-01-26T19:14:43Z",
+                      "format": "date-time"
+                    },
+                    "avatar_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "node_id",
+                    "name",
+                    "slug",
+                    "html_url",
+                    "created_at",
+                    "updated_at",
+                    "avatar_url"
+                  ]
+                },
+                "created_at": {
+                  "type": "string",
+                  "description": "The date and time the role was created.",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "description": "The date and time the role was last updated.",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "permissions",
+                "enterprise",
+                "created_at",
+                "updated_at"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

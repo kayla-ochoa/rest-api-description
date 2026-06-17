@@ -1,0 +1,8 @@
+$kind: http-request
+description: Returns array of all GitHub's codes of conduct.
+url: "{{baseUrl}}/codes_of_conduct"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get all codes of conduct.resources/examples
+order: 2000

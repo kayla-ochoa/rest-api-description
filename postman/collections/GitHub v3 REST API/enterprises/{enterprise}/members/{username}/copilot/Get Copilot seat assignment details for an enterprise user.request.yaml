@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Gets the GitHub Copilot seat details for a member of an enterprise who currently has access to GitHub Copilot.
+
+  The seat object contains information about the user's most recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity to be reflected in `last_activity_at`.
+
+  Only enterprise owners can view Copilot seat assignment details for members of their enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/members/:username/copilot"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get Copilot seat assignment details for an enterprise user.resources/examples
+order: 1000

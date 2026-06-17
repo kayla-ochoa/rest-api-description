@@ -1,0 +1,61 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/teams/:team_id/memberships/:username"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: team_id
+      value: "5597"
+      description: The unique identifier of the team.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://api.github.com/teams/1/memberships/octocat",
+        "role": "maintainer",
+        "state": "active"
+      }
+    $type: |-
+      {
+        "description": "Team Membership",
+        "title": "Team Membership",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "maintainer"
+            ],
+            "example": "member",
+            "description": "The role of the user in the team."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "pending"
+            ],
+            "description": "The state of the user's membership in the team."
+          }
+        },
+        "required": [
+          "role",
+          "state",
+          "url"
+        ]
+      }
+order: 1000

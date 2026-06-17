@@ -1,0 +1,65 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/audit-log/streams"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "stream_type": "Splunk",
+          "stream_details": "US",
+          "enabled": true,
+          "created_at": "2024-06-06T08:00:00Z",
+          "updated_at": "2024-06-06T08:00:00Z",
+          "paused_at": null
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "description": "Lists the audit log streaming configurations for an enterprise.",
+        "title": "List audit log streaming configurations",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "stream_type": {
+              "type": "string"
+            },
+            "stream_details": {
+              "type": "string"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "paused_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,33 @@
+$kind: http-example
+name: Response when `role` is `no_access` and the collaborator was removed.
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot-spaces/:space_number/collaborators/:actor_type/:actor_identifier"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: space_number
+      value: "5597"
+      description: The unique identifier of the Copilot Space.
+    - key: actor_type
+      value: Team
+      description: The type of actor (user or team).
+    - key: actor_identifier
+      value: string
+      description: The username (for users) or team slug (for teams). The numeric ID of a user or team is also accepted.
+  body:
+    type: json
+    content: |-
+      {
+        "role": "admin"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 2000

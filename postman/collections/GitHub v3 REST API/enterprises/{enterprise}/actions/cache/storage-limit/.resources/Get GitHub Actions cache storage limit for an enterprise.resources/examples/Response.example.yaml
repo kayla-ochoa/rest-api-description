@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/cache/storage-limit"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "max_cache_size_gb": 150
+      }
+    $type: |-
+      {
+        "description": "GitHub Actions cache storage policy for an enterprise.",
+        "title": "Actions cache storage limit for an enterprise",
+        "type": "object",
+        "properties": {
+          "max_cache_size_gb": {
+            "type": "integer",
+            "example": 10,
+            "description": "For repositories & organizations in an enterprise, the maximum size limit for the sum of all caches in a repository, in gigabytes."
+          }
+        }
+      }
+order: 1000

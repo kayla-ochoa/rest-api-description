@@ -1,0 +1,69 @@
+$kind: http-request
+url: "{{baseUrl}}/repos/:owner/:repo/merges"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "base": "master",
+      "head": "cool_feature",
+      "commit_message": "Shipped cool_feature!"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "string",
+          "description": "The name of the base branch that the head will be merged into."
+        },
+        "head": {
+          "type": "string",
+          "description": "The head to merge. This can be a branch name or a commit SHA1."
+        },
+        "commit_message": {
+          "type": "string",
+          "description": "Commit message to use for the merge commit. If omitted, a default message will be used."
+        }
+      },
+      "required": [
+        "base",
+        "head"
+      ]
+    }
+examples: ./.resources/Merge a branch.resources/examples
+order: 1000

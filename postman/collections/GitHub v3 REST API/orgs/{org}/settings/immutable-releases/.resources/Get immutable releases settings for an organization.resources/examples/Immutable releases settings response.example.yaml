@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/settings/immutable-releases"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enforced_repositories": "all"
+      }
+    $type: |-
+      {
+        "description": "Check immutable releases settings for an organization.",
+        "title": "Check immutable releases organization settings",
+        "type": "object",
+        "properties": {
+          "enforced_repositories": {
+            "type": "string",
+            "enum": [
+              "all",
+              "none",
+              "selected"
+            ],
+            "example": "all",
+            "description": "The policy that controls how immutable releases are enforced in the organization."
+          },
+          "selected_repositories_url": {
+            "type": "string",
+            "description": "The API URL to use to get or set the selected repositories for immutable releases enforcement, when `enforced_repositories` is set to `selected`."
+          }
+        },
+        "required": [
+          "enforced_repositories"
+        ]
+      }
+order: 1000

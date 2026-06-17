@@ -1,0 +1,85 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/cache/usage-by-repository?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 2,
+        "repository_cache_usages": [
+          {
+            "full_name": "octo-org/Hello-World",
+            "active_caches_size_in_bytes": 2322142,
+            "active_caches_count": 3
+          },
+          {
+            "full_name": "octo-org/server",
+            "active_caches_size_in_bytes": 1022142,
+            "active_caches_count": 2
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "repository_cache_usages": {
+            "type": "array",
+            "items": {
+              "description": "GitHub Actions Cache Usage by repository.",
+              "title": "Actions Cache Usage by repository",
+              "type": "object",
+              "properties": {
+                "full_name": {
+                  "type": "string",
+                  "example": "octo-org/Hello-World",
+                  "description": "The repository owner and name for the cache usage being shown."
+                },
+                "active_caches_size_in_bytes": {
+                  "type": "integer",
+                  "example": 2322142,
+                  "description": "The sum of the size in bytes of all the active cache items in the repository."
+                },
+                "active_caches_count": {
+                  "type": "integer",
+                  "example": 3,
+                  "description": "The number of active caches in the repository."
+                }
+              },
+              "required": [
+                "full_name",
+                "active_caches_size_in_bytes",
+                "active_caches_count"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "repository_cache_usages"
+        ]
+      }
+order: 1000

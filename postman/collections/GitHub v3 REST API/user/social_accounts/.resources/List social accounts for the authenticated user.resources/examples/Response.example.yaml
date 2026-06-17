@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/social_accounts?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "provider": "twitter",
+          "url": "https://twitter.com/github"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Social media account",
+          "title": "Social account",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "example": "linkedin"
+            },
+            "url": {
+              "type": "string",
+              "example": "https://www.linkedin.com/company/github/"
+            }
+          },
+          "required": [
+            "provider",
+            "url"
+          ]
+        }
+      }
+order: 1000

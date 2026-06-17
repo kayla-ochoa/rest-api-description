@@ -1,0 +1,62 @@
+$kind: http-request
+description: Get a specific item from a user-owned project.
+url: "{{baseUrl}}/users/:username/projectsV2/:project_number/items/:item_id?fields=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: fields
+    value: string
+    description: |-
+      Limit results to specific fields, by their IDs. If not specified, the title field will be returned.
+
+      Example: fields[]=123&fields[]=456&fields[]=789 or fields=123,456,789
+    $type: string
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: project_number
+    value: "5597"
+    description: The project's number.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: item_id
+    value: "5597"
+    description: The unique identifier of the project item.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get an item for a user owned project.resources/examples
+order: 1000

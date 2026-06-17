@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  > [!WARNING]
+  > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API. We recommend migrating your existing code to use the new [Delete a team](https://docs.github.com/enterprise-cloud@latest/rest/teams/teams#delete-a-team) endpoint.
+
+  To delete a team, the authenticated user must be an organization owner or team maintainer.
+
+  If you are an organization owner, deleting a parent team will delete all of its child teams as well.
+url: "{{baseUrl}}/teams/:team_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: team_id
+    value: "5597"
+    description: The unique identifier of the team.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a team (Legacy).resources/examples
+order: 9000

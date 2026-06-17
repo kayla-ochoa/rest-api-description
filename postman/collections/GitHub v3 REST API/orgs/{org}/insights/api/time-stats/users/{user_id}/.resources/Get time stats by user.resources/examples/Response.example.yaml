@@ -1,0 +1,86 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/insights/api/time-stats/users/:user_id?min_timestamp=string&max_timestamp=string&timestamp_increment=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: min_timestamp
+      value: string
+      description: "The minimum timestamp to query for stats. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: max_timestamp
+      value: string
+      description: "The maximum timestamp to query for stats. Defaults to the time 30 days ago. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    - key: timestamp_increment
+      value: string
+      description: The increment of time used to breakdown the query results (5m, 10m, 1h, etc.)
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: user_id
+      value: string
+      description: The ID of the user to query for stats
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "timestamp": "2024-09-11T15:00:00Z",
+          "total_request_count": 34225,
+          "rate_limited_request_count": 0
+        },
+        {
+          "timestamp": "2024-09-11T15:05:00Z",
+          "total_request_count": 10587,
+          "rate_limited_request_count": 18
+        },
+        {
+          "timestamp": "2024-09-11T15:10:00Z",
+          "total_request_count": 43587,
+          "rate_limited_request_count": 14
+        },
+        {
+          "timestamp": "2024-09-11T15:15:00Z",
+          "total_request_count": 19463,
+          "rate_limited_request_count": 4
+        },
+        {
+          "timestamp": "2024-09-11T15:20:00Z",
+          "total_request_count": 60542,
+          "rate_limited_request_count": 3
+        },
+        {
+          "timestamp": "2024-09-11T15:25:00Z",
+          "total_request_count": 55872,
+          "rate_limited_request_count": 23
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "description": "API Insights usage time stats for an organization",
+        "title": "Time Stats",
+        "items": {
+          "type": "object",
+          "properties": {
+            "timestamp": {
+              "type": "string"
+            },
+            "total_request_count": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "rate_limited_request_count": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      }
+order: 1000

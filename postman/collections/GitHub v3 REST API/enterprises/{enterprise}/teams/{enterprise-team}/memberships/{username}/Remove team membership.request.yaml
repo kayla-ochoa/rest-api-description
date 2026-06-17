@@ -1,0 +1,54 @@
+$kind: http-request
+description: Remove membership of a specific user from a particular team in an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/teams/:enterprise-team/memberships/:username"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: enterprise-team
+    value: string
+    description: The slug version of the enterprise team name. You can also substitute this value with the enterprise team id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove team membership.resources/examples
+order: 3000

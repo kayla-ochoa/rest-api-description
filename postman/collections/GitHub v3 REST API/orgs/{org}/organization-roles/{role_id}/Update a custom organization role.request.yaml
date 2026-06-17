@@ -1,0 +1,92 @@
+$kind: http-request
+description: |-
+  Updates an existing custom organization role. Permission changes will apply to all assignees. For more information on custom organization roles, see "[Managing people's access to your organization with roles](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/about-custom-organization-roles)."
+
+  If the update would add repository permissions, the `base_role` must also be set to a value besides `none`, either
+  previously or as part of the update.
+  If the update sets the `base_role` field to `none`, you must also remove all of the repository
+  permissions as well, otherwise the update will fail.
+
+  To use this endpoint, the authenticated user must be one of:
+
+  - An administrator for the organization.
+  - An organization member (or a member of a team) assigned a custom organization role that includes the **Manage custom organization roles** (`write_organization_custom_org_role`) permission. For more information, see "[Permissions for organization access](https://docs.github.com/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles#permissions-for-organization-access)."
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/organization-roles/:role_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: role_id
+    value: "5597"
+    description: The unique identifier of the role.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "description": "Permissions to manage custom roles within an org."
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the custom role."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description about the intended use of this role or the permissions it grants."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "A list of additional permissions included in this role.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "base_role": {
+          "type": "string",
+          "enum": [
+            "none",
+            "read",
+            "triage",
+            "write",
+            "maintain",
+            "admin"
+          ],
+          "description": "The system role from which this role can inherit permissions."
+        }
+      }
+    }
+examples: ./.resources/Update a custom organization role.resources/examples
+order: 4000

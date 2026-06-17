@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/runs/:run_id/attempts/:attempt_number/logs"
+  method: GET
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: run_id
+      value: "5597"
+      description: The unique identifier of the workflow run.
+    - key: attempt_number
+      value: "5597"
+      description: The attempt number of the workflow run.
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    - key: Location
+      value: https://pipelines.actions.githubusercontent.com/ab1f3cCFPB34Nd6imvFxpGZH5hNlDp2wijMwl2gDoO0bcrrlJj/_apis/pipelines/1/runs/19/signedlogcontent?urlExpires=2020-01-22T22%3A44%3A54.1389777Z&urlSigningMethod=HMACV1&urlSignature=2TUDfIg4fm36OJmfPy6km5QD5DLCOkBVzvhWZM8B%2BUY%3D
+      $type: string
+  body:
+    type: text
+    content: ""
+order: 1000

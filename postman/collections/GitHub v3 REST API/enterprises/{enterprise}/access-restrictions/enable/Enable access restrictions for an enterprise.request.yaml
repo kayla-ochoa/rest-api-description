@@ -1,0 +1,24 @@
+$kind: http-request
+description: Enable access restriction by proxy header using the network proxy owned by the enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/access-restrictions/enable"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Enable access restrictions for an enterprise.resources/examples
+order: 1000

@@ -1,0 +1,75 @@
+$kind: http-request
+name: Create configuration for a just-in-time runner for an organization
+description: |-
+  Generates a configuration that can be passed to the runner application at startup.
+
+  The authenticated user must have admin access to the organization.
+
+  OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/runners/generate-jitconfig"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "New runner",
+      "runner_group_id": 1,
+      "labels": [
+        "self-hosted",
+        "X64",
+        "macOS",
+        "no-gpu"
+      ],
+      "work_folder": "_work"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the new runner."
+        },
+        "runner_group_id": {
+          "type": "integer",
+          "description": "The ID of the runner group to register the runner to."
+        },
+        "labels": {
+          "type": "array",
+          "description": "The names of the custom labels to add to the runner. **Minimum items**: 1. **Maximum items**: 100.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "work_folder": {
+          "type": "string",
+          "description": "The working directory to be used for job execution, relative to the runner install directory."
+        }
+      },
+      "required": [
+        "name",
+        "runner_group_id",
+        "labels"
+      ]
+    }
+examples: ./.resources/Create configuration for a just-in-time runner for an organizati.resources/examples
+order: 1000

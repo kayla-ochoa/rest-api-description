@@ -1,0 +1,107 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/contents/:path"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: path
+      value: string
+      description: path parameter
+  body:
+    type: json
+    content: |-
+      {
+        "message": "my commit message",
+        "committer": {
+          "name": "Monalisa Octocat",
+          "email": "octocat@github.com"
+        },
+        "content": "bXkgbmV3IGZpbGUgY29udGVudHM="
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "oneOf": [
+          {
+            "description": "Basic Error",
+            "title": "Basic Error",
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "documentation_url": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Repository rule violation was detected",
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "documentation_url": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "metadata": {
+                "type": "object",
+                "properties": {
+                  "secret_scanning": {
+                    "type": "object",
+                    "properties": {
+                      "bypass_placeholders": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "placeholder_id": {
+                              "type": "string",
+                              "description": "The ID of the push protection bypass placeholder. This value is returned on any push protected routes."
+                            },
+                            "token_type": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+order: 4000

@@ -1,0 +1,70 @@
+$kind: http-request
+description: |-
+  Creates a repository variable that you can reference in a GitHub Actions workflow.
+
+  Authenticated users must have collaborator access to a repository to create, update, or read variables.
+
+  OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/actions/variables"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "USERNAME",
+      "value": "octocat"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the variable."
+        },
+        "value": {
+          "type": "string",
+          "description": "The value of the variable."
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ]
+    }
+examples: ./.resources/Create a repository variable.resources/examples
+order: 3000

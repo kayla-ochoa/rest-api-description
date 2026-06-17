@@ -1,0 +1,139 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/advanced-security?advanced_security_product=code_security&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: advanced_security_product
+      value: code_security
+      description: |
+        The security product to get GitHub Advanced Security active committers for.
+
+        For standalone Code Scanning or Secret Protection products, this parameter is required to specify which product you want committer information for. For other plans this parameter cannot be used.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "total_advanced_security_committers": 2,
+        "total_count": 2,
+        "maximum_advanced_security_committers": 4,
+        "purchased_advanced_security_committers": 4,
+        "repositories": [
+          {
+            "name": "octocat-org/Hello-World",
+            "advanced_security_committers": 2,
+            "advanced_security_committers_breakdown": [
+              {
+                "user_login": "octocat",
+                "last_pushed_date": "2021-11-03",
+                "last_pushed_email": "octocat@github.com"
+              },
+              {
+                "user_login": "octokitten",
+                "last_pushed_date": "2021-10-25",
+                "last_pushed_email": "octokitten@github.com"
+              }
+            ]
+          },
+          {
+            "name": "octocat-org/server",
+            "advanced_security_committers": 1,
+            "advanced_security_committers_breakdown": [
+              {
+                "user_login": "octokitten",
+                "last_pushed_date": "2021-10-26",
+                "last_pushed_email": "octokitten@github.com"
+              }
+            ]
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_advanced_security_committers": {
+            "type": "integer",
+            "example": 25
+          },
+          "total_count": {
+            "type": "integer",
+            "example": 2
+          },
+          "maximum_advanced_security_committers": {
+            "type": "integer",
+            "example": 4,
+            "description": "The total number of GitHub Advanced Security licences required if all repositories were to enable GitHub Advanced Security"
+          },
+          "purchased_advanced_security_committers": {
+            "type": "integer",
+            "example": 4,
+            "description": "The total number of GitHub Advanced Security licences purchased"
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "octocat/Hello-World"
+                },
+                "advanced_security_committers": {
+                  "type": "integer",
+                  "example": 25
+                },
+                "advanced_security_committers_breakdown": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "user_login": {
+                        "type": "string"
+                      },
+                      "last_pushed_date": {
+                        "type": "string",
+                        "example": "2021-11-03"
+                      },
+                      "last_pushed_email": {
+                        "type": "string",
+                        "example": "monalisa@github.com"
+                      }
+                    },
+                    "required": [
+                      "user_login",
+                      "last_pushed_date",
+                      "last_pushed_email"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "advanced_security_committers",
+                "advanced_security_committers_breakdown"
+              ]
+            }
+          }
+        },
+        "required": [
+          "repositories"
+        ]
+      }
+order: 1000

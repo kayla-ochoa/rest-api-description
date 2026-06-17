@@ -1,0 +1,52 @@
+$kind: http-request
+description: Unassign an enterprise team from an organization.
+url: "{{baseUrl}}/enterprises/:enterprise/teams/:enterprise-team/organizations/:org"
+method: DELETE
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: enterprise-team
+    value: string
+    description: The slug version of the enterprise team name. You can also substitute this value with the enterprise team id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an organization assignment.resources/examples
+order: 3000

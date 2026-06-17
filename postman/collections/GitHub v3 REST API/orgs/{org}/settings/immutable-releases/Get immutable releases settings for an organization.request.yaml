@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Gets the immutable releases policy for repositories in an organization.
+
+  OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/settings/immutable-releases"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get immutable releases settings for an organization.resources/examples
+order: 2000

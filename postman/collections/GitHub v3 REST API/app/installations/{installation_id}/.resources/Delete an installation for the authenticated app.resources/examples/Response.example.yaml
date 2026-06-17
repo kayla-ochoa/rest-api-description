@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/app/installations/:installation_id"
+  method: DELETE
+  pathVariables:
+    - key: installation_id
+      value: "1"
+      description: The unique identifier of the installation.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

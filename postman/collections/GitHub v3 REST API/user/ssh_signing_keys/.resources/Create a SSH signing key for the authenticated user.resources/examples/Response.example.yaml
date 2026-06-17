@@ -1,0 +1,56 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/ssh_signing_keys"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "key": "2Sg8iYjAxxmI2LvUXpJjkYrMxURPc8r+dB7TJyvv1234",
+        "title": "ssh-rsa AAAAB3NzaC1yc2EAAA"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 2,
+        "key": "2Sg8iYjAxxmI2LvUXpJjkYrMxURPc8r+dB7TJyvv1234",
+        "title": "ssh-rsa AAAAB3NzaC1yc2EAAA",
+        "created_at": "2020-06-11T21:31:57Z"
+      }
+    $type: |-
+      {
+        "description": "A public SSH key used to sign Git commits",
+        "title": "SSH Signing Key",
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "key",
+          "id",
+          "title",
+          "created_at"
+        ]
+      }
+order: 1000

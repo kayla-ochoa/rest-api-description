@@ -1,0 +1,67 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/interaction-limits"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "limit": "collaborators_only",
+        "origin": "repository",
+        "expires_at": "2018-08-17T04:18:39Z"
+      }
+    $type: |-
+      {
+        "anyOf": [
+          {
+            "description": "Interaction limit settings.",
+            "title": "Interaction Limits",
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "string",
+                "enum": [
+                  "existing_users",
+                  "contributors_only",
+                  "collaborators_only"
+                ],
+                "example": "collaborators_only",
+                "description": "The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in effect."
+              },
+              "origin": {
+                "type": "string",
+                "example": "repository"
+              },
+              "expires_at": {
+                "type": "string",
+                "example": "2018-08-17T04:18:39Z",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "limit",
+              "origin",
+              "expires_at"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {}
+          }
+        ]
+      }
+order: 1000

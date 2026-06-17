@@ -1,0 +1,47 @@
+$kind: http-request
+description: Converts the authenticated user to an active member of the organization, if that user has a pending invitation from the organization.
+url: "{{baseUrl}}/user/memberships/orgs/:org"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "state": "active"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "active"
+          ],
+          "description": "The state that the membership should be in. Only `\"active\"` will be accepted."
+        }
+      },
+      "required": [
+        "state"
+      ]
+    }
+examples: ./.resources/Update an organization membership for the authenticated user.resources/examples
+order: 2000

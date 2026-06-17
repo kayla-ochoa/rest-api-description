@@ -1,0 +1,39 @@
+$kind: http-request
+description: Gets a budget by ID. The authenticated user must be an enterprise admin or billing manager.
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/budgets/:budget_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: budget_id
+    value: string
+    description: The ID corresponding to the budget.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a budget by ID.resources/examples
+order: 1000

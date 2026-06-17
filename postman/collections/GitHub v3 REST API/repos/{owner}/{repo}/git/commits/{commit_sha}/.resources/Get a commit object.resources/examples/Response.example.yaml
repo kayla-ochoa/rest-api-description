@@ -1,0 +1,226 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/git/commits/:commit_sha"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: commit_sha
+      value: string
+      description: The SHA of the commit.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "sha": "7638417db6d59f3c431d3e1f261cc637155684cd",
+        "node_id": "MDY6Q29tbWl0NmRjYjA5YjViNTc4NzVmMzM0ZjYxYWViZWQ2OTVlMmU0MTkzZGI1ZQ==",
+        "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/7638417db6d59f3c431d3e1f261cc637155684cd",
+        "html_url": "https://github.com/octocat/Hello-World/commit/7638417db6d59f3c431d3e1f261cc637155684cd",
+        "author": {
+          "date": "2014-11-07T22:01:45Z",
+          "name": "Monalisa Octocat",
+          "email": "octocat@github.com"
+        },
+        "committer": {
+          "date": "2014-11-07T22:01:45Z",
+          "name": "Monalisa Octocat",
+          "email": "octocat@github.com"
+        },
+        "message": "added readme, because im a good github citizen",
+        "tree": {
+          "url": "https://api.github.com/repos/octocat/Hello-World/git/trees/691272480426f78a0138979dd3ce63b77f706feb",
+          "sha": "691272480426f78a0138979dd3ce63b77f706feb"
+        },
+        "parents": [
+          {
+            "url": "https://api.github.com/repos/octocat/Hello-World/git/commits/1acc419d4d6a9ce985db7be48c6349a0475975b5",
+            "sha": "1acc419d4d6a9ce985db7be48c6349a0475975b5",
+            "html_url": "https://github.com/octocat/Hello-World/commit/7638417db6d59f3c431d3e1f261cc637155684cd"
+          }
+        ],
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      }
+    $type: |-
+      {
+        "description": "Low-level Git commit operations within a repository",
+        "title": "Git Commit",
+        "type": "object",
+        "properties": {
+          "sha": {
+            "type": "string",
+            "example": "7638417db6d59f3c431d3e1f261cc637155684cd",
+            "description": "SHA for the commit"
+          },
+          "node_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "author": {
+            "type": "object",
+            "description": "Identifying information for the git-user",
+            "properties": {
+              "date": {
+                "type": "string",
+                "example": "2014-08-09T08:02:04+12:00",
+                "description": "Timestamp of the commit",
+                "format": "date-time"
+              },
+              "email": {
+                "type": "string",
+                "example": "monalisa.octocat@example.com",
+                "description": "Git email address of the user"
+              },
+              "name": {
+                "type": "string",
+                "example": "Monalisa Octocat",
+                "description": "Name of the git user"
+              }
+            },
+            "required": [
+              "email",
+              "name",
+              "date"
+            ]
+          },
+          "committer": {
+            "type": "object",
+            "description": "Identifying information for the git-user",
+            "properties": {
+              "date": {
+                "type": "string",
+                "example": "2014-08-09T08:02:04+12:00",
+                "description": "Timestamp of the commit",
+                "format": "date-time"
+              },
+              "email": {
+                "type": "string",
+                "example": "monalisa.octocat@example.com",
+                "description": "Git email address of the user"
+              },
+              "name": {
+                "type": "string",
+                "example": "Monalisa Octocat",
+                "description": "Name of the git user"
+              }
+            },
+            "required": [
+              "email",
+              "name",
+              "date"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "example": "Fix #42",
+            "description": "Message describing the purpose of the commit"
+          },
+          "tree": {
+            "type": "object",
+            "properties": {
+              "sha": {
+                "type": "string",
+                "example": "7638417db6d59f3c431d3e1f261cc637155684cd",
+                "description": "SHA for the commit"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "sha",
+              "url"
+            ]
+          },
+          "parents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sha": {
+                  "type": "string",
+                  "example": "7638417db6d59f3c431d3e1f261cc637155684cd",
+                  "description": "SHA for the commit"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "html_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "sha",
+                "url",
+                "html_url"
+              ]
+            }
+          },
+          "verification": {
+            "type": "object",
+            "properties": {
+              "verified": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string"
+              },
+              "payload": {
+                "type": "string"
+              },
+              "verified_at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "verified",
+              "reason",
+              "signature",
+              "payload",
+              "verified_at"
+            ]
+          },
+          "html_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "sha",
+          "node_id",
+          "url",
+          "html_url",
+          "author",
+          "committer",
+          "tree",
+          "message",
+          "parents",
+          "verification"
+        ]
+      }
+order: 1000

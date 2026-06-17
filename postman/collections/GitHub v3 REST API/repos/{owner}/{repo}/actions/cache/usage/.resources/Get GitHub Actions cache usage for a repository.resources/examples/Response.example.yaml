@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/cache/usage"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "full_name": "octo-org/Hello-World",
+        "active_caches_size_in_bytes": 2322142,
+        "active_caches_count": 3
+      }
+    $type: |-
+      {
+        "description": "GitHub Actions Cache Usage by repository.",
+        "title": "Actions Cache Usage by repository",
+        "type": "object",
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "example": "octo-org/Hello-World",
+            "description": "The repository owner and name for the cache usage being shown."
+          },
+          "active_caches_size_in_bytes": {
+            "type": "integer",
+            "example": 2322142,
+            "description": "The sum of the size in bytes of all the active cache items in the repository."
+          },
+          "active_caches_count": {
+            "type": "integer",
+            "example": 3,
+            "description": "The number of active caches in the repository."
+          }
+        },
+        "required": [
+          "full_name",
+          "active_caches_size_in_bytes",
+          "active_caches_count"
+        ]
+      }
+order: 1000

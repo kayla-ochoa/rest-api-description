@@ -1,0 +1,30 @@
+$kind: http-example
+name: Unprocessable Entity if you attempt to add an organization to a team
+request:
+  url: "{{baseUrl}}/orgs/:org/teams/:team_slug/memberships/:username"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+  body:
+    type: json
+    content: |-
+      {
+        "role": "maintainer"
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 3000

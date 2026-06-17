@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Redeliver a delivery for the webhook configured for a GitHub App.
+
+  You must use a [JWT](https://docs.github.com/enterprise-cloud@latest/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+url: "{{baseUrl}}/app/hook/deliveries/:delivery_id/attempts"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: delivery_id
+    value: "5597"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Redeliver a delivery for an app webhook.resources/examples
+order: 1000

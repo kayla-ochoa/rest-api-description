@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/runner-groups/:runner_group_id/runners/:runner_id"
+  method: DELETE
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: runner_group_id
+      value: "5597"
+      description: Unique identifier of the self-hosted runner group.
+    - key: runner_id
+      value: "5597"
+      description: Unique identifier of the self-hosted runner.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,19 @@
+$kind: http-example
+name: Not Found if requester is an organization member and user is not a member
+request:
+  url: "{{baseUrl}}/orgs/:org/members/:username"
+  method: GET
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 3000

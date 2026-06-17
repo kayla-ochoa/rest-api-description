@@ -1,0 +1,79 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/rulesets/:ruleset_id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: ruleset_id
+      value: "5597"
+      description: The ID of the ruleset.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "super cool ruleset",
+        "target": "branch",
+        "enforcement": "active",
+        "bypass_actors": [
+          {
+            "actor_id": 234,
+            "actor_type": "Team",
+            "bypass_mode": "always"
+          }
+        ],
+        "conditions": {
+          "org_name": {
+            "include": [
+              "important_org"
+            ],
+            "exclude": [
+              "unimportant_org"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          }
+        ]
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

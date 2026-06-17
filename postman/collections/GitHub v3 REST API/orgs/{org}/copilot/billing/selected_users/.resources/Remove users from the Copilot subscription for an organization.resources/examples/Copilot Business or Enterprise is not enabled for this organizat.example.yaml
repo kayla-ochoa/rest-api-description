@@ -1,0 +1,28 @@
+$kind: http-example
+name: Copilot Business or Enterprise is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, the seat management setting is set to enable Copilot for all u
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot/billing/selected_users"
+  method: DELETE
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "selected_usernames": [
+          "cooluser1",
+          "hacker2",
+          "octocat"
+        ]
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 5000

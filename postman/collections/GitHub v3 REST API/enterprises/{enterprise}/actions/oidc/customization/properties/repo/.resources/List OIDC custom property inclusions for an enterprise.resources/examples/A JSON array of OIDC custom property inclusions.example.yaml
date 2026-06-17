@@ -1,0 +1,57 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/oidc/customization/properties/repo"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "custom_property_name": "environment",
+          "inclusion_source": "enterprise"
+        },
+        {
+          "custom_property_name": "team",
+          "inclusion_source": "enterprise"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "An OIDC custom property inclusion for repository properties",
+          "title": "Actions OIDC Custom Property Inclusion",
+          "type": "object",
+          "properties": {
+            "custom_property_name": {
+              "type": "string",
+              "description": "The name of the custom property that is included in the OIDC token"
+            },
+            "inclusion_source": {
+              "type": "string",
+              "enum": [
+                "organization",
+                "enterprise"
+              ],
+              "example": "organization",
+              "description": "Whether the inclusion was defined at the organization or enterprise level"
+            }
+          },
+          "required": [
+            "custom_property_name",
+            "inclusion_source"
+          ]
+        }
+      }
+order: 1000

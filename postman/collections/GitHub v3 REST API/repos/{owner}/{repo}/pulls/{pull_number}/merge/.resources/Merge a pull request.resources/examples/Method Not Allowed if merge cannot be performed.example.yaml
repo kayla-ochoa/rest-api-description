@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/pulls/:pull_number/merge"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: pull_number
+      value: "5597"
+      description: The number that identifies the pull request.
+  body:
+    type: json
+    content: |-
+      {
+        "commit_title": "Expand enum",
+        "commit_message": "Add a new value to the merge_method enum"
+      }
+response:
+  statusCode: 405
+  statusText: Method Not Allowed
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Pull Request is not mergeable"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          }
+        }
+      }
+order: 4000

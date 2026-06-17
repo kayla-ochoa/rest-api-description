@@ -1,0 +1,44 @@
+$kind: http-request
+description: Get overall statistics of API requests made within an organization by all users and apps within a specified time frame.
+url: "{{baseUrl}}/orgs/:org/insights/api/summary-stats?min_timestamp=string&max_timestamp=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: min_timestamp
+    value: string
+    description: "The minimum timestamp to query for stats. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: max_timestamp
+    value: string
+    description: "The maximum timestamp to query for stats. Defaults to the time 30 days ago. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`."
+    $type: string
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get summary stats.resources/examples
+order: 3000

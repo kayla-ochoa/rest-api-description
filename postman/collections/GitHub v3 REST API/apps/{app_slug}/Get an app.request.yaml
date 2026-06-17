@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  > [!NOTE]
+  > The `:app_slug` is just the URL-friendly name of your GitHub App. You can find this on the settings page for your GitHub App (e.g., `https://github.com/settings/apps/:app_slug`).
+url: "{{baseUrl}}/apps/:app_slug"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: app_slug
+    value: string
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get an app.resources/examples
+order: 1000

@@ -1,0 +1,70 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/premium_request/usage?year=5597&month=5597&day=5597&organization=string&user=string&model=string&product=string&cost_center_id=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: year
+      value: "5597"
+      description: If specified, only return results for a single year. The value of `year` is an integer with four digits representing a year. For example, `2025`. Default value is the current year.
+    - key: month
+      value: "5597"
+      description: If specified, only return results for a single month. The value of `month` is an integer between `1` and `12`. Default value is the current month. If no year is specified the default `year` is used.
+    - key: day
+      value: "5597"
+      description: If specified, only return results for a single day. The value of `day` is an integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and `month` are used.
+    - key: organization
+      value: string
+      description: The organization name to query usage for. The name is not case sensitive.
+    - key: user
+      value: string
+      description: The user name to query usage for. The name is not case sensitive.
+    - key: model
+      value: string
+      description: The model name to query usage for. The name is not case sensitive.
+    - key: product
+      value: string
+      description: The product name to query usage for. The name is not case sensitive.
+    - key: cost_center_id
+      value: string
+      description: The ID corresponding to a cost center. An ID of 'none' will target usage not associated to any cost center.
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "url": "string",
+        "status": "string"
+      }
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 4000

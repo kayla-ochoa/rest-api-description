@@ -1,0 +1,163 @@
+$kind: http-request
+description: |-
+  Set deployment records for a given cluster.
+  If proposed records in the 'deployments' field have identical 'cluster', 'logical_environment',
+  'physical_environment', and 'deployment_name' values as existing records, the existing records will be updated.
+  If no existing records match, new records will be created.
+  Note: Artifacts are uniquely identified by the combination of their repository and digest fields. If two entries in the deployments
+  array resolve to the same repository and have identical digest fields but differing name and version fields, the endpoint will use
+  the artifact name and version from the record processed first, since a single artifact (identified by repository and digest) can
+  only have one name and version.
+url: "{{baseUrl}}/orgs/:org/artifacts/metadata/deployment-record/cluster/:cluster"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: cluster
+    value: .J_8RsJ1
+    description: The cluster name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9._-]+$"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "logical_environment": "prod",
+      "physical_environment": "pacific-east",
+      "deployments": [
+        {
+          "name": "awesome-image",
+          "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
+          "version": "2.1.0",
+          "status": "deployed",
+          "deployment_name": "deployment-pod",
+          "tags": {
+            "owning-team": "platform"
+          },
+          "runtime_risks": [
+            "sensitive-data"
+          ]
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "logical_environment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "The stage of the deployment."
+        },
+        "physical_environment": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "The physical region of the deployment."
+        },
+        "deployments": {
+          "type": "array",
+          "description": "The list of deployments to record.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "description": "The name of the artifact."
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 71,
+                "maxLength": 71,
+                "pattern": "^sha256:[a-f0-9]{64}$",
+                "description": "The hex encoded digest of the artifact."
+              },
+              "version": {
+                "type": "string",
+                "maxLength": 100,
+                "example": "1.2.3",
+                "description": "The artifact version."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "deployed",
+                  "decommissioned"
+                ],
+                "description": "The deployment status of the artifact."
+              },
+              "deployment_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "description": "The unique identifier for the deployment represented by the new record. To accommodate differing\ncontainers and namespaces within a record set, the following format is recommended:\n{namespaceName}-{deploymentName}-{containerName}.\nThe deployment_name must be unique across all entries in the deployments array.\n"
+              },
+              "github_repository": {
+                "type": "string",
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9.\\-_]+$",
+                "example": "my-github-repo",
+                "description": "The name of the GitHub repository associated with the artifact. This should be used\nwhen there are no provenance attestations available for the artifact. The repository\nmust belong to the organization specified in the path parameter.\n\nIf a provenance attestation is available for the artifact, the API will use\nthe repository information from the attestation instead of this parameter."
+              },
+              "tags": {
+                "type": "object",
+                "description": "Key-value pairs to tag the deployment record."
+              },
+              "runtime_risks": {
+                "type": "array",
+                "description": "A list of runtime risks associated with the deployment.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "deployment_name",
+              "digest"
+            ]
+          }
+        },
+        "return_records": {
+          "type": "boolean",
+          "description": "If true, the endpoint will return the set records in the response body\n"
+        }
+      },
+      "required": [
+        "logical_environment",
+        "deployments"
+      ]
+    }
+examples: ./.resources/Set cluster deployment records.resources/examples
+order: 1000

@@ -1,0 +1,73 @@
+$kind: http-request
+description: |-
+  Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the pull request branch.
+  Note: If making a request on behalf of a GitHub App you must also have permissions to write the contents of the head repository.
+url: "{{baseUrl}}/repos/:owner/:repo/pulls/:pull_number/update-branch"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: pull_number
+    value: "5597"
+    description: The number that identifies the pull request.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "expected_head_sha": "6dcb09b5b57875f334f61aebed695e2e4193db5e"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "expected_head_sha": {
+          "type": "string",
+          "description": "The expected SHA of the pull request's HEAD ref. This is the most recent commit on the pull request's branch. If the expected SHA does not match the pull request's HEAD, you will receive a `422 Unprocessable Entity` status. You can use the \"[List commits](https://docs.github.com/enterprise-cloud@latest/rest/commits/commits#list-commits)\" endpoint to find the most recent commit SHA. Default: SHA of the pull request's current HEAD ref."
+        }
+      }
+    }
+examples: ./.resources/Update a pull request branch.resources/examples
+order: 1000

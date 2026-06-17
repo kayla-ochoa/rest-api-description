@@ -1,0 +1,67 @@
+$kind: http-request
+description: |-
+  Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories.
+
+  Get started by learning more about [running CodeQL queries at scale with Multi-Repository Variant Analysis](https://docs.github.com/enterprise-cloud@latest/code-security/codeql-for-vs-code/getting-started-with-codeql-for-vs-code/running-codeql-queries-at-scale-with-multi-repository-variant-analysis).
+
+  Use the `owner` and `repo` parameters in the URL to specify the controller repository that
+  will be used for running GitHub Actions workflows and storing the results of the CodeQL variant analysis.
+
+  OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/code-scanning/codeql/variant-analyses"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "language": "csharp",
+      "query_pack": "aGVsbG8=",
+      "repositories": [
+        "octocat/Hello-World",
+        "octocat/example"
+      ]
+    }
+  $type: |-
+    {
+      "oneOf": [
+        {},
+        {},
+        {}
+      ]
+    }
+examples: ./.resources/Create a CodeQL variant analysis.resources/examples
+order: 2000

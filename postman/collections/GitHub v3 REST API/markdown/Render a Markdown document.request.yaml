@@ -1,0 +1,41 @@
+$kind: http-request
+description: Depending on what is rendered in the Markdown, you may need to provide additional token scopes for labels, such as `issues:read` or `pull_requests:read`.
+url: "{{baseUrl}}/markdown"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: text/html
+body:
+  type: json
+  content: |-
+    {
+      "text": "Hello **world**"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The Markdown text to render in HTML."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "gfm"
+          ],
+          "example": "markdown",
+          "description": "The rendering mode."
+        },
+        "context": {
+          "type": "string",
+          "description": "The repository context to use when creating references in `gfm` mode.  For example, setting `context` to `octo-org/octo-repo` will change the text `#42` into an HTML link to issue 42 in the `octo-org/octo-repo` repository."
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+examples: ./.resources/Render a Markdown document.resources/examples
+order: 2000

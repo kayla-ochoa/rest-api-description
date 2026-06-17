@@ -1,0 +1,496 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/secret-scanning/alerts/:alert_number/locations?page=1&per_page=30"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: alert_number
+      value: "3336"
+      description: The number that identifies an alert. You can find this at the end of the URL for a code scanning alert within GitHub, and in the `number` field in the response from the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+    Link: ""
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "type": "commit",
+          "details": {
+            "path": "/example/secrets.txt",
+            "start_line": 1,
+            "end_line": 1,
+            "start_column": 1,
+            "end_column": 64,
+            "blob_sha": "af5626b4a114abcb82d63db7c8082c3c4756e51b",
+            "blob_url": "https://api.github.com/repos/octocat/hello-world/git/blobs/af5626b4a114abcb82d63db7c8082c3c4756e51b",
+            "commit_sha": "f14d7debf9775f957cf4f1e8176da0786431f72b",
+            "commit_url": "https://api.github.com/repos/octocat/hello-world/git/commits/f14d7debf9775f957cf4f1e8176da0786431f72b"
+          }
+        },
+        {
+          "type": "wiki_commit",
+          "details": {
+            "path": "/example/Home.md",
+            "start_line": 1,
+            "end_line": 1,
+            "start_column": 1,
+            "end_column": 64,
+            "blob_sha": "af5626b4a114abcb82d63db7c8082c3c4756e51b",
+            "page_url": "https://github.com/octocat/Hello-World/wiki/Home/302c0b7e200761c9dd9b57e57db540ee0b4293a5",
+            "commit_sha": "302c0b7e200761c9dd9b57e57db540ee0b4293a5",
+            "commit_url": "https://github.com/octocat/Hello-World/wiki/_compare/302c0b7e200761c9dd9b57e57db540ee0b4293a5"
+          }
+        },
+        {
+          "type": "issue_title",
+          "details": {
+            "issue_title_url": "https://api.github.com/repos/octocat/Hello-World/issues/1347"
+          }
+        },
+        {
+          "type": "issue_body",
+          "details": {
+            "issue_body_url": "https://api.github.com/repos/octocat/Hello-World/issues/1347"
+          }
+        },
+        {
+          "type": "issue_comment",
+          "details": {
+            "issue_comment_url": "https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451"
+          }
+        },
+        {
+          "type": "discussion_title",
+          "details": {
+            "discussion_title_url": "https://github.com/community/community/discussions/39082"
+          }
+        },
+        {
+          "type": "discussion_body",
+          "details": {
+            "discussion_body_url": "https://github.com/community/community/discussions/39082#discussion-4566270"
+          }
+        },
+        {
+          "type": "discussion_comment",
+          "details": {
+            "discussion_comment_url": "https://github.com/community/community/discussions/39082#discussioncomment-4158232"
+          }
+        },
+        {
+          "type": "pull_request_title",
+          "details": {
+            "pull_request_title_url": "https://api.github.com/repos/octocat/Hello-World/pulls/2846"
+          }
+        },
+        {
+          "type": "pull_request_body",
+          "details": {
+            "pull_request_body_url": "https://api.github.com/repos/octocat/Hello-World/pulls/2846"
+          }
+        },
+        {
+          "type": "pull_request_comment",
+          "details": {
+            "pull_request_comment_url": "https://api.github.com/repos/octocat/Hello-World/issues/comments/1825855898"
+          }
+        },
+        {
+          "type": "pull_request_review",
+          "details": {
+            "pull_request_review_url": "https://api.github.com/repos/octocat/Hello-World/pulls/2846/reviews/80"
+          }
+        },
+        {
+          "type": "pull_request_review_comment",
+          "details": {
+            "pull_request_review_comment_url": "https://api.github.com/repos/octocat/Hello-World/pulls/comments/12"
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "description": "List of locations where the secret was detected",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "commit",
+                "wiki_commit",
+                "issue_title",
+                "issue_body",
+                "issue_comment",
+                "discussion_title",
+                "discussion_body",
+                "discussion_comment",
+                "pull_request_title",
+                "pull_request_body",
+                "pull_request_comment",
+                "pull_request_review",
+                "pull_request_review_comment"
+              ],
+              "example": "commit",
+              "description": "The location type. Because secrets may be found in different types of resources (ie. code, comments, issues, pull requests, discussions), this field identifies the type of resource where the secret was found."
+            },
+            "details": {
+              "oneOf": [
+                {
+                  "description": "Represents a 'commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository.",
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "example": "/example/secrets.txt",
+                      "description": "The file path in the repository"
+                    },
+                    "start_line": {
+                      "type": "number",
+                      "description": "Line number at which the secret starts in the file"
+                    },
+                    "end_line": {
+                      "type": "number",
+                      "description": "Line number at which the secret ends in the file"
+                    },
+                    "start_column": {
+                      "type": "number",
+                      "description": "The column at which the secret starts within the start line when the file is interpreted as 8BIT ASCII"
+                    },
+                    "end_column": {
+                      "type": "number",
+                      "description": "The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII"
+                    },
+                    "blob_sha": {
+                      "type": "string",
+                      "example": "af5626b4a114abcb82d63db7c8082c3c4756e51b",
+                      "description": "SHA-1 hash ID of the associated blob"
+                    },
+                    "blob_url": {
+                      "type": "string",
+                      "description": "The API URL to get the associated blob resource"
+                    },
+                    "commit_sha": {
+                      "type": "string",
+                      "example": "af5626b4a114abcb82d63db7c8082c3c4756e51b",
+                      "description": "SHA-1 hash ID of the associated commit"
+                    },
+                    "commit_url": {
+                      "type": "string",
+                      "description": "The API URL to get the associated commit resource"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/blob/af5626b/example/secrets.txt#L1-L1",
+                      "description": "The GitHub URL to get the associated commit resource.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "start_line",
+                    "end_line",
+                    "start_column",
+                    "end_column",
+                    "blob_sha",
+                    "blob_url",
+                    "commit_sha",
+                    "commit_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository wiki.",
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "example": "/example/Home.md",
+                      "description": "The file path of the wiki page"
+                    },
+                    "start_line": {
+                      "type": "number",
+                      "description": "Line number at which the secret starts in the file"
+                    },
+                    "end_line": {
+                      "type": "number",
+                      "description": "Line number at which the secret ends in the file"
+                    },
+                    "start_column": {
+                      "type": "number",
+                      "description": "The column at which the secret starts within the start line when the file is interpreted as 8-bit ASCII."
+                    },
+                    "end_column": {
+                      "type": "number",
+                      "description": "The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII."
+                    },
+                    "blob_sha": {
+                      "type": "string",
+                      "example": "af5626b4a114abcb82d63db7c8082c3c4756e51b",
+                      "description": "SHA-1 hash ID of the associated blob"
+                    },
+                    "page_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/wiki/Home/302c0b7e200761c9dd9b57e57db540ee0b4293a5",
+                      "description": "The GitHub URL to get the associated wiki page"
+                    },
+                    "commit_sha": {
+                      "type": "string",
+                      "example": "302c0b7e200761c9dd9b57e57db540ee0b4293a5",
+                      "description": "SHA-1 hash ID of the associated commit"
+                    },
+                    "commit_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/wiki/_compare/302c0b7e200761c9dd9b57e57db540ee0b4293a5",
+                      "description": "The GitHub URL to get the associated wiki commit"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "start_line",
+                    "end_line",
+                    "start_column",
+                    "end_column",
+                    "blob_sha",
+                    "page_url",
+                    "commit_sha",
+                    "commit_url"
+                  ]
+                },
+                {
+                  "description": "Represents an 'issue_title' secret scanning location type. This location type shows that a secret was detected in the title of an issue.",
+                  "type": "object",
+                  "properties": {
+                    "issue_title_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/issues/1347",
+                      "description": "The API URL to get the issue where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/issues/1",
+                      "description": "The GitHub URL for the issue where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "issue_title_url"
+                  ]
+                },
+                {
+                  "description": "Represents an 'issue_body' secret scanning location type. This location type shows that a secret was detected in the body of an issue.",
+                  "type": "object",
+                  "properties": {
+                    "issue_body_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/issues/1347",
+                      "description": "The API URL to get the issue where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/issues/1",
+                      "description": "The GitHub URL for the issue where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "issue_body_url"
+                  ]
+                },
+                {
+                  "description": "Represents an 'issue_comment' secret scanning location type. This location type shows that a secret was detected in a comment on an issue.",
+                  "type": "object",
+                  "properties": {
+                    "issue_comment_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451",
+                      "description": "The API URL to get the issue comment where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/issues/1#issuecomment-1081119451",
+                      "description": "The GitHub URL for the issue comment where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "issue_comment_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'discussion_title' secret scanning location type. This location type shows that a secret was detected in the title of a discussion.",
+                  "type": "object",
+                  "properties": {
+                    "discussion_title_url": {
+                      "type": "string",
+                      "example": "https://github.com/community/community/discussions/39082",
+                      "description": "The URL to the discussion where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "discussion_title_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'discussion_body' secret scanning location type. This location type shows that a secret was detected in the body of a discussion.",
+                  "type": "object",
+                  "properties": {
+                    "discussion_body_url": {
+                      "type": "string",
+                      "example": "https://github.com/community/community/discussions/39082#discussion-4566270",
+                      "description": "The URL to the discussion where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "discussion_body_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a discussion.",
+                  "type": "object",
+                  "properties": {
+                    "discussion_comment_url": {
+                      "type": "string",
+                      "example": "https://github.com/community/community/discussions/39082#discussioncomment-4158232",
+                      "description": "The API URL to get the discussion comment where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "discussion_comment_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected in the title of a pull request.",
+                  "type": "object",
+                  "properties": {
+                    "pull_request_title_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/pulls/2846",
+                      "description": "The API URL to get the pull request where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/pull/2846",
+                      "description": "The GitHub URL for the pull request where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "pull_request_title_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'pull_request_body' secret scanning location type. This location type shows that a secret was detected in the body of a pull request.",
+                  "type": "object",
+                  "properties": {
+                    "pull_request_body_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/pulls/2846",
+                      "description": "The API URL to get the pull request where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/pull/2846",
+                      "description": "The GitHub URL for the pull request where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "pull_request_body_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'pull_request_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a pull request.",
+                  "type": "object",
+                  "properties": {
+                    "pull_request_comment_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451",
+                      "description": "The API URL to get the pull request comment where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/pull/2846#issuecomment-1081119451",
+                      "description": "The GitHub URL for the pull request comment where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "pull_request_comment_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'pull_request_review' secret scanning location type. This location type shows that a secret was detected in a review on a pull request.",
+                  "type": "object",
+                  "properties": {
+                    "pull_request_review_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/pulls/2846/reviews/80",
+                      "description": "The API URL to get the pull request review where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/pull/2846#pullrequestreview-80",
+                      "description": "The GitHub URL for the pull request review where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "pull_request_review_url"
+                  ]
+                },
+                {
+                  "description": "Represents a 'pull_request_review_comment' secret scanning location type. This location type shows that a secret was detected in a review comment on a pull request.",
+                  "type": "object",
+                  "properties": {
+                    "pull_request_review_comment_url": {
+                      "type": "string",
+                      "example": "https://api.github.com/repos/octocat/Hello-World/pulls/comments/12",
+                      "description": "The API URL to get the pull request review comment where the secret was detected.",
+                      "format": "uri"
+                    },
+                    "html_url": {
+                      "type": "string",
+                      "example": "https://github.com/octocat/Hello-World/pull/2846#discussion_r12",
+                      "description": "The GitHub URL for the pull request review comment where the secret was detected.",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "pull_request_review_comment_url"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+order: 1000

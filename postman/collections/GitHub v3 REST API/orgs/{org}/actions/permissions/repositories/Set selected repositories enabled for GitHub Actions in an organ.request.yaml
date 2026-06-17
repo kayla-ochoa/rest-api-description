@@ -1,0 +1,55 @@
+$kind: http-request
+name: Set selected repositories enabled for GitHub Actions in an organization
+description: |-
+  Replaces the list of selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint, the organization permission policy for `enabled_repositories` must be configured to `selected`. For more information, see "[Set GitHub Actions permissions for an organization](#set-github-actions-permissions-for-an-organization)."
+
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/permissions/repositories"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_repository_ids": [
+        32,
+        42
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_repository_ids": {
+          "type": "array",
+          "description": "List of repository IDs to enable for GitHub Actions.",
+          "items": {
+            "type": "integer",
+            "description": "Unique identifier of the repository."
+          }
+        }
+      },
+      "required": [
+        "selected_repository_ids"
+      ]
+    }
+examples: ./.resources/Set selected repositories enabled for GitHub Actions in an organ.resources/examples
+order: 3000

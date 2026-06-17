@@ -1,0 +1,54 @@
+$kind: http-request
+description: Gets information about a SCIM group.
+url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Groups/:scim_group_id?excludedAttributes=members"
+method: GET
+headers:
+  Accept: application/scim+json
+queryParams:
+  - key: excludedAttributes
+    value: members
+    description: Excludes the specified attribute from being returned in the results. Using this parameter can speed up response time.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "members"
+          }
+        }
+      }
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_group_id
+    value: 7fce0092-d52e-4f76-b727-3955bd72c939
+    description: A unique identifier of the SCIM group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "7fce0092-d52e-4f76-b727-3955bd72c939"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get SCIM provisioning information for an enterprise group.resources/examples
+order: 1000

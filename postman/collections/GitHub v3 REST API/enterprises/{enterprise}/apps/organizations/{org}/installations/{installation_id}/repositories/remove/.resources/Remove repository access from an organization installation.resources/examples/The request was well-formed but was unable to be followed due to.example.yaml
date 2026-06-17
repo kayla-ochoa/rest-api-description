@@ -1,0 +1,67 @@
+$kind: http-example
+name: The request was well-formed but was unable to be followed due to semantic errors. This can happen if you attempt to remove a repository from an installation that has access to `all` repositories, or if you attempt to remove the last repository from an ins
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/apps/organizations/:org/installations/:installation_id/repositories/remove"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: installation_id
+      value: "1"
+      description: The unique identifier of the installation.
+  body:
+    type: json
+    content: |-
+      {
+        "repositories": [
+          "hello-world",
+          "hello-world-2"
+        ]
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "message": "Cannot remove the last repository from this installation. Uninstall this application instead."
+        },
+        {
+          "documentation_url": "https://docs.github.com/rest/enterprise-admin/organization-installations#remove-repository-access-to-an-organization-installation"
+        },
+        {
+          "status": 422
+        }
+      ]
+    $type: |-
+      {
+        "description": "Basic Error",
+        "title": "Basic Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

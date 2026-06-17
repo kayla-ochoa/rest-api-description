@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Get a custom image definition for GitHub Actions Hosted Runners.
+
+  OAuth tokens and personal access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/hosted-runners/images/custom/:image_definition_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: image_definition_id
+    value: "5597"
+    description: Image definition ID of custom image
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a custom image definition for GitHub Actions Hosted Runners.resources/examples
+order: 2000

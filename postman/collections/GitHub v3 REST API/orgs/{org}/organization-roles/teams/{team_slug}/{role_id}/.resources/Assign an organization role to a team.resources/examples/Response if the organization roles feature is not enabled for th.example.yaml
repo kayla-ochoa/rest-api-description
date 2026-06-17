@@ -1,0 +1,22 @@
+$kind: http-example
+name: Response if the organization roles feature is not enabled for the organization, or validation failed.
+request:
+  url: "{{baseUrl}}/orgs/:org/organization-roles/teams/:team_slug/:role_id"
+  method: PUT
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: team_slug
+      value: string
+      description: The slug of the team name.
+    - key: role_id
+      value: "5597"
+      description: The unique identifier of the role.
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  body:
+    type: text
+    content: ""
+order: 3000

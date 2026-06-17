@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Engineering Team"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "abc123",
+        "name": "Engineering Team",
+        "resources": []
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the cost center"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the cost center"
+          },
+          "azure_subscription": {
+            "type": "string",
+            "description": "Azure subscription ID associated with the cost center. Only present for cost centers linked to Azure subscriptions."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "deleted"
+            ],
+            "description": "State of the cost center."
+          },
+          "resources": {
+            "type": "array",
+            "description": "List of resources assigned to this cost center",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "Type of resource (User, Org, or Repo)"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name/login of the resource"
+                }
+              }
+            }
+          }
+        }
+      }
+order: 1000

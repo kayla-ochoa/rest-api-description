@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  List the machine types a codespace can transition to use.
+
+  OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+url: "{{baseUrl}}/user/codespaces/:codespace_name/machines"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: codespace_name
+    value: string
+    description: The name of the codespace.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List machine types for a codespace.resources/examples
+order: 1000

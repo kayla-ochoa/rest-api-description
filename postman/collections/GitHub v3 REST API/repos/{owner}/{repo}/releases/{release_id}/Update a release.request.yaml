@@ -1,0 +1,109 @@
+$kind: http-request
+description: Users with push access to the repository can edit a release.
+url: "{{baseUrl}}/repos/:owner/:repo/releases/:release_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: release_id
+    value: "5597"
+    description: The unique identifier of the release.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "tag_name": "v1.0.0",
+      "target_commitish": "master",
+      "name": "v1.0.0",
+      "body": "Description of the release",
+      "draft": false,
+      "prerelease": false
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "tag_name": {
+          "type": "string",
+          "description": "The name of the tag."
+        },
+        "target_commitish": {
+          "type": "string",
+          "description": "Specifies the commitish value that determines where the Git tag is created from. Can be any branch or commit SHA. Unused if the Git tag already exists. Default: the repository's default branch."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the release."
+        },
+        "body": {
+          "type": "string",
+          "description": "Text describing the contents of the tag."
+        },
+        "draft": {
+          "type": "boolean",
+          "description": "`true` makes the release a draft, and `false` publishes the release."
+        },
+        "prerelease": {
+          "type": "boolean",
+          "description": "`true` to identify the release as a prerelease, `false` to identify the release as a full release."
+        },
+        "make_latest": {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "legacy"
+          ],
+          "description": "Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases cannot be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest release should be determined based on the release creation date and higher semantic version."
+        },
+        "discussion_category_name": {
+          "type": "string",
+          "description": "If specified, a discussion of the specified category is created and linked to the release. The value must be a category that already exists in the repository. If there is already a discussion linked to the release, this parameter is ignored. For more information, see \"[Managing categories for discussions in your repository](https://docs.github.com/enterprise-cloud@latest/discussions/managing-discussions-for-your-community/managing-categories-for-discussions-in-your-repository).\""
+        }
+      }
+    }
+examples: ./.resources/Update a release.resources/examples
+order: 4000

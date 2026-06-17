@@ -1,0 +1,70 @@
+$kind: http-request
+description: |-
+  Replaces all repositories for an organization variable that is available
+  to selected repositories. Organization variables that are available to selected
+  repositories have their `visibility` field set to `selected`.
+
+  Authenticated users must have collaborator access to a repository to create, update, or read variables.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+url: "{{baseUrl}}/orgs/:org/actions/variables/:name/repositories"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: name
+    value: string
+    description: The name of the variable.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "selected_repository_ids": [
+        64780797
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "selected_repository_ids": {
+          "type": "array",
+          "description": "The IDs of the repositories that can access the organization variable.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "selected_repository_ids"
+      ]
+    }
+examples: ./.resources/Set selected repositories for an organization variable.resources/examples
+order: 3000

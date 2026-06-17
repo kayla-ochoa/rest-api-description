@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/gpg_keys/:gpg_key_id"
+  method: GET
+  pathVariables:
+    - key: gpg_key_id
+      value: "5597"
+      description: The unique identifier of the GPG key.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

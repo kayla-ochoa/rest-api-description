@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/teams/:team_id/members/:username"
+  method: PUT
+  pathVariables:
+    - key: team_id
+      value: "5597"
+      description: The unique identifier of the team.
+    - key: username
+      value: string
+      description: The handle for the GitHub user account.
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 3000

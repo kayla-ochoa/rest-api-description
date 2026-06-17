@@ -1,0 +1,19 @@
+$kind: http-example
+name: The Copilot Space has been successfully deleted.
+request:
+  url: "{{baseUrl}}/orgs/:org/copilot-spaces/:space_number"
+  method: DELETE
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: space_number
+      value: "5597"
+      description: The unique identifier of the Copilot Space.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

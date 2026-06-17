@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/projectsV2/:project_number/items/:item_id?fields=string"
+  method: GET
+  queryParams:
+    - key: fields
+      value: string
+      description: |-
+        Limit results to specific fields, by their IDs. If not specified, the title field will be returned.
+
+        Example: fields[]=123&fields[]=456&fields[]=789 or fields=123,456,789
+  pathVariables:
+    - key: project_number
+      value: "5597"
+      description: The project's number.
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: item_id
+      value: "5597"
+      description: The unique identifier of the project item.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

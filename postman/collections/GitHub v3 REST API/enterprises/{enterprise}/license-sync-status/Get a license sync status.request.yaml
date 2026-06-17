@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Gets information about the status of a license sync job for an enterprise.
+
+  The authenticated user must be an enterprise admin to use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/license-sync-status"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a license sync status.resources/examples
+order: 1000

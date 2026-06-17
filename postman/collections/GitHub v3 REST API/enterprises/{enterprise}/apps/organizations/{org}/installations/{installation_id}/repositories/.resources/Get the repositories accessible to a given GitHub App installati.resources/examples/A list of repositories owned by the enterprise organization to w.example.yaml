@@ -1,0 +1,76 @@
+$kind: http-example
+name: A list of repositories owned by the enterprise organization to which the installation has access.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/apps/organizations/:org/installations/:installation_id/repositories?per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: installation_id
+      value: "1"
+      description: The unique identifier of the installation.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "name": "Hello World",
+          "full_name": "octocat/Hello-World"
+        },
+        {
+          "id": 2,
+          "login": "Goodbye World",
+          "full_name": "octocat/Goodbye-World"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A repository that may be made accessible to a GitHub App.",
+          "title": "Accessible Repository",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 1,
+              "description": "Unique identifier of the repository",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string",
+              "example": "Team Environment",
+              "description": "The name of the repository."
+            },
+            "full_name": {
+              "type": "string",
+              "example": "octocat/Hello-World"
+            }
+          },
+          "required": [
+            "full_name",
+            "id",
+            "name"
+          ]
+        }
+      }
+order: 1000

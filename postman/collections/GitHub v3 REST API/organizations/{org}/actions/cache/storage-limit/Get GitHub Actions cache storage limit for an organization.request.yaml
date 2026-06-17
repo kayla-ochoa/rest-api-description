@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Gets GitHub Actions cache storage limit for an organization. All repositories under this
+  organization may not set a higher cache storage limit.
+
+  OAuth tokens and personal access tokens (classic) need the `admin:organization` scope to use this endpoint.
+url: "{{baseUrl}}/organizations/:org/actions/cache/storage-limit"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get GitHub Actions cache storage limit for an organization.resources/examples
+order: 1000

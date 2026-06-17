@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Adds a GPG key to the authenticated user's GitHub account.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:gpg_key` scope to use this endpoint.
+url: "{{baseUrl}}/user/gpg_keys"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Octocat's GPG Key",
+      "armored_public_key": "-----BEGIN PGP PUBLIC KEY BLOCK-----\nVersion: GnuPG v1\n\nmQINBFnZ2ZIBEADQ2Z7Z7\n-----END PGP PUBLIC KEY BLOCK-----"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "A descriptive name for the new key."
+        },
+        "armored_public_key": {
+          "type": "string",
+          "description": "A GPG key in ASCII-armored format."
+        }
+      },
+      "required": [
+        "armored_public_key"
+      ]
+    }
+examples: ./.resources/Create a GPG key for the authenticated user.resources/examples
+order: 3000

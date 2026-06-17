@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  View extended details for a single public SSH key.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:public_key` scope to use this endpoint.
+url: "{{baseUrl}}/user/keys/:key_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: key_id
+    value: "5597"
+    description: The unique identifier of the key.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a public SSH key for the authenticated user.resources/examples
+order: 1000

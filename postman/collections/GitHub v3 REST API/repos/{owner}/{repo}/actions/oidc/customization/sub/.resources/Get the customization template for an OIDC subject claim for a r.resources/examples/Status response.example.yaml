@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/actions/oidc/customization/sub"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "use_default": false,
+        "include_claim_keys": [
+          "repo",
+          "context"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Actions OIDC subject customization for a repository",
+        "title": "Actions OIDC subject customization for a repository",
+        "type": "object",
+        "properties": {
+          "use_default": {
+            "type": "boolean",
+            "description": "Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored."
+          },
+          "include_claim_keys": {
+            "type": "array",
+            "description": "Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "use_immutable_subject": {
+            "type": "boolean",
+            "description": "Whether the repository has opted in to the immutable OIDC subject claim format. When `true`, OIDC tokens will use a stable, repository-ID-based `sub` claim. If not set at the repository level, falls back to the organization-level setting."
+          },
+          "sub_claim_prefix": {
+            "type": "string",
+            "description": "The current `sub` claim prefix for this repository."
+          }
+        },
+        "required": [
+          "use_default"
+        ]
+      }
+order: 1000

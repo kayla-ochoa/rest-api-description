@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/markdown/raw"
+  method: POST
+  headers:
+    Content-Type: text/plain
+    Accept: text/html
+  body:
+    type: text
+    content: |-
+      {
+        "text": "Hello **world**"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/html
+    X-CommonMarker-Version: ""
+  body:
+    type: text
+    content: <p>Hello <strong>world</strong></p>
+    $type: |-
+      {
+        "type": "string"
+      }
+order: 1000

@@ -1,0 +1,71 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/import/large_files"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "ref_name": "refs/heads/master",
+          "path": "foo/bar/1",
+          "oid": "d3d9446802a44259755d38e6d163e820",
+          "size": 10485760
+        },
+        {
+          "ref_name": "refs/heads/master",
+          "path": "foo/bar/2",
+          "oid": "6512bd43d9caa6e02c990b0a82652dca",
+          "size": 11534336
+        },
+        {
+          "ref_name": "refs/heads/master",
+          "path": "foo/bar/3",
+          "oid": "c20ad4d76fe97759aa27a0c99bff6710",
+          "size": 12582912
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Porter Large File",
+          "title": "Porter Large File",
+          "type": "object",
+          "properties": {
+            "ref_name": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "oid": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "oid",
+            "path",
+            "ref_name",
+            "size"
+          ]
+        }
+      }
+order: 1000

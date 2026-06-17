@@ -1,0 +1,68 @@
+$kind: http-request
+description: |-
+  Replaces the list of self-hosted runners that are part of an organization runner group.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/runner-groups/:runner_group_id/runners"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: runner_group_id
+    value: "5597"
+    description: Unique identifier of the self-hosted runner group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "runners": [
+        9,
+        2
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "runners": {
+          "type": "array",
+          "description": "List of runner IDs to add to the runner group.",
+          "items": {
+            "type": "integer",
+            "description": "Unique identifier of the runner."
+          }
+        }
+      },
+      "required": [
+        "runners"
+      ]
+    }
+examples: ./.resources/Set self-hosted runners in a group for an organization.resources/examples
+order: 3000

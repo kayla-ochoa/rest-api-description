@@ -1,0 +1,29 @@
+$kind: http-example
+name: Successfully unassigned the enterprise team from organizations.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/teams/:enterprise-team/organizations/remove"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: enterprise-team
+      value: string
+      description: The slug version of the enterprise team name. You can also substitute this value with the enterprise team id.
+  body:
+    type: json
+    content: |-
+      {
+        "organization_slugs": [
+          "github"
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

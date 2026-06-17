@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/metrics/reports/enterprise-28-day/latest"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "download_links": [
+          "https://example.com/copilot-usage-report-1.ndjson",
+          "https://example.com/copilot-usage-report-2.ndjson"
+        ],
+        "report_start_day": "2025-07-01",
+        "report_end_day": "2025-07-28"
+      }
+    $type: |-
+      {
+        "description": "Links to download the latest Copilot usage metrics report for an enterprise/organization.",
+        "title": "Copilot Metrics 28 Day Report",
+        "type": "object",
+        "properties": {
+          "download_links": {
+            "type": "array",
+            "description": "The URLs to download the latest Copilot usage metrics report for the enterprise/organization.",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "report_start_day": {
+            "type": "string",
+            "description": "The start date of the report period in `YYYY-MM-DD` format.",
+            "format": "date"
+          },
+          "report_end_day": {
+            "type": "string",
+            "description": "The end date of the report period in `YYYY-MM-DD` format.",
+            "format": "date"
+          }
+        },
+        "required": [
+          "download_links",
+          "report_start_day",
+          "report_end_day"
+        ]
+      }
+order: 1000

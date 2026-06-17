@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repositories?since=5597"
+  method: GET
+  queryParams:
+    - key: since
+      value: "5597"
+      description: A repository ID. Only return repositories with an ID greater than this ID.
+response:
+  statusCode: 304
+  statusText: Not Modified
+  body:
+    type: text
+    content: ""
+order: 2000

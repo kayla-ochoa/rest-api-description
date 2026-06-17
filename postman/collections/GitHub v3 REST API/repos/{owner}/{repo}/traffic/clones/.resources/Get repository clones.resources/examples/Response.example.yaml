@@ -1,0 +1,152 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/traffic/clones?per=day"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per
+      value: day
+      description: The time frame to display results for.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "count": 173,
+        "uniques": 128,
+        "clones": [
+          {
+            "timestamp": "2016-10-10T00:00:00Z",
+            "count": 2,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2016-10-11T00:00:00Z",
+            "count": 17,
+            "uniques": 16
+          },
+          {
+            "timestamp": "2016-10-12T00:00:00Z",
+            "count": 21,
+            "uniques": 15
+          },
+          {
+            "timestamp": "2016-10-13T00:00:00Z",
+            "count": 8,
+            "uniques": 7
+          },
+          {
+            "timestamp": "2016-10-14T00:00:00Z",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "timestamp": "2016-10-15T00:00:00Z",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2016-10-16T00:00:00Z",
+            "count": 8,
+            "uniques": 7
+          },
+          {
+            "timestamp": "2016-10-17T00:00:00Z",
+            "count": 26,
+            "uniques": 15
+          },
+          {
+            "timestamp": "2016-10-18T00:00:00Z",
+            "count": 19,
+            "uniques": 17
+          },
+          {
+            "timestamp": "2016-10-19T00:00:00Z",
+            "count": 19,
+            "uniques": 14
+          },
+          {
+            "timestamp": "2016-10-20T00:00:00Z",
+            "count": 19,
+            "uniques": 15
+          },
+          {
+            "timestamp": "2016-10-21T00:00:00Z",
+            "count": 9,
+            "uniques": 7
+          },
+          {
+            "timestamp": "2016-10-22T00:00:00Z",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "timestamp": "2016-10-23T00:00:00Z",
+            "count": 6,
+            "uniques": 5
+          },
+          {
+            "timestamp": "2016-10-24T00:00:00Z",
+            "count": 7,
+            "uniques": 5
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "Clone Traffic",
+        "title": "Clone Traffic",
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 173
+          },
+          "uniques": {
+            "type": "integer",
+            "example": 128
+          },
+          "clones": {
+            "type": "array",
+            "items": {
+              "title": "Traffic",
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "uniques": {
+                  "type": "integer"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "timestamp",
+                "uniques",
+                "count"
+              ]
+            }
+          }
+        },
+        "required": [
+          "uniques",
+          "count",
+          "clones"
+        ]
+      }
+order: 1000

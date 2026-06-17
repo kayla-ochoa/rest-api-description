@@ -1,0 +1,39 @@
+$kind: http-request
+description: Returns the last year of commit activity grouped by week. The `days` array is a group of commits per day, starting on `Sunday`.
+url: "{{baseUrl}}/repos/:owner/:repo/stats/commit_activity"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get the last year of commit activity.resources/examples
+order: 1000

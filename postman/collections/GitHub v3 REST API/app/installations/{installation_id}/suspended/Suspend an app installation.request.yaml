@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the account's resources. When a GitHub App is suspended, the app's access to the GitHub Enterprise Cloud API or webhook events is blocked for that account.
+
+  You must use a [JWT](https://docs.github.com/enterprise-cloud@latest/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+url: "{{baseUrl}}/app/installations/:installation_id/suspended"
+method: PUT
+headers:
+  Accept: application/json
+pathVariables:
+  - key: installation_id
+    value: "1"
+    description: The unique identifier of the installation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Suspend an app installation.resources/examples
+order: 1000

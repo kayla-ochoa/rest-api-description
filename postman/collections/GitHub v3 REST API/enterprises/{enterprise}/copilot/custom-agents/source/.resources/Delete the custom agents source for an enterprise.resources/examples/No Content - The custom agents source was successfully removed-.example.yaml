@@ -1,0 +1,16 @@
+$kind: http-example
+name: No Content - The custom agents source was successfully removed.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/custom-agents/source"
+  method: DELETE
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

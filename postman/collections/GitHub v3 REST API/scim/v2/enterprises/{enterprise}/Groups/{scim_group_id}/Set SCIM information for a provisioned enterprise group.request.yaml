@@ -1,0 +1,108 @@
+$kind: http-request
+description: |-
+  Replaces an existing provisioned group’s information.
+
+  You must provide all the information required for the group as if you were provisioning it for the first time. Any existing group information that you don't provide will be removed, including group membership. If you want to only update a specific attribute, use the [Update an attribute for a SCIM enterprise group](#update-an-attribute-for-a-scim-enterprise-group) endpoint instead.
+url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Groups/:scim_group_id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/scim+json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_group_id
+    value: 7fce0092-d52e-4f76-b727-3955bd72c939
+    description: A unique identifier of the SCIM group.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "7fce0092-d52e-4f76-b727-3955bd72c939"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "schemas": [
+        "urn:ietf:params:scim:schemas:core:2.0:Group"
+      ],
+      "externalId": "8aa1a0c0-c4c3-4bc0-b4a5-2ef676900159",
+      "displayName": "Engineering"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "schemas": {
+          "type": "array",
+          "example": [
+            "urn:ietf:params:scim:schemas:core:2.0:Group"
+          ],
+          "description": "The URIs that are used to indicate the namespaces of the SCIM schemas.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "externalId": {
+          "type": "string",
+          "example": "8aa1a0c0-c4c3-4bc0-b4a5-2ef676900159",
+          "description": "A unique identifier for the resource as defined by the provisioning client."
+        },
+        "displayName": {
+          "type": "string",
+          "example": "Engineering",
+          "description": "A human-readable name for a security group."
+        },
+        "members": {
+          "type": "array",
+          "description": "The group members.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "23a35c27-23d3-4c03-b4c5-6443c09e7173",
+                "description": "The local unique identifier for the member"
+              },
+              "displayName": {
+                "type": "string",
+                "example": "Monalisa Octocat",
+                "description": "The display name associated with the member"
+              }
+            },
+            "required": [
+              "value",
+              "displayName"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemas",
+        "externalId",
+        "displayName"
+      ]
+    }
+examples: ./.resources/Set SCIM information for a provisioned enterprise group.resources/examples
+order: 2000

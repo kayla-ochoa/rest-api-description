@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Gets extended details for an SSH signing key.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
+url: "{{baseUrl}}/user/ssh_signing_keys/:ssh_signing_key_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: ssh_signing_key_id
+    value: "5597"
+    description: The unique identifier of the SSH signing key.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get an SSH signing key for the authenticated user.resources/examples
+order: 1000

@@ -1,0 +1,102 @@
+$kind: http-request
+description: |-
+  Updates the role of a collaborator for a specific Copilot Space owned by a user. The authenticated user must be the owner of the space or have admin access to the space.
+
+  OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+url: "{{baseUrl}}/users/:username/copilot-spaces/:space_number/collaborators/:actor_type/:actor_identifier"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: space_number
+    value: "5597"
+    description: The unique identifier of the Copilot Space.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: actor_type
+    value: Team
+    description: The type of actor (must be `User` for user-owned spaces; `Team` will be rejected).
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "User",
+              "Team"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: actor_identifier
+    value: string
+    description: The username of the collaborator. The numeric user ID is also accepted.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "role": "admin"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "reader",
+            "writer",
+            "admin",
+            "no_access"
+          ],
+          "description": "The new role to grant to the collaborator. Use `no_access` to remove the collaborator."
+        }
+      },
+      "required": [
+        "role"
+      ]
+    }
+examples: ./.resources/Set a collaborator role for a Copilot Space for a user.resources/examples
+order: 1000

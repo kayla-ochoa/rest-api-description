@@ -1,0 +1,547 @@
+$kind: http-request
+description: |-
+  Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's installation on an enterprise, organization, or individual account. Installation tokens expire one hour from the time you create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new installation token. By default the installation token has access to all repositories that the installation can access.
+
+  Optionally, you can use the `repositories` or `repository_ids` body parameters to specify individual repositories that the installation access token can access. If you don't use `repositories` or `repository_ids` to grant access to specific repositories, the installation access token will have access to all repositories that the installation was granted access to. The installation access token cannot be granted access to repositories that the installation was not granted access to. Up to 500 repositories can be listed in this manner.
+
+  Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.
+
+  Enterprise account installations do not have access to repositories and cannot be scoped down using the `permissions` parameter.
+
+  You must use a [JWT](https://docs.github.com/enterprise-cloud@latest/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+url: "{{baseUrl}}/app/installations/:installation_id/access_tokens"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: installation_id
+    value: "1"
+    description: The unique identifier of the installation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "repositories": [
+        "Hello-World"
+      ],
+      "permissions": {
+        "issues": "write",
+        "contents": "read"
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "description": "List of repository names that the token should have access to",
+          "items": {
+            "type": "string",
+            "example": "rails"
+          }
+        },
+        "repository_ids": {
+          "type": "array",
+          "example": [
+            1
+          ],
+          "description": "List of repository IDs that the token should have access to",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "permissions": {
+          "type": "object",
+          "example": {
+            "contents": "read",
+            "issues": "read",
+            "deployments": "write",
+            "single_file": "read"
+          },
+          "title": "App Permissions",
+          "description": "The permissions granted to the user access token.",
+          "properties": {
+            "actions": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for GitHub Actions workflows, workflow runs, and artifacts."
+            },
+            "administration": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for repository creation, deletion, settings, teams, and collaborators creation."
+            },
+            "artifact_metadata": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to create and retrieve build artifact metadata records."
+            },
+            "attestations": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to create and retrieve the access token for repository attestations."
+            },
+            "checks": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for checks on code."
+            },
+            "code_quality": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage code quality data."
+            },
+            "codespaces": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to create, edit, delete, and list Codespaces."
+            },
+            "contents": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for repository contents, commits, branches, downloads, releases, and merges."
+            },
+            "dependabot_secrets": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage Dependabot secrets."
+            },
+            "deployments": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for deployments and deployment statuses."
+            },
+            "discussions": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for discussions and related comments and labels."
+            },
+            "environments": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for managing repository environments."
+            },
+            "issues": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for issues and related comments, assignees, labels, and milestones."
+            },
+            "merge_queues": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage the merge queues for a repository."
+            },
+            "metadata": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to search repositories, list collaborators, and access repository metadata."
+            },
+            "packages": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for packages published to GitHub Packages."
+            },
+            "pages": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to retrieve Pages statuses, configuration, and builds, as well as create new builds."
+            },
+            "pull_requests": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for pull requests and related comments, assignees, labels, milestones, and merges."
+            },
+            "repository_custom_properties": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and edit custom properties for a repository, when allowed by the property."
+            },
+            "repository_hooks": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage the post-receive hooks for a repository."
+            },
+            "repository_projects": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "admin"
+              ],
+              "description": "The level of permission to grant the access token to manage repository projects, columns, and cards."
+            },
+            "secret_scanning_alerts": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage secret scanning alerts."
+            },
+            "secrets": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage repository secrets."
+            },
+            "security_events": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage security events like code scanning alerts."
+            },
+            "single_file": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage just a single file."
+            },
+            "statuses": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for commit statuses."
+            },
+            "vulnerability_alerts": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage Dependabot alerts."
+            },
+            "workflows": {
+              "type": "string",
+              "enum": [
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to update GitHub Actions workflow files."
+            },
+            "custom_properties_for_organizations": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and edit custom properties for an organization, when allowed by the property."
+            },
+            "members": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for organization teams and members."
+            },
+            "organization_administration": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage access to an organization."
+            },
+            "organization_custom_roles": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for custom repository roles management."
+            },
+            "organization_custom_org_roles": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for custom organization roles management."
+            },
+            "organization_custom_properties": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "admin"
+              ],
+              "description": "The level of permission to grant the access token for repository custom properties management at the organization level."
+            },
+            "organization_copilot_seat_management": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for managing access to GitHub Copilot for members of an organization with a Copilot Business subscription. This property is in public preview and is subject to change."
+            },
+            "organization_copilot_agent_settings": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization."
+            },
+            "organization_announcement_banners": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage announcement banners for an organization."
+            },
+            "organization_events": {
+              "type": "string",
+              "enum": [
+                "read"
+              ],
+              "description": "The level of permission to grant the access token to view events triggered by an activity in an organization."
+            },
+            "organization_hooks": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage the post-receive hooks for an organization."
+            },
+            "organization_personal_access_tokens": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for viewing and managing fine-grained personal access token requests to an organization."
+            },
+            "organization_personal_access_token_requests": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for viewing and managing fine-grained personal access tokens that have been approved by an organization."
+            },
+            "organization_plan": {
+              "type": "string",
+              "enum": [
+                "read"
+              ],
+              "description": "The level of permission to grant the access token for viewing an organization's plan."
+            },
+            "organization_projects": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "admin"
+              ],
+              "description": "The level of permission to grant the access token to manage organization projects and projects public preview (where available)."
+            },
+            "organization_packages": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token for organization packages published to GitHub Packages."
+            },
+            "organization_secrets": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage organization secrets."
+            },
+            "organization_self_hosted_runners": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage GitHub Actions self-hosted runners available to an organization."
+            },
+            "organization_user_blocking": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage users blocked by the organization."
+            },
+            "email_addresses": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage the email addresses belonging to a user."
+            },
+            "followers": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage the followers belonging to a user."
+            },
+            "git_ssh_keys": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage git SSH keys."
+            },
+            "gpg_keys": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage GPG keys belonging to a user."
+            },
+            "interaction_limits": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to view and manage interaction limits on a repository."
+            },
+            "profile": {
+              "type": "string",
+              "enum": [
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage the profile settings belonging to a user."
+            },
+            "starring": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to list and manage repositories a user is starring."
+            },
+            "enterprise_administration": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to administer an enterprise account."
+            },
+            "enterprise_custom_properties_for_organizations": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "admin"
+              ],
+              "description": "The level of permission to grant the access token for organization custom properties management at the enterprise level."
+            },
+            "enterprise_organization_installations": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage installation of GitHub Apps on Enterprise-owned organizations."
+            },
+            "enterprise_organization_installation_repositories": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "The level of permission to grant the access token to manage repository access of GitHub Apps on Enterprise-owned organizations."
+            }
+          }
+        }
+      }
+    }
+examples: ./.resources/Create an installation access token for an app.resources/examples
+order: 1000

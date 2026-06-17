@@ -1,0 +1,200 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/pages"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "source": {
+          "branch": "main",
+          "path": "/docs"
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://api.github.com/repos/github/developer.github.com/pages",
+        "status": "built",
+        "cname": "developer.github.com",
+        "custom_404": false,
+        "html_url": "https://developer.github.com",
+        "source": {
+          "branch": "master",
+          "path": "/"
+        },
+        "public": true,
+        "pending_domain_unverified_at": "2024-04-30T19:33:31Z",
+        "protected_domain_state": "verified",
+        "https_certificate": {
+          "state": "approved",
+          "description": "Certificate is approved",
+          "domains": [
+            "developer.github.com"
+          ],
+          "expires_at": "2021-05-22"
+        },
+        "https_enforced": true
+      }
+    $type: |-
+      {
+        "description": "The configuration for GitHub Pages for a repository.",
+        "title": "GitHub Pages",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://api.github.com/repos/github/hello-world/pages",
+            "description": "The API address for accessing this Page resource.",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "built",
+              "building",
+              "errored"
+            ],
+            "example": "built",
+            "description": "The status of the most recent build of the Page."
+          },
+          "cname": {
+            "type": "string",
+            "example": "example.com",
+            "description": "The Pages site's custom domain"
+          },
+          "protected_domain_state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "verified",
+              "unverified"
+            ],
+            "example": "pending",
+            "description": "The state if the domain is verified"
+          },
+          "pending_domain_unverified_at": {
+            "type": "string",
+            "description": "The timestamp when a pending domain becomes unverified.",
+            "format": "date-time"
+          },
+          "custom_404": {
+            "type": "boolean",
+            "example": false,
+            "description": "Whether the Page has a custom 404 page."
+          },
+          "html_url": {
+            "type": "string",
+            "example": "https://example.com",
+            "description": "The web address the Page can be accessed from.",
+            "format": "uri"
+          },
+          "build_type": {
+            "type": "string",
+            "enum": [
+              "legacy",
+              "workflow"
+            ],
+            "example": "legacy",
+            "description": "The process in which the Page will be built."
+          },
+          "source": {
+            "type": "object",
+            "title": "Pages Source Hash",
+            "properties": {
+              "branch": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "path"
+            ]
+          },
+          "public": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether the GitHub Pages site is publicly visible. If set to `true`, the site is accessible to anyone on the internet. If set to `false`, the site will only be accessible to users who have at least `read` access to the repository that published the site."
+          },
+          "https_certificate": {
+            "type": "object",
+            "title": "Pages Https Certificate",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "authorization_created",
+                  "authorization_pending",
+                  "authorized",
+                  "authorization_revoked",
+                  "issued",
+                  "uploaded",
+                  "approved",
+                  "errored",
+                  "bad_authz",
+                  "destroy_pending",
+                  "dns_changed"
+                ],
+                "example": "approved"
+              },
+              "description": {
+                "type": "string",
+                "example": "Certificate is approved"
+              },
+              "domains": {
+                "type": "array",
+                "example": [
+                  "example.com",
+                  "www.example.com"
+                ],
+                "description": "Array of the domain set and its alternate name (if it is configured)",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "state",
+              "description",
+              "domains"
+            ]
+          },
+          "https_enforced": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether https is enabled on the domain"
+          }
+        },
+        "required": [
+          "url",
+          "status",
+          "cname",
+          "custom_404",
+          "public"
+        ]
+      }
+order: 1000

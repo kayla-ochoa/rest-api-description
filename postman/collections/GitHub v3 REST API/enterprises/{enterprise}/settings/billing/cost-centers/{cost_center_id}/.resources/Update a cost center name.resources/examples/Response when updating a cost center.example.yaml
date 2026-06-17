@@ -1,0 +1,96 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/cost-centers/:cost_center_id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name
+    - key: cost_center_id
+      value: string
+      description: The unique identifier of the cost center
+  body:
+    type: json
+    content: |-
+      {
+        "name": "New Cost Center Name"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "2eeb8ffe-6903-11ee-8c99-0242ac120002",
+        "name": "Cost Center Name",
+        "state": "active",
+        "azure_subscription": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+        "resources": [
+          {
+            "type": "User",
+            "name": "Monalisa"
+          },
+          {
+            "type": "Repo",
+            "name": "octocat/hello-world"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the cost center."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the cost center."
+          },
+          "azure_subscription": {
+            "type": "string",
+            "description": "Azure subscription ID associated with the cost center. Only present for cost centers linked to Azure subscriptions."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "deleted"
+            ],
+            "description": "State of the cost center."
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "Type of the resource."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name of the resource."
+                }
+              },
+              "required": [
+                "type",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "resources"
+        ]
+      }
+order: 1000

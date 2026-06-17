@@ -1,0 +1,45 @@
+$kind: http-request
+description: |-
+  Add one or more social accounts to the authenticated user's profile.
+
+  OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+url: "{{baseUrl}}/user/social_accounts"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "account_urls": [
+        "https://www.linkedin.com/company/github/",
+        "https://twitter.com/github"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "example": {
+        "account_urls": [
+          "https://www.linkedin.com/company/github/",
+          "https://twitter.com/github"
+        ]
+      },
+      "properties": {
+        "account_urls": {
+          "type": "array",
+          "example": [],
+          "description": "Full URLs for the social media profiles to add.",
+          "items": {
+            "type": "string",
+            "example": "https://twitter.com/github"
+          }
+        }
+      },
+      "required": [
+        "account_urls"
+      ]
+    }
+examples: ./.resources/Add social accounts for the authenticated user.resources/examples
+order: 2000

@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/copilot/billing/selected_users"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "selected_usernames": [
+          "cooluser1",
+          "hacker2",
+          "octocat"
+        ]
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "seats_created": 5
+      }
+    $type: |-
+      {
+        "description": "The total number of seats created for the specified user(s).",
+        "type": "object",
+        "properties": {
+          "seats_created": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seats_created"
+        ]
+      }
+order: 1000

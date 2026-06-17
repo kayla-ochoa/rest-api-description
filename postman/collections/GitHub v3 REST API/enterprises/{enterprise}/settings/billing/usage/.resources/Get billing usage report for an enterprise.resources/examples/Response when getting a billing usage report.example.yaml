@@ -1,0 +1,119 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/usage?year=5597&month=5597&day=5597&cost_center_id=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: year
+      value: "5597"
+      description: If specified, only return results for a single year. The value of `year` is an integer with four digits representing a year. For example, `2025`. Default value is the current year.
+    - key: month
+      value: "5597"
+      description: If specified, only return results for a single month. The value of `month` is an integer between `1` and `12`. If no year is specified the default `year` is used.
+    - key: day
+      value: "5597"
+      description: If specified, only return results for a single day. The value of `day` is an integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and `month` are used.
+    - key: cost_center_id
+      value: string
+      description: The ID corresponding to a cost center. The default value is no cost center.
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "usageItems": [
+          {
+            "date": "2023-08-01",
+            "product": "Actions",
+            "sku": "Actions Linux",
+            "quantity": 100,
+            "unitType": "minutes",
+            "pricePerUnit": 0.008,
+            "grossAmount": 0.8,
+            "discountAmount": 0,
+            "netAmount": 0.8,
+            "organizationName": "GitHub",
+            "repositoryName": "github/example"
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "usageItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Date of the usage line item."
+                },
+                "product": {
+                  "type": "string",
+                  "description": "Product name."
+                },
+                "sku": {
+                  "type": "string",
+                  "description": "SKU name."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Quantity of the usage line item."
+                },
+                "unitType": {
+                  "type": "string",
+                  "description": "Unit type of the usage line item."
+                },
+                "pricePerUnit": {
+                  "type": "number",
+                  "description": "Price per unit of the usage line item."
+                },
+                "grossAmount": {
+                  "type": "number",
+                  "description": "Gross amount of the usage line item."
+                },
+                "discountAmount": {
+                  "type": "number",
+                  "description": "Discount amount of the usage line item."
+                },
+                "netAmount": {
+                  "type": "number",
+                  "description": "Net amount of the usage line item."
+                },
+                "organizationName": {
+                  "type": "string",
+                  "description": "Name of the organization."
+                },
+                "repositoryName": {
+                  "type": "string",
+                  "description": "Name of the repository."
+                }
+              },
+              "required": [
+                "date",
+                "product",
+                "sku",
+                "quantity",
+                "unitType",
+                "pricePerUnit",
+                "grossAmount",
+                "discountAmount",
+                "netAmount",
+                "organizationName"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

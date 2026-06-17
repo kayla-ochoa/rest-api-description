@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/codespaces/permissions_check?ref=master&devcontainer_path=.devcontainer/example/devcontainer.json"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: ref
+      value: master
+      description: The git reference that points to the location of the devcontainer configuration to use for the permission check. The value of `ref` will typically be a branch name (`heads/BRANCH_NAME`). For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
+    - key: devcontainer_path
+      value: .devcontainer/example/devcontainer.json
+      description: Path to the devcontainer.json configuration to use for the permission check.
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "accepted": true
+      }
+    $type: |-
+      {
+        "description": "Permission check result for a given devcontainer config.",
+        "title": "Codespaces Permissions Check",
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether the user has accepted the permissions defined by the devcontainer config"
+          }
+        },
+        "required": [
+          "accepted"
+        ]
+      }
+order: 1000

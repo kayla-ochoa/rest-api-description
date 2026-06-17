@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Gets information about a user's codespace.
+
+  OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+url: "{{baseUrl}}/user/codespaces/:codespace_name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: codespace_name
+    value: string
+    description: The name of the codespace.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a codespace for the authenticated user.resources/examples
+order: 6000

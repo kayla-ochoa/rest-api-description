@@ -1,0 +1,45 @@
+$kind: http-request
+name: Set the GitHub Actions OIDC custom issuer policy for an enterprise
+description: |-
+  Sets the GitHub Actions OpenID Connect (OIDC) custom issuer policy for an enterprise.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/oidc/customization/issuer"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "include_enterprise_slug": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "include_enterprise_slug": {
+          "type": "boolean",
+          "example": true,
+          "description": "Whether the enterprise customer requested a custom issuer URL."
+        }
+      }
+    }
+examples: ./.resources/Set the GitHub Actions OIDC custom issuer policy for an enterpri.resources/examples
+order: 1000

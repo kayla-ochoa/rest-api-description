@@ -1,0 +1,39 @@
+$kind: http-request
+description: Deletes a GitHub-hosted runner for an enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/actions/hosted-runners/:hosted_runner_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: hosted_runner_id
+    value: "5597"
+    description: Unique identifier of the GitHub-hosted runner.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a GitHub-hosted runner for an enterprise.resources/examples
+order: 3000

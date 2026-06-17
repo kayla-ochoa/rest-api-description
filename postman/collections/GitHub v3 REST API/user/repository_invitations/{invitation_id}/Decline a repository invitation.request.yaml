@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/user/repository_invitations/:invitation_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: invitation_id
+    value: "5597"
+    description: The unique identifier of the invitation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Decline a repository invitation.resources/examples
+order: 2000

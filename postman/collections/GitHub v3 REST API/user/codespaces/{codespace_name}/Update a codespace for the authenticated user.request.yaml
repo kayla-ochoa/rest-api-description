@@ -1,0 +1,57 @@
+$kind: http-request
+description: |-
+  Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent folders can be modified using this endpoint.
+
+  If you specify a new machine type it will be applied the next time your codespace is started.
+
+  OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+url: "{{baseUrl}}/user/codespaces/:codespace_name"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: codespace_name
+    value: string
+    description: The name of the codespace.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "machine": "standardLinux"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "machine": {
+          "type": "string",
+          "description": "A valid machine to transition this codespace to."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Display name for this codespace"
+        },
+        "recent_folders": {
+          "type": "array",
+          "description": "Recently opened folders inside the codespace. It is currently used by the clients to determine the folder path to load the codespace in.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+examples: ./.resources/Update a codespace for the authenticated user.resources/examples
+order: 7000

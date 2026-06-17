@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Lists the repository custom properties that are included in the OIDC token for repository actions in an organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/actions/oidc/customization/properties/repo"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/List OIDC custom property inclusions for an organization.resources/examples
+order: 2000

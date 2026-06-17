@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Remove a custom property that is defined for an enterprise.
+
+  To use this endpoint, the authenticated user must be an administrator for the enterprise.
+url: "{{baseUrl}}/enterprises/:enterprise/properties/schema/:custom_property_name"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The custom property name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove a custom property for an enterprise.resources/examples
+order: 3000

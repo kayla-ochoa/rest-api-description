@@ -1,0 +1,75 @@
+$kind: http-request
+description: A transfer request will need to be accepted by the new owner when transferring a personal repository to another user. The response will contain the original `owner`, and the transfer will continue asynchronously. For more details on the requirements to transfer personal and organization-owned repositories, see [about repository transfers](https://docs.github.com/enterprise-cloud@latest/articles/about-repository-transfers/).
+url: "{{baseUrl}}/repos/:owner/:repo/transfer"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "new_owner": "github",
+      "team_ids": [
+        12,
+        345
+      ],
+      "new_name": "octorepo"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "new_owner": {
+          "type": "string",
+          "description": "The username or organization name the repository will be transferred to."
+        },
+        "new_name": {
+          "type": "string",
+          "description": "The new name to be given to the repository."
+        },
+        "team_ids": {
+          "type": "array",
+          "description": "ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "new_owner"
+      ]
+    }
+examples: ./.resources/Transfer a repository.resources/examples
+order: 1000

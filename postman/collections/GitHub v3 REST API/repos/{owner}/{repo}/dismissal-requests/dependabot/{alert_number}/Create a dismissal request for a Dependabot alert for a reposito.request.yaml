@@ -1,0 +1,91 @@
+$kind: http-request
+name: Create a dismissal request for a Dependabot alert for a repository
+description: |-
+  Creates a new dismissal request to dismiss a Dependabot alert in a repository.
+
+  Delegated alert dismissal must be enabled on the repository and the user must have permission to view Dependabot alerts to access this endpoint.
+  OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/dismissal-requests/dependabot/:alert_number"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: alert_number
+    value: "5597"
+    description: The number that identifies the Dependabot alert.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "dismissed_reason": "tolerable_risk",
+      "dismissed_comment": "Risk is acceptable for this project."
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "dismissed_reason": {
+          "type": "string",
+          "enum": [
+            "fix_started",
+            "no_bandwidth",
+            "tolerable_risk",
+            "inaccurate",
+            "not_used"
+          ],
+          "description": "The reason for dismissing the alert."
+        },
+        "dismissed_comment": {
+          "type": "string",
+          "description": "An optional comment explaining the dismissal."
+        }
+      },
+      "required": [
+        "dismissed_reason"
+      ]
+    }
+examples: ./.resources/Create a dismissal request for a Dependabot alert for a reposito.resources/examples
+order: 2000

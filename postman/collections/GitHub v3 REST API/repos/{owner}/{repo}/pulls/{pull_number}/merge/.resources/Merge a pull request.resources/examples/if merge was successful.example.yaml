@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/pulls/:pull_number/merge"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: pull_number
+      value: "5597"
+      description: The number that identifies the pull request.
+  body:
+    type: json
+    content: |-
+      {
+        "commit_title": "Expand enum",
+        "commit_message": "Add a new value to the merge_method enum"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "sha": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+        "merged": true,
+        "message": "Pull Request successfully merged"
+      }
+    $type: |-
+      {
+        "description": "Pull Request Merge Result",
+        "title": "Pull Request Merge Result",
+        "type": "object",
+        "properties": {
+          "sha": {
+            "type": "string"
+          },
+          "merged": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "merged",
+          "message",
+          "sha"
+        ]
+      }
+order: 1000

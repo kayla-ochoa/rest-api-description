@@ -1,0 +1,8 @@
+$kind: http-request
+description: Lists all the emojis available to use on GitHub Enterprise Cloud.
+url: "{{baseUrl}}/emojis"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get emojis.resources/examples
+order: 1000

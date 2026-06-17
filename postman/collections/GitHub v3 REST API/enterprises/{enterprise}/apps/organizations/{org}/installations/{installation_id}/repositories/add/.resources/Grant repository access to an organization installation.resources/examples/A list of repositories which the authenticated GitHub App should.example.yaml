@@ -1,0 +1,79 @@
+$kind: http-example
+name: A list of repositories which the authenticated GitHub App should be granted access to.
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/apps/organizations/:org/installations/:installation_id/repositories/add"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: installation_id
+      value: "1"
+      description: The unique identifier of the installation.
+  body:
+    type: json
+    content: |-
+      {
+        "repositories": [
+          "hello-world",
+          "hello-world-2"
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "name": "Hello World",
+          "full_name": "octocat/Hello-World"
+        },
+        {
+          "id": 2,
+          "login": "Goodbye World",
+          "full_name": "octocat/Goodbye-World"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "A repository that may be made accessible to a GitHub App.",
+          "title": "Accessible Repository",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 1,
+              "description": "Unique identifier of the repository",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string",
+              "example": "Team Environment",
+              "description": "The name of the repository."
+            },
+            "full_name": {
+              "type": "string",
+              "example": "octocat/Hello-World"
+            }
+          },
+          "required": [
+            "full_name",
+            "id",
+            "name"
+          ]
+        }
+      }
+order: 1000

@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/actions/permissions/self-hosted-runners"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enabled_repositories": "selected",
+        "selected_repositories_url": "http://api.github.localhost/organizations/1/actions/permissions/self-hosted-runners/repositories"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "enabled_repositories": {
+            "type": "string",
+            "enum": [
+              "all",
+              "selected",
+              "none"
+            ],
+            "description": "The policy that controls whether self-hosted runners can be used by repositories in the organization"
+          },
+          "selected_repositories_url": {
+            "type": "string",
+            "description": "The URL to the endpoint for managing selected repositories for self-hosted runners in the organization"
+          }
+        },
+        "required": [
+          "enabled_repositories"
+        ]
+      }
+order: 1000

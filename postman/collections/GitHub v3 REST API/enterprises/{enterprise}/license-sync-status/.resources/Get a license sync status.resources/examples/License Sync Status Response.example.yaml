@@ -1,0 +1,77 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/license-sync-status"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "server_instances": [
+          {
+            "server_id": "deadbeef1",
+            "hostname": "github.example.com",
+            "last_sync": {
+              "date": "2020-01-01T00:00:00Z",
+              "status": "success",
+              "error": ""
+            }
+          },
+          {
+            "server_id": "filetoffish1",
+            "hostname": "github2.example.com",
+            "last_sync": {
+              "date": "2020-01-01T00:00:00Z",
+              "status": "success",
+              "error": ""
+            }
+          }
+        ]
+      }
+    $type: |-
+      {
+        "description": "Information about the status of a license sync job for an enterprise.",
+        "title": "License Sync Status",
+        "type": "object",
+        "properties": {
+          "server_instances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "server_id": {
+                  "type": "string"
+                },
+                "hostname": {
+                  "type": "string"
+                },
+                "last_sync": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+order: 1000

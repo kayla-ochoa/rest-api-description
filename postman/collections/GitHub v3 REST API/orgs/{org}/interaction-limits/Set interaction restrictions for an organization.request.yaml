@@ -1,0 +1,65 @@
+$kind: http-request
+description: Temporarily restricts interactions to a certain type of GitHub user in any public repository in the given organization. You must be an organization owner to set these restrictions. Setting the interaction limit at the organization level will overwrite any interaction limits that are set for individual repositories owned by the organization.
+url: "{{baseUrl}}/orgs/:org/interaction-limits"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "limit": "collaborators_only",
+      "expiry": "one_month"
+    }
+  $type: |-
+    {
+      "description": "Limit interactions to a specific type of user for a specified duration",
+      "title": "Interaction Restrictions",
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "string",
+          "enum": [
+            "existing_users",
+            "contributors_only",
+            "collaborators_only"
+          ],
+          "example": "collaborators_only",
+          "description": "The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in effect."
+        },
+        "expiry": {
+          "type": "string",
+          "enum": [
+            "one_day",
+            "three_days",
+            "one_week",
+            "one_month",
+            "six_months"
+          ],
+          "example": "one_month",
+          "description": "The duration of the interaction restriction. Default: `one_day`."
+        }
+      },
+      "required": [
+        "limit"
+      ]
+    }
+examples: ./.resources/Set interaction restrictions for an organization.resources/examples
+order: 2000

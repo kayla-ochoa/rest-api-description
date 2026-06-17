@@ -1,0 +1,29 @@
+$kind: http-example
+name: Response when the visibility of the variable is not set to `selected`
+request:
+  url: "{{baseUrl}}/orgs/:org/agents/variables/:name/repositories"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: name
+      value: string
+      description: The name of the variable.
+  body:
+    type: json
+    content: |-
+      {
+        "selected_repository_ids": [
+          64780797
+        ]
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  body:
+    type: text
+    content: ""
+order: 2000

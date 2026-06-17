@@ -1,0 +1,46 @@
+$kind: http-request
+name: Remove an organization custom property definition from an enterprise
+description: |-
+  Removes an organization custom property definition that is defined on an enterprise.
+
+  Access requirements:
+  - Enterprise admins
+  - OAuth tokens and personal access tokens (classic) with the `admin:enterprise` scope
+  - Actors with the enterprise-level "manage enterprise custom properties for organizations" fine-grained permission
+url: "{{baseUrl}}/enterprises/:enterprise/org-properties/schema/:custom_property_name"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: custom_property_name
+    value: string
+    description: The custom property name
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove an organization custom property definition from an enterp.resources/examples
+order: 3000

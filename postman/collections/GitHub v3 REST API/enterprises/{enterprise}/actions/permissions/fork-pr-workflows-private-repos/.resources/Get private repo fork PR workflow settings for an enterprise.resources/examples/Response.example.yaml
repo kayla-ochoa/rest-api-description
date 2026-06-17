@@ -1,0 +1,53 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/enterprises/:enterprise/actions/permissions/fork-pr-workflows-private-repos"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "run_workflows_from_fork_pull_requests": true,
+        "send_write_tokens_to_workflows": false,
+        "send_secrets_and_variables": false,
+        "require_approval_for_fork_pr_workflows": true
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "run_workflows_from_fork_pull_requests": {
+            "type": "boolean",
+            "description": "Whether workflows triggered by pull requests from forks are allowed to run on private repositories."
+          },
+          "send_write_tokens_to_workflows": {
+            "type": "boolean",
+            "description": "Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow triggered by a fork pull request."
+          },
+          "send_secrets_and_variables": {
+            "type": "boolean",
+            "description": "Whether to make secrets and variables available to workflows triggered by pull requests from forks."
+          },
+          "require_approval_for_fork_pr_workflows": {
+            "type": "boolean",
+            "description": "Whether workflows triggered by pull requests from forks require approval from a repository administrator to run."
+          }
+        },
+        "required": [
+          "run_workflows_from_fork_pull_requests",
+          "send_write_tokens_to_workflows",
+          "send_secrets_and_variables",
+          "require_approval_for_fork_pr_workflows"
+        ]
+      }
+order: 1000

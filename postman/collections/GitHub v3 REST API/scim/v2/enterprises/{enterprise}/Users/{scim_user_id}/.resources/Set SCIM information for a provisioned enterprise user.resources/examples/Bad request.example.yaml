@@ -1,0 +1,94 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Users/:scim_user_id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: scim_user_id
+      value: string
+      description: The unique identifier of the SCIM user.
+    - key: enterprise
+      value: string
+      description: The slug version of the enterprise name.
+  body:
+    type: json
+    content: |-
+      {
+        "schemas": [
+          "urn:ietf:params:scim:schemas:core:2.0:User"
+        ],
+        "externalId": "E012345",
+        "active": true,
+        "userName": "E012345",
+        "name": {
+          "formatted": "Ms. Mona Lisa Octocat",
+          "familyName": "Octocat",
+          "givenName": "Mona",
+          "middleName": "Lisa"
+        },
+        "displayName": "Mona Lisa",
+        "emails": [
+          {
+            "value": "mlisa@example.com",
+            "type": "work",
+            "primary": true
+          }
+        ],
+        "roles": [
+          {
+            "value": "user",
+            "primary": false
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "string",
+        "documentation_url": "string",
+        "detail": "string",
+        "status": 5419,
+        "scimType": "string",
+        "schemas": [
+          "string",
+          "string"
+        ]
+      }
+    $type: |-
+      {
+        "description": "Scim Error",
+        "title": "Scim Error",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "documentation_url": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "scimType": {
+            "type": "string"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+order: 2000

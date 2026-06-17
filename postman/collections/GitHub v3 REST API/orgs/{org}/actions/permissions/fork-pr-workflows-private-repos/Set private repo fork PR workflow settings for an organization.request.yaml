@@ -1,0 +1,59 @@
+$kind: http-request
+description: Sets the settings for whether workflows from fork pull requests can run on private repositories in an organization.
+url: "{{baseUrl}}/orgs/:org/actions/permissions/fork-pr-workflows-private-repos"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "run_workflows_from_fork_pull_requests": true,
+      "send_write_tokens_to_workflows": false,
+      "send_secrets_and_variables": false,
+      "require_approval_for_fork_pr_workflows": true
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "run_workflows_from_fork_pull_requests": {
+          "type": "boolean",
+          "description": "Whether workflows triggered by pull requests from forks are allowed to run on private repositories."
+        },
+        "send_write_tokens_to_workflows": {
+          "type": "boolean",
+          "description": "Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow triggered by a fork pull request."
+        },
+        "send_secrets_and_variables": {
+          "type": "boolean",
+          "description": "Whether to make secrets and variables available to workflows triggered by pull requests from forks."
+        },
+        "require_approval_for_fork_pr_workflows": {
+          "type": "boolean",
+          "description": "Whether workflows triggered by pull requests from forks require approval from a repository administrator to run."
+        }
+      },
+      "required": [
+        "run_workflows_from_fork_pull_requests"
+      ]
+    }
+examples: ./.resources/Set private repo fork PR workflow settings for an organization.resources/examples
+order: 2000

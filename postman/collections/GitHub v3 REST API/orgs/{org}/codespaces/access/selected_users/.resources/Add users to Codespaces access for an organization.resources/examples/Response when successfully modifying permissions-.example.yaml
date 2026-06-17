@@ -1,0 +1,27 @@
+$kind: http-example
+name: Response when successfully modifying permissions.
+request:
+  url: "{{baseUrl}}/orgs/:org/codespaces/access/selected_users"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "selected_usernames": [
+          "johnDoe",
+          "atomIO"
+        ]
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

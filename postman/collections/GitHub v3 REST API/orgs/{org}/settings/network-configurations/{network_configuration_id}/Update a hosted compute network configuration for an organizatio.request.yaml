@@ -1,0 +1,90 @@
+$kind: http-request
+name: Update a hosted compute network configuration for an organization
+description: |-
+  Updates a hosted compute network configuration for an organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `write:network_configurations` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/settings/network-configurations/:network_configuration_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: network_configuration_id
+    value: string
+    description: Unique identifier of the hosted compute network configuration.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "name": "my-network-configuration",
+      "network_settings_ids": [
+        "23456789ABDCEF1"
+      ],
+      "compute_service": "actions"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the network configuration. Must be between 1 and 100 characters and may only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'."
+        },
+        "compute_service": {
+          "type": "string",
+          "enum": [
+            "none",
+            "actions"
+          ],
+          "description": "The hosted compute service to use for the network configuration."
+        },
+        "network_settings_ids": {
+          "type": "array",
+          "description": "A list of identifiers of the network settings resources to use for the network configuration. Exactly one resource identifier must be specified in the list.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failover_network_settings_ids": {
+          "type": "array",
+          "description": "A list of identifiers of the failover network settings resources to use for the network configuration. Exactly one resource identifier must be specified in the list.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failover_network_enabled": {
+          "type": "boolean",
+          "description": "Indicates whether the failover network resource is enabled."
+        }
+      }
+    }
+examples: ./.resources/Update a hosted compute network configuration for an organizatio.resources/examples
+order: 2000

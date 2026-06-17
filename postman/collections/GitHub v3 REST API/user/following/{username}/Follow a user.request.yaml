@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see "[HTTP verbs](https://docs.github.com/enterprise-cloud@latest/rest/guides/getting-started-with-the-rest-api#http-method)."
+
+  OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
+url: "{{baseUrl}}/user/following/:username"
+method: PUT
+headers:
+  Accept: application/json
+pathVariables:
+  - key: username
+    value: string
+    description: The handle for the GitHub user account.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Follow a user.resources/examples
+order: 2000

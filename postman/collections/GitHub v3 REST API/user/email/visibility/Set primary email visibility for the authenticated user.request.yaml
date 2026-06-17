@@ -1,0 +1,32 @@
+$kind: http-request
+description: Sets the visibility for your primary email addresses.
+url: "{{baseUrl}}/user/email/visibility"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "visibility": "private"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private"
+          ],
+          "description": "Denotes whether an email is publicly visible."
+        }
+      },
+      "required": [
+        "visibility"
+      ]
+    }
+examples: ./.resources/Set primary email visibility for the authenticated user.resources/examples
+order: 1000

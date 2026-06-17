@@ -1,0 +1,154 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/hooks/:hook_id/deliveries?per_page=30&cursor=string&status=success"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: cursor
+      value: string
+      description: "Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to the `link` header for the next and previous page cursors."
+    - key: status
+      value: success
+      description: Returns webhook deliveries filtered by delivery outcome classification based on `status_code` range. A `status` of `success` returns deliveries with a `status_code` in the 200-399 range (inclusive). A `status` of `failure` returns deliveries with a `status_code` in the 400-599 range (inclusive).
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: hook_id
+      value: "5597"
+      description: The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 12345678,
+          "guid": "0b989ba4-242f-11e5-81e1-c7b6966d2516",
+          "delivered_at": "2019-06-03T00:57:16Z",
+          "redelivery": false,
+          "duration": 0.27,
+          "status": "OK",
+          "status_code": 200,
+          "event": "issues",
+          "action": "opened",
+          "installation_id": 123,
+          "repository_id": 456,
+          "throttled_at": "2019-06-03T00:57:16Z"
+        },
+        {
+          "id": 123456789,
+          "guid": "0b989ba4-242f-11e5-81e1-c7b6966d2516",
+          "delivered_at": "2019-06-04T00:57:16Z",
+          "redelivery": true,
+          "duration": 0.28,
+          "status": "OK",
+          "status_code": 200,
+          "event": "issues",
+          "action": "opened",
+          "installation_id": 123,
+          "repository_id": 456,
+          "throttled_at": null
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Delivery made by a webhook, without request and response information.",
+          "title": "Simple webhook delivery",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 42,
+              "description": "Unique identifier of the webhook delivery.",
+              "format": "int64"
+            },
+            "guid": {
+              "type": "string",
+              "example": "58474f00-b361-11eb-836d-0e4f3503ccbe",
+              "description": "Unique identifier for the event (shared with all deliveries for all webhooks that subscribe to this event)."
+            },
+            "delivered_at": {
+              "type": "string",
+              "example": "2021-05-12T20:33:44Z",
+              "description": "Time when the webhook delivery occurred.",
+              "format": "date-time"
+            },
+            "redelivery": {
+              "type": "boolean",
+              "example": false,
+              "description": "Whether the webhook delivery is a redelivery."
+            },
+            "duration": {
+              "type": "number",
+              "example": 0.03,
+              "description": "Time spent delivering."
+            },
+            "status": {
+              "type": "string",
+              "example": "failed to connect",
+              "description": "Describes the response returned after attempting the delivery."
+            },
+            "status_code": {
+              "type": "integer",
+              "example": 502,
+              "description": "Status code received when delivery was made."
+            },
+            "event": {
+              "type": "string",
+              "example": "issues",
+              "description": "The event that triggered the delivery."
+            },
+            "action": {
+              "type": "string",
+              "example": "opened",
+              "description": "The type of activity for the event that triggered the delivery."
+            },
+            "installation_id": {
+              "type": "integer",
+              "example": 123,
+              "description": "The id of the GitHub App installation associated with this event.",
+              "format": "int64"
+            },
+            "repository_id": {
+              "type": "integer",
+              "example": 123,
+              "description": "The id of the repository associated with this event.",
+              "format": "int64"
+            },
+            "throttled_at": {
+              "type": "string",
+              "example": "2021-05-12T20:33:44Z",
+              "description": "Time when the webhook delivery was throttled.",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "guid",
+            "delivered_at",
+            "redelivery",
+            "duration",
+            "status",
+            "status_code",
+            "event",
+            "action",
+            "installation_id",
+            "repository_id"
+          ]
+        }
+      }
+order: 1000

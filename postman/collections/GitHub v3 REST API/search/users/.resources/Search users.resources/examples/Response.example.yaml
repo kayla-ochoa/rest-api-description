@@ -1,0 +1,259 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/search/users?q=string&sort=joined&order=desc&per_page=30&page=1"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: q
+      value: string
+      description: The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub Enterprise Cloud. The REST API supports the same qualifiers as the web interface for GitHub Enterprise Cloud. To learn more about the format of the query, see [Constructing a search query](https://docs.github.com/enterprise-cloud@latest/rest/search/search#constructing-a-search-query). See "[Searching users](https://docs.github.com/enterprise-cloud@latest/search-github/searching-on-github/searching-users)" for a detailed list of qualifiers.
+    - key: sort
+      value: joined
+      description: "Sorts the results of your query by number of `followers` or `repositories`, or when the person `joined` GitHub Enterprise Cloud. Default: [best match](https://docs.github.com/enterprise-cloud@latest/rest/search/search#ranking-search-results)"
+    - key: order
+      value: desc
+      description: Determines whether the first search result returned is the highest number of matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you provide `sort`.
+    - key: per_page
+      value: "30"
+      description: The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+    - key: page
+      value: "1"
+      description: The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "total_count": 12,
+        "incomplete_results": false,
+        "items": [
+          {
+            "login": "mojombo",
+            "id": 1,
+            "node_id": "MDQ6VXNlcjE=",
+            "avatar_url": "https://secure.gravatar.com/avatar/25c7c18223fb42a4c6ae1c8db6f50f9b?d=https://a248.e.akamai.net/assets.github.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/mojombo",
+            "html_url": "https://github.com/mojombo",
+            "followers_url": "https://api.github.com/users/mojombo/followers",
+            "subscriptions_url": "https://api.github.com/users/mojombo/subscriptions",
+            "organizations_url": "https://api.github.com/users/mojombo/orgs",
+            "repos_url": "https://api.github.com/users/mojombo/repos",
+            "received_events_url": "https://api.github.com/users/mojombo/received_events",
+            "type": "User",
+            "score": 1,
+            "following_url": "https://api.github.com/users/mojombo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/mojombo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/mojombo/starred{/owner}{/repo}",
+            "events_url": "https://api.github.com/users/mojombo/events{/privacy}",
+            "site_admin": true
+          }
+        ]
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "incomplete_results": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "description": "User Search Result Item",
+              "title": "User Search Result Item",
+              "type": "object",
+              "properties": {
+                "login": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "node_id": {
+                  "type": "string"
+                },
+                "avatar_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "gravatar_id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "html_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "followers_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "subscriptions_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "organizations_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "repos_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "received_events_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number"
+                },
+                "following_url": {
+                  "type": "string"
+                },
+                "gists_url": {
+                  "type": "string"
+                },
+                "starred_url": {
+                  "type": "string"
+                },
+                "events_url": {
+                  "type": "string"
+                },
+                "public_repos": {
+                  "type": "integer"
+                },
+                "public_gists": {
+                  "type": "integer"
+                },
+                "followers": {
+                  "type": "integer"
+                },
+                "following": {
+                  "type": "integer"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "bio": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "location": {
+                  "type": "string"
+                },
+                "site_admin": {
+                  "type": "boolean"
+                },
+                "hireable": {
+                  "type": "boolean"
+                },
+                "text_matches": {
+                  "type": "array",
+                  "title": "Search Result Text Matches",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "object_url": {
+                        "type": "string"
+                      },
+                      "object_type": {
+                        "type": "string"
+                      },
+                      "property": {
+                        "type": "string"
+                      },
+                      "fragment": {
+                        "type": "string"
+                      },
+                      "matches": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "text": {
+                              "type": "string"
+                            },
+                            "indices": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "blog": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "suspended_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "user_view_type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "avatar_url",
+                "events_url",
+                "followers_url",
+                "following_url",
+                "gists_url",
+                "gravatar_id",
+                "html_url",
+                "id",
+                "node_id",
+                "login",
+                "organizations_url",
+                "received_events_url",
+                "repos_url",
+                "site_admin",
+                "starred_url",
+                "subscriptions_url",
+                "type",
+                "url",
+                "score"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "incomplete_results",
+          "items"
+        ]
+      }
+order: 1000

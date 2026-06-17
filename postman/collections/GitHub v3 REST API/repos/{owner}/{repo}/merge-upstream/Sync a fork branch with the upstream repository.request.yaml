@@ -1,0 +1,59 @@
+$kind: http-request
+description: Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
+url: "{{baseUrl}}/repos/:owner/:repo/merge-upstream"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "branch": "main"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "branch": {
+          "type": "string",
+          "description": "The name of the branch which should be updated to match upstream."
+        }
+      },
+      "required": [
+        "branch"
+      ]
+    }
+examples: ./.resources/Sync a fork branch with the upstream repository.resources/examples
+order: 1000

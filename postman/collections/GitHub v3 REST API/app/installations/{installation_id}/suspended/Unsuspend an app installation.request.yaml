@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Removes a GitHub App installation suspension.
+
+  You must use a [JWT](https://docs.github.com/enterprise-cloud@latest/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+url: "{{baseUrl}}/app/installations/:installation_id/suspended"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: installation_id
+    value: "1"
+    description: The unique identifier of the installation.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Unsuspend an app installation.resources/examples
+order: 2000

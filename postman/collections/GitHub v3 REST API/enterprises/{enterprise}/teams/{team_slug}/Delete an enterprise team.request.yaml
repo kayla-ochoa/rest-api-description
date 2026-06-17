@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  To delete an enterprise team, the authenticated user must be an enterprise owner.
+
+  If you are an enterprise owner, deleting an enterprise team will delete all of its IdP mappings as well.
+url: "{{baseUrl}}/enterprises/:enterprise/teams/:team_slug"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: team_slug
+    value: string
+    description: The slug of the team name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete an enterprise team.resources/examples
+order: 3000

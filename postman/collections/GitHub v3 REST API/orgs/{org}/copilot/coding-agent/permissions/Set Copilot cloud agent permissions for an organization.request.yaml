@@ -1,0 +1,58 @@
+$kind: http-request
+description: |-
+  > [!NOTE]
+  > This endpoint is in public preview and is subject to change.
+
+  Sets the policy for which repositories in an organization can use Copilot cloud agent.
+
+  Organization owners can configure whether Copilot cloud agent is enabled for
+  all repositories, selected repositories, or no repositories owned by the organization.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+url: "{{baseUrl}}/orgs/:org/copilot/coding-agent/permissions"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "enabled_repositories": "selected"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "enabled_repositories": {
+          "type": "string",
+          "enum": [
+            "all",
+            "selected",
+            "none"
+          ],
+          "description": "The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`."
+        }
+      },
+      "required": [
+        "enabled_repositories"
+      ]
+    }
+examples: ./.resources/Set Copilot cloud agent permissions for an organization.resources/examples
+order: 3000

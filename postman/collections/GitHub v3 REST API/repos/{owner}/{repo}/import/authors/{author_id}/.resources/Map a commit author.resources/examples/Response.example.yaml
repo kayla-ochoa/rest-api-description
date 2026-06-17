@@ -1,0 +1,81 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/import/authors/:author_id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    - key: author_id
+      value: "5597"
+  body:
+    type: json
+    content: |-
+      {
+        "email": "hubot@github.com",
+        "name": "Hubot the Robot"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 2268557,
+        "remote_id": "nobody@fc7da526-431c-80fe-3c8c-c148ff18d7ef",
+        "remote_name": "nobody",
+        "email": "hubot@github.com",
+        "name": "Hubot",
+        "url": "https://api.github.com/repos/octocat/socm/import/authors/2268557",
+        "import_url": "https://api.github.com/repos/octocat/socm/import"
+      }
+    $type: |-
+      {
+        "description": "Porter Author",
+        "title": "Porter Author",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "remote_id": {
+            "type": "string"
+          },
+          "remote_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "import_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "remote_id",
+          "remote_name",
+          "email",
+          "name",
+          "url",
+          "import_url"
+        ]
+      }
+order: 1000

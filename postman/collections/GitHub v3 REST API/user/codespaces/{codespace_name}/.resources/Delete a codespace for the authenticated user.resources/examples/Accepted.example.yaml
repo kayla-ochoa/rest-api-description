@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/user/codespaces/:codespace_name"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: codespace_name
+      value: string
+      description: The name of the codespace.
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "value": null
+      }
+    $type: |-
+      {
+        "type": "object"
+      }
+order: 1000

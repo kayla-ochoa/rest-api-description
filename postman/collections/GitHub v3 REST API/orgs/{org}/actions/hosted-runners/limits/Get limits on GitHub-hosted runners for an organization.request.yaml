@@ -1,0 +1,24 @@
+$kind: http-request
+description: Get the GitHub-hosted runners limits for an organization.
+url: "{{baseUrl}}/orgs/:org/actions/hosted-runners/limits"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get limits on GitHub-hosted runners for an organization.resources/examples
+order: 1000

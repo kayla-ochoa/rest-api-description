@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Gets a report of usage by cost center for an enterprise. To use this endpoint, you must be an administrator or billing manager of the enterprise. By default this endpoint will return usage that does not have a cost center.
+
+  **Note:** This endpoint is only available to enterprises with access to the enhanced billing platform. For more information, see "[About the enhanced billing platform for enterprises](https://docs.github.com/enterprise-cloud@latest/billing/using-the-enhanced-billing-platform-for-enterprises/about-the-enhanced-billing-platform-for-enterprises#how-do-i-know-if-i-can-access-the-enhanced-billing-platform)."
+url: "{{baseUrl}}/enterprises/:enterprise/settings/billing/usage?year=5597&month=5597&day=5597&cost_center_id=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: year
+    value: "5597"
+    description: If specified, only return results for a single year. The value of `year` is an integer with four digits representing a year. For example, `2025`. Default value is the current year.
+    $type: integer
+  - key: month
+    value: "5597"
+    description: If specified, only return results for a single month. The value of `month` is an integer between `1` and `12`. If no year is specified the default `year` is used.
+    $type: integer
+  - key: day
+    value: "5597"
+    description: If specified, only return results for a single day. The value of `day` is an integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and `month` are used.
+    $type: integer
+  - key: cost_center_id
+    value: string
+    description: The ID corresponding to a cost center. The default value is no cost center.
+    $type: string
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get billing usage report for an enterprise.resources/examples
+order: 2000

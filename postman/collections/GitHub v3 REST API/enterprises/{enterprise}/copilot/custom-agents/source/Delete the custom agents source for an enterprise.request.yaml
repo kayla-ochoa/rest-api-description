@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Removes the custom agents source configuration for the enterprise.
+  This effectively disables custom agents and Copilot CLI client settings
+  for the enterprise by removing the reference to the source organization's `.github-private` repository.
+
+  Note: This does not delete the `.github-private` repository or any agent
+  definition files. It only removes the association between the enterprise
+  and the source repository.
+
+  Enterprise owners with write access to AI Controls can use this endpoint.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+url: "{{baseUrl}}/enterprises/:enterprise/copilot/custom-agents/source"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete the custom agents source for an enterprise.resources/examples
+order: 3000

@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Gets the announcement banner currently set for the organization. Only returns the announcement banner set at the
+  organization level. Organization members may also see an enterprise-level announcement banner. To get an
+  announcement banner displayed at the enterprise level, use the enterprise-level endpoint.
+url: "{{baseUrl}}/orgs/:org/announcement"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get announcement banner for organization.resources/examples
+order: 1000

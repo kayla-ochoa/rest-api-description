@@ -1,0 +1,8 @@
+$kind: http-request
+description: Get a random sentence from the Zen of GitHub
+url: "{{baseUrl}}/zen"
+method: GET
+headers:
+  Accept: text/plain
+examples: ./.resources/Get the Zen of GitHub.resources/examples
+order: 1000

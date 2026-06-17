@@ -1,0 +1,192 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orgs/:org/private-registries"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "registry_type": "maven_repository",
+        "url": "https://maven.pkg.github.com/organization/",
+        "username": "monalisa",
+        "replaces_base": true,
+        "encrypted_value": "c2VjcmV0",
+        "key_id": "012345678912345678",
+        "visibility": "private"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "MAVEN_REPOSITORY_SECRET",
+        "registry_type": "maven_repository",
+        "username": "monalisa",
+        "visibility": "private",
+        "created_at": "2019-08-10T14:59:22Z",
+        "updated_at": "2020-01-10T14:59:22Z"
+      }
+    $type: |-
+      {
+        "description": "Private registry configuration for an organization",
+        "title": "Organization private registry",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "MAVEN_REPOSITORY_SECRET",
+            "description": "The name of the private registry configuration."
+          },
+          "registry_type": {
+            "type": "string",
+            "enum": [
+              "maven_repository",
+              "nuget_feed",
+              "goproxy_server",
+              "npm_registry",
+              "rubygems_server",
+              "cargo_registry",
+              "composer_repository",
+              "docker_registry",
+              "git_source",
+              "helm_registry",
+              "hex_organization",
+              "hex_repository",
+              "pub_repository",
+              "python_index",
+              "terraform_registry"
+            ],
+            "description": "The registry type."
+          },
+          "auth_type": {
+            "type": "string",
+            "enum": [
+              "token",
+              "username_password",
+              "oidc_azure",
+              "oidc_aws",
+              "oidc_jfrog",
+              "oidc_cloudsmith",
+              "oidc_gcp"
+            ],
+            "description": "The authentication type for the private registry."
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL of the private registry.",
+            "format": "uri"
+          },
+          "username": {
+            "type": "string",
+            "example": "monalisa",
+            "description": "The username to use when authenticating with the private registry."
+          },
+          "replaces_base": {
+            "type": "boolean",
+            "description": "Whether this private registry replaces the base registry (e.g., npmjs.org for npm, rubygems.org for rubygems). When `true`, Dependabot will only use this registry and will not fall back to the public registry. When `false` (default), Dependabot will use this registry for scoped packages but may fall back to the public registry for other packages."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "all",
+              "private",
+              "selected"
+            ],
+            "description": "Which type of organization repositories have access to the private registry. `selected` means only the repositories specified by `selected_repository_ids` can access the private registry."
+          },
+          "selected_repository_ids": {
+            "type": "array",
+            "description": "An array of repository IDs that can access the organization private registry when `visibility` is set to `selected`.",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "tenant_id": {
+            "type": "string",
+            "description": "The tenant ID of the Azure AD application."
+          },
+          "client_id": {
+            "type": "string",
+            "description": "The client ID of the Azure AD application."
+          },
+          "aws_region": {
+            "type": "string",
+            "description": "The AWS region."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "The AWS account ID."
+          },
+          "role_name": {
+            "type": "string",
+            "description": "The AWS IAM role name."
+          },
+          "domain": {
+            "type": "string",
+            "description": "The CodeArtifact domain."
+          },
+          "domain_owner": {
+            "type": "string",
+            "description": "The CodeArtifact domain owner."
+          },
+          "jfrog_oidc_provider_name": {
+            "type": "string",
+            "description": "The JFrog OIDC provider name."
+          },
+          "audience": {
+            "type": "string",
+            "description": "The OIDC audience."
+          },
+          "identity_mapping_name": {
+            "type": "string",
+            "description": "The JFrog identity mapping name."
+          },
+          "namespace": {
+            "type": "string",
+            "description": "The Cloudsmith organization namespace."
+          },
+          "service_slug": {
+            "type": "string",
+            "description": "The Cloudsmith service account slug."
+          },
+          "api_host": {
+            "type": "string",
+            "description": "The Cloudsmith API host."
+          },
+          "workload_identity_provider": {
+            "type": "string",
+            "description": "The full resource name of the GCP Workload Identity Provider (e.g. `projects/<NUM>/locations/global/workloadIdentityPools/<POOL>/providers/<PROVIDER>`)."
+          },
+          "service_account": {
+            "type": "string",
+            "description": "The GCP service account email to impersonate. If omitted, the federated token is used directly (direct WIF)."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name",
+          "registry_type",
+          "visibility",
+          "created_at",
+          "updated_at"
+        ]
+      }
+order: 1000

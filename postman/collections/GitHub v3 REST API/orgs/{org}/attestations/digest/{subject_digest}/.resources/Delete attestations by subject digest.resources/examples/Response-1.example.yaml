@@ -1,0 +1,19 @@
+$kind: http-example
+name: Response
+request:
+  url: "{{baseUrl}}/orgs/:org/attestations/digest/:subject_digest"
+  method: DELETE
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+    - key: subject_digest
+      value: string
+      description: Subject Digest
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 2000

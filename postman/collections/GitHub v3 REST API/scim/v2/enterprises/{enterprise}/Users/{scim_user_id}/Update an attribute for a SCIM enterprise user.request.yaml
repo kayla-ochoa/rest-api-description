@@ -1,0 +1,128 @@
+$kind: http-request
+description: |-
+  Update a provisioned user's individual attributes.
+
+  To modify a user's attributes, you'll need to provide a `Operations` JSON formatted request that includes at least one of the following actions: add, remove, or replace. For specific examples and more information on the SCIM operations format, please refer to the [SCIM specification](https://tools.ietf.org/html/rfc7644#section-3.5.2).
+
+  > [!NOTE]
+  > Complex SCIM `path` selectors that include filters are not supported. For example, a `path` selector defined as `"path": "emails[type eq \"work\"]"` will be ineffective.
+
+  > [!WARNING]
+  > Setting `active: false` will suspend a user. As a result, their handle and primary email address will be obfuscated.
+  >
+  > ```
+  > {
+  >   "schemas": [
+  >     "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+  >   ],
+  >   "Operations": [
+  >     {
+  >       "op": "replace",
+  >       "value": {
+  >         "active": false
+  >       }
+  >     }
+  >   ]
+  > }
+  > ```
+url: "{{baseUrl}}/scim/v2/enterprises/:enterprise/Users/:scim_user_id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/scim+json
+pathVariables:
+  - key: enterprise
+    value: string
+    description: The slug version of the enterprise name.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: scim_user_id
+    value: string
+    description: The unique identifier of the SCIM user.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+      ],
+      "Operations": [
+        {
+          "op": "replace",
+          "path": "emails[type eq 'work'].value",
+          "value": "updatedEmail@microsoft.com"
+        },
+        {
+          "op": "replace",
+          "path": "name.familyName",
+          "value": "updatedFamilyName"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "Operations": {
+          "type": "array",
+          "description": "patch operations list",
+          "items": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "add",
+                  "replace",
+                  "remove"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "description": "Corresponding 'value' of that field specified by 'path'"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          }
+        },
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "Operations",
+        "schemas"
+      ]
+    }
+examples: ./.resources/Update an attribute for a SCIM enterprise user.resources/examples
+order: 3000

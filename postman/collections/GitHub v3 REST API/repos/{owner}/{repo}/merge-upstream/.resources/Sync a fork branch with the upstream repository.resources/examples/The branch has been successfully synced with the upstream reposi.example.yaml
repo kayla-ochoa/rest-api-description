@@ -1,0 +1,57 @@
+$kind: http-example
+name: The branch has been successfully synced with the upstream repository
+request:
+  url: "{{baseUrl}}/repos/:owner/:repo/merge-upstream"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: owner
+      value: string
+      description: The account owner of the repository. The name is not case sensitive.
+    - key: repo
+      value: string
+      description: The name of the repository without the `.git` extension. The name is not case sensitive.
+  body:
+    type: json
+    content: |-
+      {
+        "branch": "main"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Successfully fetched and fast-forwarded from upstream defunkt:main",
+        "merge_type": "fast-forward",
+        "base_branch": "defunkt:main"
+      }
+    $type: |-
+      {
+        "description": "Results of a successful merge upstream request",
+        "title": "Merged upstream",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "merge_type": {
+            "type": "string",
+            "enum": [
+              "merge",
+              "fast-forward",
+              "none"
+            ]
+          },
+          "base_branch": {
+            "type": "string"
+          }
+        }
+      }
+order: 1000

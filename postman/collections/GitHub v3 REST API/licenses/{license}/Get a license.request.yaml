@@ -1,0 +1,23 @@
+$kind: http-request
+description: Gets information about a specific license. For more information, see "[Licensing a repository ](https://docs.github.com/enterprise-cloud@latest/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)."
+url: "{{baseUrl}}/licenses/:license"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: license
+    value: string
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a license.resources/examples
+order: 1000

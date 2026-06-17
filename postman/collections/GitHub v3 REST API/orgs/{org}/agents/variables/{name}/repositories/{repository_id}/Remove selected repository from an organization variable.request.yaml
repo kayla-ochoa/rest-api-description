@@ -1,0 +1,58 @@
+$kind: http-request
+description: |-
+  Removes a repository from an organization agent variable that is
+  available to selected repositories. Organization variables that are available to
+  selected repositories have their `visibility` field set to `selected`.
+
+  Authenticated users must have collaborator access to a repository to create, update, or read variables.
+
+  OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+url: "{{baseUrl}}/orgs/:org/agents/variables/:name/repositories/:repository_id"
+method: DELETE
+pathVariables:
+  - key: org
+    value: string
+    description: The organization name. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: name
+    value: string
+    description: The name of the variable.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repository_id
+    value: "5597"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Remove selected repository from an organization variable.resources/examples
+order: 2000

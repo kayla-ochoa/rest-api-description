@@ -1,0 +1,60 @@
+$kind: http-request
+name: Cancel a dismissal request for a Dependabot alert for a repository
+description: |-
+  Cancels a pending dismissal request for a Dependabot alert in a repository.
+
+  The authenticated user must be the requester of the dismissal request or have reviewer permissions (security manager or organization owner).
+  Delegated alert dismissal must be enabled on the repository.
+  OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint.
+url: "{{baseUrl}}/repos/:owner/:repo/dismissal-requests/dependabot/:alert_number"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: owner
+    value: string
+    description: The account owner of the repository. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: repo
+    value: string
+    description: The name of the repository without the `.git` extension. The name is not case sensitive.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: alert_number
+    value: "5597"
+    description: The number that identifies the Dependabot alert.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Cancel a dismissal request for a Dependabot alert for a reposito.resources/examples
+order: 4000

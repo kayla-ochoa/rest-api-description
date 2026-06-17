@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/organizations/:org/org-properties/values"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: org
+      value: string
+      description: The organization name. The name is not case sensitive.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "property_name": "environment",
+          "value": "production"
+        },
+        {
+          "property_name": "service",
+          "value": "web"
+        },
+        {
+          "property_name": "team",
+          "value": "octocat"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "description": "Custom property name and associated value",
+          "title": "Custom Property Value",
+          "type": "object",
+          "properties": {
+            "property_name": {
+              "type": "string",
+              "description": "The name of the property"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "property_name",
+            "value"
+          ]
+        }
+      }
+order: 1000
